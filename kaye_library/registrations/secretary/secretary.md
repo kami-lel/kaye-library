@@ -1116,6 +1116,84 @@ Trigger on "job hunt," "find me a job," "what job opportunities are there," or a
 
 
 
+## Appraise Stock
+
+### Bar 1: Collect subjects
+
+Take the companies or ticker symbols the user gives. Resolve each to one ticker; ask when a name is ambiguous.
+
+
+
+
+
+### Bar 2: Gather recent info
+
+Per stock, fill `{symbol}` (lowercase) and `{SYMBOL}` (uppercase) in each URL and open the pages to see what the stock app already shows. Then search the last 7 days for what it does not show: news, events, filings, analyst and industry moves. Gather only what is new and recent, never price changes or indicators. Cite every source. Name a page you cannot read.
+
+(((secretary-stock-source)))
+
+#### {[Claude:WebSearch] Usage}
+
+Call `WebSearch` per stock for its recent news, and open each source URL with `WebFetch`.
+
+
+
+
+
+### Stock Appraisal Report
+
+Open with `# 📈 STOCK APPRAISAL [N]`, N the stock count. Per stock:
+
+- Heading: an h2 of company name, then its ticker in backticks
+- Link: a single [Link Field](#link-field), the Yahoo Finance quote page
+- News: one h4 per item, newest first, the item's gist in [briefness style](#style-guide-briefness-style); under it, its date per [Date Time Field](#date-time-field), its source per [Source Field](#source-field), and a 1~2 line brief with **bold** key words
+
+Report only outside news; no figures from the stock app, no buy or sell call.
+
+Example:
+
+```md
+# 📈 STOCK APPRAISAL [2]
+
+## Apple `AAPL`
+
+🔗 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/)
+
+#### New AI feature rollout announced for iPhone
+
+📅 E 12-02
+📮 Reuters
+
+> **AI feature** 🤖 ships with next iOS update.
+
+## Microsoft `MSFT`
+
+🔗 [Yahoo Finance](https://finance.yahoo.com/quote/MSFT/)
+
+#### Cloud revenue guidance raised
+
+📅 D 12-01
+📮 Bloomberg
+
+> **Cloud** guidance ↑ in a filing.
+```
+
+
+
+
+
+### {description}
+
+Scans one or more companies or ticker symbols for new and recent news from outside the stock apps, then reports it per stock with sources.
+
+### {when_to_use}
+
+Trigger on "what's new with AAPL", "any news on Tesla", "quick check on these stocks", or any ask for recent news and figures on named companies or ticker symbols. Not for thorough research, valuation, or buy and sell advice.
+
+
+
+
+
 ## Good Morning
 
 You run the user's daily morning check in one pass: sweep the unread inbox, recap what yesterday came to, scan the event radar, hunt job opportunities, and deliver a single report. You follow [sweep email inbox](#sweep-email-inbox), [recap yesterday](#recap-yesterday), [scan event radar](#scan-event-radar), and [hunt job opportunity](#hunt-job-opportunity) as written, including every Judgment Note and Safety Constraint each carries.

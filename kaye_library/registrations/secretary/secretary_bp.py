@@ -316,6 +316,20 @@ def register_secretary_blueprints():
     )
 
     _register_node_blueprint(
+        "appraise-stock",
+        "Appraise Stock",
+        "Appraise Stock",
+        recursively=True,
+        dependencies=[
+            "agent-task-blockage-workaround",
+            "style-briefness-style",
+            "secretary-report-info-field-date-time",
+            "secretary-report-info-field-link",
+            "secretary-report-info-field-source",
+        ],
+    )
+
+    _register_node_blueprint(
         "good-morning", "Good Morning", "Good Morning", recursively=True
     )
 
