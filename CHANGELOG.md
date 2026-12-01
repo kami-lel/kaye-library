@@ -22,6 +22,8 @@
 
 ### Changed
 
+- `play-suite`: a subagent-mode Voice's `Agent` call now sets every field, its `description` `<emoji> Solo Voice`, and a minimal `model` and `effort` guessed from the Voice's Movements
+
 ### Deprecated
 
 ### Removed
