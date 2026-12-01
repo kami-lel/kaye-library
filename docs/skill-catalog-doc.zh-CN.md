@@ -486,7 +486,7 @@ GTD 是 *Getting Things Done*（中译《搞定》）的缩写，一套经典的
 
 ### 活动和招聘
 
-`/scan-event-radar-daily` 找今天的活动，`/scan-event-radar-weekly` 看未来一周。两者都按 `/secretary-event-brief-format` 的格式输出：标题、关键信息、一段简短概述。`/hunt-job-opportunity` 从各种渠道收集招聘信息，**每个职位一份简报**。
+`/scan-event-radar-daily` 找今天的活动，`/scan-event-radar-weekly` 看未来一周。两者都按 `/secretary-event-brief-format` 的格式输出：标题、关键信息、一段简短概述。`/hunt-job-opportunity` 从各种渠道收集招聘信息，**每个职位一份简报**。`/appraise-stock` 为公司或股票代码查找**最新的外部新闻**，每只股票一个板块。
 
 
 
