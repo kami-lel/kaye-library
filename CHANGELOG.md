@@ -1,8 +1,8 @@
 # kaye-library CHANGELOG
 
 <!--
-Bug good * try to use condensed report format
-Todo present a good * report using artifact
+BUG good * try to use condensed report format
+TODO present a good * report using artifact
 todo good morning incl finance report
 -->
 
