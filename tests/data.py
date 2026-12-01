@@ -19,9 +19,8 @@ FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
                       'priority order ranks the Categories'],
  'good-morning': ['One report, in this order: yesterday\'s recap, job '
                   'opportunities, events, mail.'],
- 'good-week': ['Render every entry whole, per the format of its own skill',
-               '# 🗓️ Good Week Report',
-               '📮 LinkedIn'],
+ 'good-week': ['One report, in this order: event briefs by date, soonest '
+               'first, then job opportunities.'],
  'coder-bash-script': ['## Bash',
                        'You write **Bash** targeting Debian GNU/Linux, '
                        'using only the standard GNU',

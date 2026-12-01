@@ -1260,40 +1260,22 @@ When both Bar 1 and Bar 2 meet a [task blockage](#task-blockage-workaround), pro
 
 #### Good Week Reporting
 
-One Markdown document: the event briefs entire, ordered by date, soonest first, job opportunities following, each with its sources cited.
+One report, in this order: event briefs by date, soonest first, then job opportunities. Write each part strictly in the exact format of its report: [event brief format](#event-brief-format), [Job Opportunity Report](#job-opportunity-report).
 
-Render every entry whole, per the format of its own skill: heading, key details, overview. Write no placeholder and no ellipsis in place of content.
-
-Example, showing one entry per part, each rendered whole:
+Example:
 
 ```md
 # 🗓️ Good Week Report
 
-# 📡 EVENT RADAR [4]
+# 📡 EVENT RADAR [N]
 
-### ⓐ Rooftop Mixer This Saturday
-
-📅 S 08-29 18:00
-📍 Alumni Center Rooftop
-🎟️ 🆓Free [📩RSVP](https://example.com/mixer/rsvp)
-
-> An **evening mixer** 🌇 for alumni & guests,
-> with light snacks 🍢 and a skyline view.
+...
 
 ----
 
-# 🪜 JOB OPPORTUNITY [1]
+# 🪜 JOB OPPORTUNITY [N]
 
-### Backend Engineer @ Acme Corp
-
-📅 A 08-17
-🎯 U 08-30
-📍 Remote
-🔗 [Job Posting](https://example.com/jobs/123)
-📮 LinkedIn
-
-> Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
-> **Remote-first**.
+...
 ```
 
 
