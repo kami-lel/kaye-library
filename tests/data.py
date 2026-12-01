@@ -6,10 +6,12 @@ wording the library's own skills must render, by canonical name
 
 FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
                             "from the user's event sources",
-                            'Ask the user for a source when none is given.'],
+                            'Ask the user for a source when none is given.',
+                            'Render each event as **Event Heading**'],
  'scan-event-radar-weekly': ['### Bar 1: Gather event of week',
                              'Gather all events of the coming 7 days',
-                             "from the user's event sources"],
+                             "from the user's event sources",
+                             'Render each event as **Event Heading**'],
  'hunt-job-opportunity': ['When the user gives no criteria',
                           'ask for them before searching'],
  'good-morning': ['Render every entry whole, per the format of its own '

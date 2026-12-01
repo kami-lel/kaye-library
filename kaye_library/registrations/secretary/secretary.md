@@ -383,7 +383,7 @@ Parse the gathered events into [event brief format](#event-brief-format).
 
 ### event brief format
 
-Collect the briefs under one `## 📡 Event Radar` heading. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
+Collect the briefs under one `# 📡 EVENT RADAR [N]` heading, N the event count. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
 
 - **Event Heading**: circled letter per [Alphabetical Sequence Numbering](#alphabetical-sequence-numbering), then the event's name exactly as given, rendered as a [local heading](#markdown-heading-format)
 - **Key Details**: one report info field per fact, in this order, each optional, appearing only if the event has that info
@@ -426,6 +426,43 @@ Each report info field follows [Common Report Info Field](#common-report-info-fi
 > Weekly **outdoor market** 🌻 with local produce,
 > baked goods & live music.
 > Dog-friendly 🐶, rain or shine.
+```
+
+
+
+#### {[Claude:itinerary-display] Usage}
+
+Under the `# 📡 EVENT RADAR [N]` heading, add one itinerary card first, before the individual event briefs, with `itinerary_display_v0`. A tab holds up to 12 stops; one line after the card names the rest.
+
+**Example**
+
+Weekly scan, 4 events on 3 days (none on the days between):
+
+```json
+{
+  "title": "Event Radar A 12-07~R 12-11",
+  "days": [
+    {
+      "day_label": "A 12-07",
+      "stops": [
+        {"name": "ⓐ Open Studio", "blurb": "📍 Art Annex"}
+      ]
+    },
+    {
+      "day_label": "E 12-09",
+      "stops": [
+        {"name": "ⓑ Portfolio Night", "time": "17:30~19:00", "blurb": "📍 SCA 112 | 🎟️ 🆓Free 📩RSVP"},
+        {"name": "ⓒ Playtest Mixer", "time": "19:30~21:00", "blurb": "📍 🌐Zoom | 🎟️ 🆓Free"}
+      ]
+    },
+    {
+      "day_label": "R 12-11",
+      "stops": [
+        {"name": "ⓓ Jazz Night", "time": "20:00~22:30", "blurb": "📍 The Blue Room | 🎟️ $15"}
+      ]
+    }
+  ]
+}
 ```
 
 
