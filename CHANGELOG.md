@@ -1,8 +1,6 @@
 # kaye-library CHANGELOG
 
 <!--
-BUG good * try to use condensed report format
-TODO present a good * report using artifact
 todo good morning incl finance report
 -->
 
@@ -22,6 +20,9 @@ todo good morning incl finance report
 
 ### Added
 
+- `scan-event-radar-daily`, `scan-event-radar-weekly`: an itinerary card, one tab per day, ahead of the Markdown briefs where `Claude:itinerary-display` is present
+- `hunt-job-opportunity`, `sweep-email-inbox`: link preview cards where `Claude:link-preview-display` is present, the jobs one card per job and the mail one call per category; the Markdown reports stay for every other target
+
 ### Changed
 
 ### Deprecated
@@ -29,6 +30,8 @@ todo good morning incl finance report
 ### Removed
 
 ### Fixed
+
+- `good-morning`, `good-week`: reports no longer come out condensed; each Reporting node states the report order and sends each part to the exact format of its own skill
 
 ### Security
 
