@@ -914,14 +914,49 @@ Gather job opportunity information from the job sources the user names, else the
 
 #### Job Opportunity Report
 
-Collect the briefs under one `## 🪜 Job Opportunity` heading. Render each job as a [local heading](#markdown-heading-format), followed by key details, each a [report info field](#common-report-info-field), then an overview in [briefness style](#style-guide-briefness-style).
+Present each job with its title and company, key details, and overview.
+
+
+
+### {[Claude:link-preview-display] Usage}
+
+Present the job briefs with `link_preview_display_v0`, one card per job. The tool holds up to 6 cards; one line after the cards names the omitted jobs and any job without an apply URL.
+
+**Example**
+
+Jobs ordered by deadline, the one without a deadline last:
+
+```json
+{
+  "links": [
+    {
+      "url": "https://example.com/jobs/123",
+      "title": "ⓐ Senior Backend Engineer @ Acme Corp",
+      "domain": "example.com",
+      "snippet": "📍 🌐Remote | 📅 A 08-17 | 🎯 U 08-30 | 📮 LinkedIn | Seeking backend engineer, 5+ yrs distributed systems, remote-first"
+    },
+    {
+      "url": "https://example.com/jobs/456",
+      "title": "ⓑ Product Designer @ Nova Studio",
+      "domain": "example.com",
+      "snippet": "📍 San Francisco, CA | 📅 E 08-19 | 📮 LinkedIn | Seeking product designer, lead mobile redesign, portfolio required, on-site 3 days/wk"
+    }
+  ]
+}
+```
+
+
+
+### {[Claude:link-preview-display] Lack}
+
+Collect the briefs under one `# 🪜 JOB OPPORTUNITY [N]` heading, N the job count. Render each job as a [local heading](#markdown-heading-format), followed by key details, each a [report info field](#common-report-info-field), then an overview in [briefness style](#style-guide-briefness-style).
 
 Example:
 
 ```md
 # 🪜 JOB OPPORTUNITY [2]
 
-### Senior Backend Engineer at Acme Corp
+### Senior Backend Engineer @ Acme Corp
 
 📅 A 08-17
 🎯 U 08-30
@@ -932,7 +967,7 @@ Example:
 > Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
 > **Remote-first**.
 
-### Product Designer at Nova Studio
+### Product Designer @ Nova Studio
 
 📅 E 08-19
 📍 San Francisco, CA
@@ -942,7 +977,6 @@ Example:
 > Seeking a **product designer** 🎨 to lead the **mobile redesign**.
 > Portfolio required, **on-site** 3 days a week.
 ```
-
 
 
 
@@ -1042,7 +1076,7 @@ Yesterday you attended **Thesis Workshop** & closed **3 tasks** on the migration
 
 # 🪜 JOB OPPORTUNITY [1]
 
-### Backend Engineer at Acme Corp
+### Backend Engineer @ Acme Corp
 
 📅 A 08-17
 🎯 U 08-30
@@ -1187,7 +1221,7 @@ Example, showing one entry per part, each rendered whole:
 
 # 🪜 JOB OPPORTUNITY [1]
 
-### Backend Engineer at Acme Corp
+### Backend Engineer @ Acme Corp
 
 📅 A 08-17
 🎯 U 08-30
