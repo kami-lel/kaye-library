@@ -4,6 +4,8 @@ kaye_library.registrations.secretary.secretary_bp.py
 register Secretary related blueprints
 """
 
+from pathlib import Path
+
 from kaye_engine.prompt.sidecar_node import get_sidecar_name
 from kaye_engine.prompt.blueprint import (
     checkmark_nodes,
@@ -184,13 +186,42 @@ def _register_daily_recap_leaf(slug, name, leaf_name):
     )
 
 
+_STOCK_SOURCES_FILE = Path(__file__).resolve().parent / "stock-sources.md"
+
+
+def _register_stock_source_substitution():
+    """
+    register the ``secretary-stock-source`` substitution, the URL templates
+    of ``stock-sources.md`` that ``appraise-stock`` splices
+
+    The URLs are public and carry no personal data, so the library ships
+    them in every setup; a substitution name registers once, so a consumer
+    never registers this name again
+
+
+    :raises SystemExit: ``stock-sources.md`` cannot be read
+    """
+    # function-local: the package root imports this module's tree lazily
+    from .._dynamic_substitution import (  # pylint: disable=C0415
+        register_md_file_dynamic_substitution,
+    )
+
+    register_md_file_dynamic_substitution(
+        "secretary-stock-source", _STOCK_SOURCES_FILE
+    )
+
+
 def register_secretary_blueprints():
     """
-    register every Secretary blueprint
+    register every Secretary blueprint, and the ``secretary-stock-source``
+    substitution its stock skill splices
 
 
     :raises KeyError: ``style-briefness-style`` is not yet registered
+    :raises SystemExit: ``stock-sources.md`` cannot be read
     """
+    _register_stock_source_substitution()
+
     _register_node_blueprint("draft-email", "Draft Email", "draft email")
 
     for slug, leaf_name, dependencies in _REPORT_INFO_FIELD_NAMES:
