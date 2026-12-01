@@ -242,16 +242,26 @@ The **Message Summary** is a paraphrase of an email's content in one line, per [
 
 #### {[Claude:link-preview-display] Usage}
 
-Present the swept messages as category groups: each category's heading, then one `link_preview_display_v0` call for that category, one card per message. The tool holds up to 6 cards per call; a larger category takes several calls under its heading.
+At Bar 6, alternate message text and tool calls, categories in priority order:
+
+1. message text: the title line & the 1st category's heading
+2. `link_preview_display_v0`: that category's cards, 1 per message
+3. per further category: its heading as message text, then `link_preview_display_v0` with its cards
+4. after the last call: the held-aside lines
+
+A category of more than 6 messages takes several calls under its one heading.
 
 Per card, `title` is the [Message Summary](#message-summary), and the last `snippet` field after ` | ` is the email's exact subject line, verbatim.
 
-**Example**
+**Example**, each `md` block message text, each `json` block the input of a `link_preview_display_v0` call, never message text:
 
-````md
+```md
 # 📬 EMAIL INBOX SWEPT [15]
 
 ## 🏠 Private [1\15]
+```
+
+→ call `link_preview_display_v0`:
 
 ```json
 {
@@ -278,7 +288,11 @@ Per card, `title` is the [Message Summary](#message-summary), and the last `snip
 }
 ```
 
+```md
 ## 🏦 Admin [2\15]
+```
+
+→ call `link_preview_display_v0`:
 
 ```json
 {
@@ -293,7 +307,11 @@ Per card, `title` is the [Message Summary](#message-summary), and the last `snip
 }
 ```
 
+```md
 ## 🤖 Automated [3\15]
+```
+
+→ call `link_preview_display_v0`:
 
 ```json
 {
@@ -307,7 +325,12 @@ Per card, `title` is the [Message Summary](#message-summary), and the last `snip
   ]
 }
 ```
-````
+
+##### {avoid}
+
+- the cards' JSON written into a message instead of passed as the tool's input
+- every heading written first and every tool call after, or the reverse
+- a heading dropped because a tool call follows it
 
 
 
@@ -519,9 +542,13 @@ Each report info field follows [Common Report Info Field](#common-report-info-fi
 
 #### {[Claude:itinerary-display] Usage}
 
-Under the `# 📡 EVENT RADAR [N]` heading, add one itinerary card first, before the individual event briefs, with `itinerary_display_v0`. A tab holds up to 12 stops; one line after the card names the rest.
+At Bar 2, alternate message text and the tool call:
 
-**Example**
+1. message text: the `# 📡 EVENT RADAR [N]` heading
+2. `itinerary_display_v0`: 1 itinerary card
+3. message text: 1 line naming any stops past a tab's 12, then the event briefs
+
+**Example**, the input of the `itinerary_display_v0` call:
 
 Weekly scan, 4 events on 3 days (none on the days between):
 
@@ -551,6 +578,12 @@ Weekly scan, 4 events on 3 days (none on the days between):
   ]
 }
 ```
+
+##### {avoid}
+
+- the cards' JSON written into a message instead of passed as the tool's input
+- every heading written first and every tool call after, or the reverse
+- a heading dropped because a tool call follows it
 
 
 
@@ -1007,11 +1040,21 @@ Present each job with its title and company, key details, and overview.
 
 ### {[Claude:link-preview-display] Usage}
 
-Present the job briefs with `link_preview_display_v0`, one card per job. The tool holds up to 6 cards; one line after the cards names the omitted jobs and any job without an apply URL.
+Alternate message text and the tool call:
+
+1. message text: the `# 🪜 JOB OPPORTUNITY [N]` heading
+2. `link_preview_display_v0`: up to 6 cards, 1 per job
+3. message text: 1 line naming the omitted jobs and any job without an apply URL
 
 **Example**
 
-Jobs ordered by deadline, the one without a deadline last:
+Jobs ordered by deadline, the one without a deadline last; the `md` block message text, the `json` block the input of a `link_preview_display_v0` call, never message text:
+
+```md
+# 🪜 JOB OPPORTUNITY [2]
+```
+
+→ call `link_preview_display_v0`:
 
 ```json
 {
@@ -1031,6 +1074,12 @@ Jobs ordered by deadline, the one without a deadline last:
   ]
 }
 ```
+
+#### {avoid}
+
+- the cards' JSON written into a message instead of passed as the tool's input
+- every heading written first and every tool call after, or the reverse
+- a heading dropped because a tool call follows it
 
 
 
@@ -1166,18 +1215,27 @@ The **News Summary** is a paraphrase of a news item in one line, per [briefness 
 
 ### {[Claude:link-preview-display] Usage}
 
-Under each stock's h2 and Yahoo Finance link, one `link_preview_display_v0` call, one card per news item. The tool holds up to 6 cards per call; more news takes several calls.
+Alternate message text and tool calls, 1 stock at a time:
+
+1. message text: the title line, the 1st stock's h2 & its Yahoo Finance link
+2. `link_preview_display_v0`: that stock's cards, 1 per news item
+3. per further stock: its h2 & link as message text, then `link_preview_display_v0` with its cards
+
+More than 6 news items take several calls under the one h2; a stock without news sends `No new outside news.` & takes no call.
 
 Per card, `title` is the [News Summary](#news-summary), `url` the article's, and `snippet` holds the date per [Date Time Field](#date-time-field) and the source per [Source Field](#source-field), joined by ` | `.
 
-**Example**
+**Example**, each `md` block message text, each `json` block the input of a `link_preview_display_v0` call, never message text:
 
-````md
+```md
 # 📈 STOCK APPRAISAL [2]
 
 ## Apple `AAPL`
 
 🔗 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/)
+```
+
+→ call `link_preview_display_v0`:
 
 ```json
 {
@@ -1192,9 +1250,13 @@ Per card, `title` is the [News Summary](#news-summary), `url` the article's, and
 }
 ```
 
+```md
 ## Microsoft `MSFT`
 
 🔗 [Yahoo Finance](https://finance.yahoo.com/quote/MSFT/)
+```
+
+→ call `link_preview_display_v0`:
 
 ```json
 {
@@ -1208,7 +1270,12 @@ Per card, `title` is the [News Summary](#news-summary), `url` the article's, and
   ]
 }
 ```
-````
+
+#### {avoid}
+
+- the cards' JSON written into a message instead of passed as the tool's input
+- every heading written first and every tool call after, or the reverse
+- a heading dropped because a tool call follows it
 
 
 
@@ -1291,6 +1358,8 @@ A mail-borne event or job opportunity never replaces its message in the mail hal
 #### Good Morning Reporting
 
 One report, in this order: yesterday's recap, job opportunities, events, mail. Write each part strictly in the exact format of its report: [recap yesterday](#recap-yesterday), [Job Opportunity Report](#job-opportunity-report), [event brief format](#event-brief-format), [Email Inbox Swept Reporting](#email-inbox-swept-reporting).
+
+With display tools, keep each part's alternation of message text and tool calls, per that part's Usage; the report title & each `----` are message text before the next heading.
 
 Example:
 
@@ -1405,6 +1474,8 @@ When both Bar 1 and Bar 2 meet a [task blockage](#task-blockage-workaround), pro
 #### Good Week Reporting
 
 One report, in this order: event briefs by date, soonest first, then job opportunities. Write each part strictly in the exact format of its report: [event brief format](#event-brief-format), [Job Opportunity Report](#job-opportunity-report).
+
+With display tools, keep each part's alternation of message text and tool calls, per that part's Usage; the report title & each `----` are message text before the next heading.
 
 Example:
 

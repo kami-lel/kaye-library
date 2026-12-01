@@ -29,6 +29,7 @@
 ### Fixed
 
 - `good-morning`, `good-week`: reports no longer come out condensed; each Reporting node states the report order and sends each part to the exact format of its own skill
+- `sweep-email-inbox`, `appraise-stock`, `hunt-job-opportunity`, `scan-event-radar-daily`, `scan-event-radar-weekly`, `good-morning`, `good-week`: report headings no longer vanish between display tool calls; each heading is written as message text right before the tool call it heads, never as the cards' JSON
 
 ### Security
 
