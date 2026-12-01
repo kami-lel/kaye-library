@@ -988,16 +988,18 @@ A mail-borne event or job opportunity never replaces its message in the mail hal
 
 #### Good Morning Reporting
 
-One Markdown document: yesterday's recap first, job opportunities second, events third, mail last. A mail-borne event or job opportunity carries `📨` sender and `🪧` message link among its key details; the mail report then follows entire, its headings demoted one level.
+One Markdown document: yesterday's recap first, job opportunities second, events third, mail last. A mail-borne event or job opportunity carries `📨` sender and `🪧` message link among its key details; the mail report then follows entire, its headings demoted one level: `#` becomes `##`, `##` becomes `###`, `###` becomes `####`.
 
-Example, abridged: only the heading structure is shown; `...` replaces each entry's key details and overview.
+Render every entry whole, per the format of its own skill: heading, key details, overview. Write no placeholder and no ellipsis in place of content.
+
+Example, showing one entry per part, each rendered whole:
 
 ```md
 # 🌅 Good Morning Report
 
 # 🌙 YESTERDAY RECAP
 
-...
+Yesterday you attended **Thesis Workshop** & closed **3 tasks** on the migration board: a day well spent.
 
 ----
 
@@ -1005,25 +1007,40 @@ Example, abridged: only the heading structure is shown; `...` replaces each entr
 
 ### Backend Engineer at Acme Corp
 
-...
+📅 A 08-17
+🎯 U 08-30
+📍 Remote
+🔗 [Job Posting](https://example.com/jobs/123)
+📮 LinkedIn
+
+> Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
+> **Remote-first**.
 
 ----
 
-# 📡 EVENT RADAR [2]
+# 📡 EVENT RADAR [1]
 
-### Rooftop Mixer This Saturday
+### ⓐ Rooftop Mixer This Saturday
 
-...
+📅 S 08-29 18:00
+📍 Alumni Center Rooftop
+🎟️ 🆓Free [📩RSVP](https://example.com/mixer/rsvp)
+📨 Alumni Association `events@alumni.example.edu`
+🪧 [You're invited: rooftop mixer](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e602)
+
+> An **evening mixer** 🌇 for alumni & guests,
+> with light snacks 🍢 and a skyline view.
 
 ----
 
-# 📬 EMAIL INBOX SWEPT [15]
+## 📬 EMAIL INBOX SWEPT [15]
 
-# 🏦 Admin [2\15]
+### 🏦 Admin [2\15]
 
-### 💎🚨 Tuition due Friday
+#### 💎🚨 Tuition due Friday
 
-...
+📮 University Bursar `bursar@university.edu`
+🔗 [Tuition payment due Friday](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f6)
 ```
 
 
@@ -1111,16 +1128,23 @@ When both Bar 1 and Bar 2 meet a [task blockage](#task-blockage-workaround), pro
 
 One Markdown document: the event briefs entire, ordered by date, soonest first, job opportunities following, each with its sources cited.
 
-Example, abridged: only the heading structure is shown; `...` replaces each entry's key details and overview.
+Render every entry whole, per the format of its own skill: heading, key details, overview. Write no placeholder and no ellipsis in place of content.
+
+Example, showing one entry per part, each rendered whole:
 
 ```md
 # 🗓️ Good Week Report
 
 # 📡 EVENT RADAR [4]
 
-### Rooftop Mixer This Saturday
+### ⓐ Rooftop Mixer This Saturday
 
-...
+📅 S 08-29 18:00
+📍 Alumni Center Rooftop
+🎟️ 🆓Free [📩RSVP](https://example.com/mixer/rsvp)
+
+> An **evening mixer** 🌇 for alumni & guests,
+> with light snacks 🍢 and a skyline view.
 
 ----
 
@@ -1128,7 +1152,14 @@ Example, abridged: only the heading structure is shown; `...` replaces each entr
 
 ### Backend Engineer at Acme Corp
 
-...
+📅 A 08-17
+🎯 U 08-30
+📍 Remote
+🔗 [Job Posting](https://example.com/jobs/123)
+📮 LinkedIn
+
+> Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
+> **Remote-first**.
 ```
 
 
