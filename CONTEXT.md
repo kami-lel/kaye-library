@@ -72,7 +72,7 @@ Thirteen authored root nodes plus two dynamic placements; every root has exactly
 | Coder | the coding rules, Brace Style, Comment Banner, Command Usage Message, Plan for Suite (its shared Execution rules, the internal `plan-for-suite-execution`; Play Suite, Rework, and Solo Voice, each an exportable skill), Sync Unit Test, Gap Review; one child per language file |
 | Unity Engine | the Unity 6 C# rules (naming, class-role suffixes, inspector fields, units, input, owner-driven activation, game tuning, logging), Assets Management, MonoBehaviour, Scriptable Object; each section also exports as its own standalone `u3d-*` skill; builds on Coder C Sharp |
 | Amanuensis | Chicago Citation (Note, Bibliography), Bibliographer, assemble bibliography, Redactor, Dispositor with Scholiast, Config Writer (Keybinding Writer under it), Minutes Clerk |
-| Secretary | Common Report Format and its info fields, email management (draft, sweep), scan event radar, calendar and GTD management, daily recap, hunt job opportunity, Good Morning, Good Week |
+| Secretary | Common Report Format and its info fields, email management (draft, sweep), scan event radar, calendar and GTD management, daily recap, hunt job opportunity, appraise stock, Good Morning, Good Week |
 | Meta Prompt | Write Large Language Model Prompt and the skill-metadata writers (Write Skill Description, When to Use, both) |
 | `(today)`, `(element-dt-days-of-week)` | dynamic placements carrying authored preface text |
 
@@ -122,6 +122,6 @@ Glossaries register in `registrations/<group>/<group>_glossary.py` through `regi
 
 ## Known Gaps & Constraints
 
-- **consumer placeholders in Secretary skills**: the standalone setup registers a default `secretary-email-authuser`; a composing host registers its own, and a placeholder no one registers renders literally
+- **consumer placeholders in Secretary skills**: the standalone setup registers a default `secretary-email-authuser`; a composing host registers its own, and a placeholder no one registers renders literally; the one exception is `secretary-stock-source`, the public stock app URLs, which the library registers in every setup from `secretary/stock-sources.md`
 - **`{[X] Usage}` sections render side by side**: the library registers no affordance groups or surface profiles, so each conditional `{[Claude:...] Usage}` and `{[Hermes:...] Usage}` sidecar renders as an ordinary section under the standalone command, every surface's variant in sequence; this is the design, and a host that registers surface profiles gets the conditional behavior
 - **`ASCII only` is linked from commit sense**: `git-sense-core` selects it; moving it breaks the link

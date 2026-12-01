@@ -1,0 +1,5 @@
+- StockAnalysis overview: https://stockanalysis.com/stocks/{symbol}/
+- StockAnalysis financials: https://stockanalysis.com/stocks/{symbol}/financials/
+- StockAnalysis statistics: https://stockanalysis.com/stocks/{symbol}/statistics/
+- Yahoo Finance quote: https://finance.yahoo.com/quote/{SYMBOL}/
+- Yahoo Finance financials: https://finance.yahoo.com/quote/{SYMBOL}/financials/

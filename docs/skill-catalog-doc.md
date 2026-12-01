@@ -486,7 +486,7 @@ GTD stands for *Getting Things Done*, the task-management method.
 
 ### Events and Jobs
 
-`/scan-event-radar-daily` finds today's events. `/scan-event-radar-weekly` covers the week ahead. Both use `/secretary-event-brief-format`: heading, key details, short overview. `/hunt-job-opportunity` pulls job openings from any source, **one brief per job**.
+`/scan-event-radar-daily` finds today's events. `/scan-event-radar-weekly` covers the week ahead. Both use `/secretary-event-brief-format`: heading, key details, short overview. `/hunt-job-opportunity` pulls job openings from any source, **one brief per job**. `/appraise-stock` scans companies or tickers for **new outside news**, one section per stock.
 
 
 

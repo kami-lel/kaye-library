@@ -1,9 +1,5 @@
 # kaye-library CHANGELOG
 
-<!--
-Todo good morning incl finance report
--->
-
 
 
 
@@ -20,6 +16,7 @@ Todo good morning incl finance report
 
 ### Added
 
+- `appraise-stock`: scans companies or ticker symbols for new outside news, one report section per stock, link preview cards where `Claude:link-preview-display` is present; its stock app URLs live in `secretary/stock-sources.md`, spliced by the library-registered `secretary-stock-source` substitution
 - `scan-event-radar-daily`, `scan-event-radar-weekly`: an itinerary card, one tab per day, ahead of the Markdown briefs where `Claude:itinerary-display` is present
 - `hunt-job-opportunity`, `sweep-email-inbox`: link preview cards where `Claude:link-preview-display` is present, the jobs one card per job and the mail one call per category; the Markdown reports stay for every other target
 

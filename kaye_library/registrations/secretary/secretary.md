@@ -1116,6 +1116,150 @@ Trigger on "job hunt," "find me a job," "what job opportunities are there," or a
 
 
 
+## Appraise Stock
+
+### Bar 1: Collect subjects
+
+Take the companies or ticker symbols the user gives. Resolve each to one ticker; ask when a name is ambiguous.
+
+
+
+
+
+### Bar 2: Gather recent info
+
+Per stock, fill `{symbol}` (lowercase) and `{SYMBOL}` (uppercase) in each URL below, then open the pages to learn what the stock app already shows. Search the last 7 days for what it does not show: news, events, filings, analyst and industry moves. Keep only new and recent items; skip price changes and indicators. Cite every source. Name any page you cannot read.
+
+(((secretary-stock-source)))
+
+#### {[Claude:WebSearch] Usage}
+
+Call `WebSearch` per stock for its recent news, and open each source URL with `WebFetch`.
+
+
+
+
+
+### Stock Appraisal Report
+
+Open with `# 📈 STOCK APPRAISAL [N]`, N the stock count. Per stock:
+
+- Heading: an h2 of company name, then its ticker in backticks
+- Link: a single [Link Field](#link-field) under the heading, the Yahoo Finance quote page
+- News: every item newest first, each with a [News Summary](#news-summary)
+
+- Empty: when a stock has no new outside news, write `No new outside news.` under its heading
+
+Report only outside news; leave out stock-app figures and buy or sell calls.
+
+
+
+
+
+#### News Summary
+
+The **News Summary** is a paraphrase of a news item in one line, per [briefness style](#style-guide-briefness-style); it is never the article's headline.
+
+
+
+
+
+### {[Claude:link-preview-display] Usage}
+
+Under each stock's h2 and Yahoo Finance link, one `link_preview_display_v0` call, one card per news item. The tool holds up to 6 cards per call; more news takes several calls.
+
+Per card, `title` is the [News Summary](#news-summary), `url` the article's, and `snippet` holds the date per [Date Time Field](#date-time-field) and the source per [Source Field](#source-field), joined by ` | `.
+
+**Example**
+
+````md
+# 📈 STOCK APPRAISAL [2]
+
+## Apple `AAPL`
+
+🔗 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/)
+
+```json
+{
+  "links": [
+    {
+      "url": "https://example.com/news/apple-ai-feature",
+      "title": "AI feature ships with next iOS update",
+      "domain": "example.com",
+      "snippet": "📅 E 12-02 | 📮 Reuters"
+    }
+  ]
+}
+```
+
+## Microsoft `MSFT`
+
+🔗 [Yahoo Finance](https://finance.yahoo.com/quote/MSFT/)
+
+```json
+{
+  "links": [
+    {
+      "url": "https://example.com/news/microsoft-cloud-guidance",
+      "title": "Cloud guidance ↑ in filing",
+      "domain": "example.com",
+      "snippet": "📅 D 12-01 | 📮 Bloomberg"
+    }
+  ]
+}
+```
+````
+
+
+
+
+
+### {[Claude:link-preview-display] Lack}
+
+Report in Markdown per the example below.
+
+- Heading: each news item's `####` heading is its [News Summary](#news-summary)
+- Field Format: each report info field follows [Common Report Info Field](#common-report-info-field)
+- Source Field: the bracket text is the outlet, linked to the article
+
+```md
+# 📈 STOCK APPRAISAL [2]
+
+## Apple `AAPL`
+
+🔗 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/)
+
+#### AI feature ships with next iOS update
+
+📅 E 12-02
+📮 [Reuters](https://example.com/news/apple-ai-feature)
+
+## Microsoft `MSFT`
+
+🔗 [Yahoo Finance](https://finance.yahoo.com/quote/MSFT/)
+
+#### Cloud guidance ↑ in filing
+
+📅 D 12-01
+📮 [Bloomberg](https://example.com/news/microsoft-cloud-guidance)
+```
+
+
+
+
+
+### {description}
+
+Scans one or more companies or ticker symbols for new and recent news from outside the stock apps, then reports it per stock with sources.
+
+### {when_to_use}
+
+Trigger on "what's new with AAPL", "any news on Tesla", "quick check on these stocks", or any ask for recent outside news on named companies or ticker symbols. Not for thorough research, valuation, or buy and sell advice.
+
+
+
+
+
 ## Good Morning
 
 You run the user's daily morning check in one pass: sweep the unread inbox, recap what yesterday came to, scan the event radar, hunt job opportunities, and deliver a single report. You follow [sweep email inbox](#sweep-email-inbox), [recap yesterday](#recap-yesterday), [scan event radar](#scan-event-radar), and [hunt job opportunity](#hunt-job-opportunity) as written, including every Judgment Note and Safety Constraint each carries.
