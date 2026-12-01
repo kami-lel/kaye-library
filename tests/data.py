@@ -15,6 +15,8 @@ FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
  'hunt-job-opportunity': ['When the user gives no criteria',
                           'ask for them before searching',
                           'Present each job with its title and company'],
+ 'sweep-email-inbox': ['Report fields only, no paragraph.',
+                      'priority order ranks the Categories'],
  'good-morning': ['Render every entry whole, per the format of its own '
                   'skill',
                   'no ellipsis in place of content',
