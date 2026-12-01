@@ -1,9 +1,5 @@
 # kaye-library CHANGELOG
 
-<!--
-Todo good morning incl finance report
--->
-
 
 
 
