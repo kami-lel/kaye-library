@@ -180,7 +180,7 @@ Bar 1~6, in strict order: each fully finished, with nothing skipped or reordered
 - Bar 3: Categorize. Every message gets exactly one Category
 - Bar 4: Flag. Give each message Important, Urgent, both, or neither, per the Importance & Urgency below
 - Bar 5: Mark read. Clear the unread state only after a message is read, categorized, and flagged, so an interrupted run leaves the rest visibly untouched.
-- Bar 6: Report. Generate the Markdown report per [Email Inbox Swept Reporting](#email-inbox-swept-reporting)
+- Bar 6: Report. Generate the report per [Email Inbox Swept Reporting](#email-inbox-swept-reporting)
 
 ----
 
@@ -215,53 +215,17 @@ When the unread set exceeds 30 messages, each batch of 30 is one Movement, befor
 
 ##### Email Inbox Swept Reporting
 
-Report in Markdown per the example below: fields only, no paragraph.
+Report fields only, no paragraph.
 
-- Field Format: each report info field follows [Common Report Info Field](#common-report-info-field)
 - Category Order: priority order ranks the Categories; group the report in that priority order, empty categories omitted
-- Message Heading: paraphrased, one-line summary of the email's content, per [briefness style](#style-guide-briefness-style)
-- Link Field: the bracket text is the email's exact subject line, unedited, never a paraphrase
 - Held-Aside Items: close held-aside or failed items as plain lines
 
-Example, showing three categories out of a longer report, in priority order (Private outranks Admin outranks Automated, so Automated reports last):
 
-```md
-# 📬 EMAIL INBOX SWEPT [15]
 
-## 🏠 Private [1\15]
-### Jamie moves dinner to Thu, asks restaurant
 
-🎯 Reply Before: U 08-20 18:00
-📮 Jamie Wu `jamie.wu@example.com`
-🔗 [Re: dinner next week](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e600)
+##### Message Summary
 
-### Mom sends birthday wishes, asks holiday visit
-
-📮 Mom `mom@example.com`
-🔗 [Happy birthday!](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e601)
-
-### 💎 Alumni invites rooftop mixer Sat, RSVP free
-
-📮 Alumni Association `events@alumni.example.edu`
-🔗 [You're invited: rooftop mixer](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e602)
-
-----
-
-## 🏦 Admin [2\15]
-### 💎🚨 Tuition due Friday
-
-📮 University Bursar `bursar@university.edu`
-🔗 [Tuition payment due Friday](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f6)
-
-----
-
-## 🤖 Automated [3\15]
-
-### Password changed, no action
-
-📮 Account Security `security@example.com`
-🔗 [Your password was changed](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f5)
-```
+The **Message Summary** is a paraphrase of an email's content in one line, per [briefness style](#style-guide-briefness-style); it is never the subject line.
 
 
 
@@ -272,6 +236,129 @@ Example, showing three categories out of a longer report, in priority order (Pri
 - never delete, trash, archive, or send during a sweep
 - the only Gmail label applied is the message's own category name, during Bar 5: never any other label, and never an edit to an existing label
 - never mark read a message you have not successfully read and categorized
+
+
+
+
+#### {[Claude:link-preview-display] Usage}
+
+Present the swept messages as category groups: each category's heading, then one `link_preview_display_v0` call for that category, one card per message. The tool holds up to 6 cards per call; a larger category takes several calls under its heading.
+
+Per card, `title` is the [Message Summary](#message-summary), and the last `snippet` field after ` | ` is the email's exact subject line, verbatim.
+
+**Example**
+
+````md
+# 📬 EMAIL INBOX SWEPT [15]
+
+## 🏠 Private [1\15]
+
+```json
+{
+  "links": [
+    {
+      "url": "https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e600",
+      "title": "Jamie moves dinner to Thu, asks restaurant",
+      "domain": "mail.google.com",
+      "snippet": "🎯 U 08-20 18:00 | 📮 Jamie Wu | Re: dinner next week"
+    },
+    {
+      "url": "https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e601",
+      "title": "Mom sends birthday wishes, asks holiday visit",
+      "domain": "mail.google.com",
+      "snippet": "📮 Mom | Happy birthday!"
+    },
+    {
+      "url": "https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e602",
+      "title": "💎 Alumni invites rooftop mixer Sat, RSVP free",
+      "domain": "mail.google.com",
+      "snippet": "📮 Alumni Association | You're invited: rooftop mixer"
+    }
+  ]
+}
+```
+
+## 🏦 Admin [2\15]
+
+```json
+{
+  "links": [
+    {
+      "url": "https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f6",
+      "title": "💎🚨 Tuition due Friday",
+      "domain": "mail.google.com",
+      "snippet": "📮 University Bursar | Tuition payment due Friday"
+    }
+  ]
+}
+```
+
+## 🤖 Automated [3\15]
+
+```json
+{
+  "links": [
+    {
+      "url": "https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f5",
+      "title": "Password changed, no action",
+      "domain": "mail.google.com",
+      "snippet": "📮 Account Security | Your password was changed"
+    }
+  ]
+}
+```
+````
+
+
+
+
+#### {[Claude:link-preview-display] Lack}
+
+Report in Markdown per the example below.
+
+- Heading: each message's `###` heading is its [Message Summary](#message-summary)
+- Field Format: each report info field follows [Common Report Info Field](#common-report-info-field)
+- Link Field: the bracket text is the email's exact subject line, verbatim
+
+Example, showing three categories out of a longer report, in priority order (Private outranks Admin outranks Automated, so Automated reports last):
+
+```md
+# 📬 EMAIL INBOX SWEPT [15]
+
+## 🏠 Private [1\15]
+### Jamie moves dinner to Thu, asks restaurant
+
+🎯 Reply Before: U 08-20 18:00
+📮 Jamie Wu
+🔗 [Re: dinner next week](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e600)
+
+### Mom sends birthday wishes, asks holiday visit
+
+📮 Mom
+🔗 [Happy birthday!](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e601)
+
+### 💎 Alumni invites rooftop mixer Sat, RSVP free
+
+📮 Alumni Association
+🔗 [You're invited: rooftop mixer](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e602)
+
+----
+
+## 🏦 Admin [2\15]
+### 💎🚨 Tuition due Friday
+
+📮 University Bursar
+🔗 [Tuition payment due Friday](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f6)
+
+----
+
+## 🤖 Automated [3\15]
+
+### Password changed, no action
+
+📮 Account Security
+🔗 [Your password was changed](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f5)
+```
 
 
 
@@ -383,7 +470,7 @@ Parse the gathered events into [event brief format](#event-brief-format).
 
 ### event brief format
 
-Collect the briefs under one `## 📡 Event Radar` heading. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
+Collect the briefs under one `# 📡 EVENT RADAR [N]` heading, N the event count. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
 
 - **Event Heading**: circled letter per [Alphabetical Sequence Numbering](#alphabetical-sequence-numbering), then the event's name exactly as given, rendered as a [local heading](#markdown-heading-format)
 - **Key Details**: one report info field per fact, in this order, each optional, appearing only if the event has that info
@@ -426,6 +513,43 @@ Each report info field follows [Common Report Info Field](#common-report-info-fi
 > Weekly **outdoor market** 🌻 with local produce,
 > baked goods & live music.
 > Dog-friendly 🐶, rain or shine.
+```
+
+
+
+#### {[Claude:itinerary-display] Usage}
+
+Under the `# 📡 EVENT RADAR [N]` heading, add one itinerary card first, before the individual event briefs, with `itinerary_display_v0`. A tab holds up to 12 stops; one line after the card names the rest.
+
+**Example**
+
+Weekly scan, 4 events on 3 days (none on the days between):
+
+```json
+{
+  "title": "Event Radar A 12-07~R 12-11",
+  "days": [
+    {
+      "day_label": "A 12-07",
+      "stops": [
+        {"name": "ⓐ Open Studio", "blurb": "📍 Art Annex"}
+      ]
+    },
+    {
+      "day_label": "E 12-09",
+      "stops": [
+        {"name": "ⓑ Portfolio Night", "time": "17:30~19:00", "blurb": "📍 SCA 112 | 🎟️ 🆓Free 📩RSVP"},
+        {"name": "ⓒ Playtest Mixer", "time": "19:30~21:00", "blurb": "📍 🌐Zoom | 🎟️ 🆓Free"}
+      ]
+    },
+    {
+      "day_label": "R 12-11",
+      "stops": [
+        {"name": "ⓓ Jazz Night", "time": "20:00~22:30", "blurb": "📍 The Blue Room | 🎟️ $15"}
+      ]
+    }
+  ]
+}
 ```
 
 
@@ -877,14 +1001,49 @@ Gather job opportunity information from the job sources the user names, else the
 
 #### Job Opportunity Report
 
-Collect the briefs under one `## 🪜 Job Opportunity` heading. Render each job as a [local heading](#markdown-heading-format), followed by key details, each a [report info field](#common-report-info-field), then an overview in [briefness style](#style-guide-briefness-style).
+Present each job with its title and company, key details, and overview.
+
+
+
+### {[Claude:link-preview-display] Usage}
+
+Present the job briefs with `link_preview_display_v0`, one card per job. The tool holds up to 6 cards; one line after the cards names the omitted jobs and any job without an apply URL.
+
+**Example**
+
+Jobs ordered by deadline, the one without a deadline last:
+
+```json
+{
+  "links": [
+    {
+      "url": "https://example.com/jobs/123",
+      "title": "ⓐ Senior Backend Engineer @ Acme Corp",
+      "domain": "example.com",
+      "snippet": "📍 🌐Remote | 📅 A 08-17 | 🎯 U 08-30 | 📮 LinkedIn | Seeking backend engineer, 5+ yrs distributed systems, remote-first"
+    },
+    {
+      "url": "https://example.com/jobs/456",
+      "title": "ⓑ Product Designer @ Nova Studio",
+      "domain": "example.com",
+      "snippet": "📍 San Francisco, CA | 📅 E 08-19 | 📮 LinkedIn | Seeking product designer, lead mobile redesign, portfolio required, on-site 3 days/wk"
+    }
+  ]
+}
+```
+
+
+
+### {[Claude:link-preview-display] Lack}
+
+Collect the briefs under one `# 🪜 JOB OPPORTUNITY [N]` heading, N the job count. Render each job as a [local heading](#markdown-heading-format), followed by key details, each a [report info field](#common-report-info-field), then an overview in [briefness style](#style-guide-briefness-style).
 
 Example:
 
 ```md
 # 🪜 JOB OPPORTUNITY [2]
 
-### Senior Backend Engineer at Acme Corp
+### Senior Backend Engineer @ Acme Corp
 
 📅 A 08-17
 🎯 U 08-30
@@ -895,7 +1054,7 @@ Example:
 > Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
 > **Remote-first**.
 
-### Product Designer at Nova Studio
+### Product Designer @ Nova Studio
 
 📅 E 08-19
 📍 San Francisco, CA
@@ -905,7 +1064,6 @@ Example:
 > Seeking a **product designer** 🎨 to lead the **mobile redesign**.
 > Portfolio required, **on-site** 3 days a week.
 ```
-
 
 
 
@@ -988,9 +1146,9 @@ A mail-borne event or job opportunity never replaces its message in the mail hal
 
 #### Good Morning Reporting
 
-One Markdown document: yesterday's recap first, job opportunities second, events third, mail last. A mail-borne event or job opportunity carries `📨` sender and `🪧` message link among its key details; the mail report then follows entire, its headings demoted one level.
+One report, in this order: yesterday's recap, job opportunities, events, mail. Write each part strictly in the exact format of its report: [recap yesterday](#recap-yesterday), [Job Opportunity Report](#job-opportunity-report), [event brief format](#event-brief-format), [Email Inbox Swept Reporting](#email-inbox-swept-reporting).
 
-Example, abridged: only the heading structure is shown; `...` replaces each entry's key details and overview.
+Example:
 
 ```md
 # 🌅 Good Morning Report
@@ -1001,30 +1159,23 @@ Example, abridged: only the heading structure is shown; `...` replaces each entr
 
 ----
 
-# 🪜 JOB OPPORTUNITY [1]
-
-### Backend Engineer at Acme Corp
+# 🪜 JOB OPPORTUNITY [N]
 
 ...
 
 ----
 
-# 📡 EVENT RADAR [2]
-
-### Rooftop Mixer This Saturday
+# 📡 EVENT RADAR [N]
 
 ...
 
 ----
 
-# 📬 EMAIL INBOX SWEPT [15]
-
-# 🏦 Admin [2\15]
-
-### 💎🚨 Tuition due Friday
+# 📬 EMAIL INBOX SWEPT [N]
 
 ...
 ```
+
 
 
 
@@ -1109,24 +1260,20 @@ When both Bar 1 and Bar 2 meet a [task blockage](#task-blockage-workaround), pro
 
 #### Good Week Reporting
 
-One Markdown document: the event briefs entire, ordered by date, soonest first, job opportunities following, each with its sources cited.
+One report, in this order: event briefs by date, soonest first, then job opportunities. Write each part strictly in the exact format of its report: [event brief format](#event-brief-format), [Job Opportunity Report](#job-opportunity-report).
 
-Example, abridged: only the heading structure is shown; `...` replaces each entry's key details and overview.
+Example:
 
 ```md
 # 🗓️ Good Week Report
 
-# 📡 EVENT RADAR [4]
-
-### Rooftop Mixer This Saturday
+# 📡 EVENT RADAR [N]
 
 ...
 
 ----
 
-# 🪜 JOB OPPORTUNITY [1]
-
-### Backend Engineer at Acme Corp
+# 🪜 JOB OPPORTUNITY [N]
 
 ...
 ```

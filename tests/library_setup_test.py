@@ -107,9 +107,12 @@ class TestChatBase:
         assert "chat-coder" not in exportable_registry
         assert exportable_registry["coder"].always_apply is True
 
-    def test_email_authuser_defaults_to_zero(_, testee_skills_folder):
-        body = (
-            testee_skills_folder / "sweep-email-inbox" / "SKILL.md"
-        ).read_text(encoding="utf-8")
+    def test_email_authuser_defaults_to_zero(_):
+        from kaye_engine.prompt.blueprint.render_profile import RenderProfile
+
+        # variants=(): every variant absent, so the Markdown form renders
+        body = blueprint_registry["sweep-email-inbox"].content(
+            profile=RenderProfile(variants=())
+        )
 
         assert "?authuser=0#all/" in body
