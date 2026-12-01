@@ -1146,60 +1146,36 @@ A mail-borne event or job opportunity never replaces its message in the mail hal
 
 #### Good Morning Reporting
 
-One Markdown document: yesterday's recap first, job opportunities second, events third, mail last. A mail-borne event or job opportunity carries `📨` sender and `🪧` message link among its key details; the mail report then follows entire, its headings demoted one level: `#` becomes `##`, `##` becomes `###`, `###` becomes `####`.
+One report, in this order: yesterday's recap, job opportunities, events, mail. Write each part strictly in the exact format of its report: [recap yesterday](#recap-yesterday), [Job Opportunity Report](#job-opportunity-report), [event brief format](#event-brief-format), [Email Inbox Swept Reporting](#email-inbox-swept-reporting).
 
-Render every entry whole, per the format of its own skill: heading, key details, overview. Write no placeholder and no ellipsis in place of content.
-
-Example, showing one entry per part, each rendered whole:
+Example:
 
 ```md
 # 🌅 Good Morning Report
 
 # 🌙 YESTERDAY RECAP
 
-Yesterday you attended **Thesis Workshop** & closed **3 tasks** on the migration board: a day well spent.
+...
 
 ----
 
-# 🪜 JOB OPPORTUNITY [1]
+# 🪜 JOB OPPORTUNITY [N]
 
-### Backend Engineer @ Acme Corp
-
-📅 A 08-17
-🎯 U 08-30
-📍 Remote
-🔗 [Job Posting](https://example.com/jobs/123)
-📮 LinkedIn
-
-> Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
-> **Remote-first**.
+...
 
 ----
 
-# 📡 EVENT RADAR [1]
+# 📡 EVENT RADAR [N]
 
-### ⓐ Rooftop Mixer This Saturday
-
-📅 S 08-29 18:00
-📍 Alumni Center Rooftop
-🎟️ 🆓Free [📩RSVP](https://example.com/mixer/rsvp)
-📨 Alumni Association `events@alumni.example.edu`
-🪧 [You're invited: rooftop mixer](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e602)
-
-> An **evening mixer** 🌇 for alumni & guests,
-> with light snacks 🍢 and a skyline view.
+...
 
 ----
 
-## 📬 EMAIL INBOX SWEPT [15]
+# 📬 EMAIL INBOX SWEPT [N]
 
-### 🏦 Admin [2\15]
-
-#### 💎🚨 Tuition due Friday
-
-📮 University Bursar `bursar@university.edu`
-🔗 [Tuition payment due Friday](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f6)
+...
 ```
+
 
 
 
