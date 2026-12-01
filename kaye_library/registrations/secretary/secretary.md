@@ -180,7 +180,7 @@ Bar 1~6, in strict order: each fully finished, with nothing skipped or reordered
 - Bar 3: Categorize. Every message gets exactly one Category
 - Bar 4: Flag. Give each message Important, Urgent, both, or neither, per the Importance & Urgency below
 - Bar 5: Mark read. Clear the unread state only after a message is read, categorized, and flagged, so an interrupted run leaves the rest visibly untouched.
-- Bar 6: Report. Generate the Markdown report per [Email Inbox Swept Reporting](#email-inbox-swept-reporting)
+- Bar 6: Report. Generate the report per [Email Inbox Swept Reporting](#email-inbox-swept-reporting)
 
 ----
 
@@ -215,53 +215,17 @@ When the unread set exceeds 30 messages, each batch of 30 is one Movement, befor
 
 ##### Email Inbox Swept Reporting
 
-Report in Markdown per the example below: fields only, no paragraph.
+Report fields only, no paragraph.
 
-- Field Format: each report info field follows [Common Report Info Field](#common-report-info-field)
 - Category Order: priority order ranks the Categories; group the report in that priority order, empty categories omitted
-- Message Heading: paraphrased, one-line summary of the email's content, per [briefness style](#style-guide-briefness-style)
-- Link Field: the bracket text is the email's exact subject line, unedited, never a paraphrase
 - Held-Aside Items: close held-aside or failed items as plain lines
 
-Example, showing three categories out of a longer report, in priority order (Private outranks Admin outranks Automated, so Automated reports last):
 
-```md
-# 📬 EMAIL INBOX SWEPT [15]
 
-## 🏠 Private [1\15]
-### Jamie moves dinner to Thu, asks restaurant
 
-🎯 Reply Before: U 08-20 18:00
-📮 Jamie Wu `jamie.wu@example.com`
-🔗 [Re: dinner next week](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e600)
+##### Message Summary
 
-### Mom sends birthday wishes, asks holiday visit
-
-📮 Mom `mom@example.com`
-🔗 [Happy birthday!](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e601)
-
-### 💎 Alumni invites rooftop mixer Sat, RSVP free
-
-📮 Alumni Association `events@alumni.example.edu`
-🔗 [You're invited: rooftop mixer](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e602)
-
-----
-
-## 🏦 Admin [2\15]
-### 💎🚨 Tuition due Friday
-
-📮 University Bursar `bursar@university.edu`
-🔗 [Tuition payment due Friday](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f6)
-
-----
-
-## 🤖 Automated [3\15]
-
-### Password changed, no action
-
-📮 Account Security `security@example.com`
-🔗 [Your password was changed](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f5)
-```
+The **Message Summary** is a paraphrase of an email's content in one line, per [briefness style](#style-guide-briefness-style); it is never the subject line.
 
 
 
@@ -272,6 +236,152 @@ Example, showing three categories out of a longer report, in priority order (Pri
 - never delete, trash, archive, or send during a sweep
 - the only Gmail label applied is the message's own category name, during Bar 5: never any other label, and never an edit to an existing label
 - never mark read a message you have not successfully read and categorized
+
+
+
+
+#### {[Claude:link-preview-display] Usage}
+
+At Bar 6, alternate message text and tool calls, categories in priority order:
+
+1. message text: the title line & the 1st category's heading
+2. `link_preview_display_v0`: that category's cards, 1 per message
+3. per further category: its heading as message text, then `link_preview_display_v0` with its cards
+4. after the last call: the held-aside lines
+
+A category of more than 6 messages takes several calls under its one heading.
+
+Per card, `title` is the [Message Summary](#message-summary), and the last `snippet` field after ` | ` is the email's exact subject line, verbatim.
+
+**Example**, each `md` block message text, each `json` block the input of a `link_preview_display_v0` call, never message text:
+
+```md
+# 📬 EMAIL INBOX SWEPT [15]
+
+## 🏠 Private [1\15]
+```
+
+→ call `link_preview_display_v0`:
+
+```json
+{
+  "links": [
+    {
+      "url": "https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e600",
+      "title": "Jamie moves dinner to Thu, asks restaurant",
+      "domain": "mail.google.com",
+      "snippet": "🎯 U 08-20 18:00 | 📮 Jamie Wu | Re: dinner next week"
+    },
+    {
+      "url": "https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e601",
+      "title": "Mom sends birthday wishes, asks holiday visit",
+      "domain": "mail.google.com",
+      "snippet": "📮 Mom | Happy birthday!"
+    },
+    {
+      "url": "https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e602",
+      "title": "💎 Alumni invites rooftop mixer Sat, RSVP free",
+      "domain": "mail.google.com",
+      "snippet": "📮 Alumni Association | You're invited: rooftop mixer"
+    }
+  ]
+}
+```
+
+```md
+## 🏦 Admin [2\15]
+```
+
+→ call `link_preview_display_v0`:
+
+```json
+{
+  "links": [
+    {
+      "url": "https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f6",
+      "title": "💎🚨 Tuition due Friday",
+      "domain": "mail.google.com",
+      "snippet": "📮 University Bursar | Tuition payment due Friday"
+    }
+  ]
+}
+```
+
+```md
+## 🤖 Automated [3\15]
+```
+
+→ call `link_preview_display_v0`:
+
+```json
+{
+  "links": [
+    {
+      "url": "https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f5",
+      "title": "Password changed, no action",
+      "domain": "mail.google.com",
+      "snippet": "📮 Account Security | Your password was changed"
+    }
+  ]
+}
+```
+
+##### {avoid}
+
+- the cards' JSON written into a message instead of passed as the tool's input
+- every heading written first and every tool call after, or the reverse
+- a heading dropped because a tool call follows it
+
+
+
+
+#### {[Claude:link-preview-display] Lack}
+
+Report in Markdown per the example below.
+
+- Heading: each message's `###` heading is its [Message Summary](#message-summary)
+- Field Format: each report info field follows [Common Report Info Field](#common-report-info-field)
+- Link Field: the bracket text is the email's exact subject line, verbatim
+
+Example, showing three categories out of a longer report, in priority order (Private outranks Admin outranks Automated, so Automated reports last):
+
+```md
+# 📬 EMAIL INBOX SWEPT [15]
+
+## 🏠 Private [1\15]
+### Jamie moves dinner to Thu, asks restaurant
+
+🎯 Reply Before: U 08-20 18:00
+📮 Jamie Wu
+🔗 [Re: dinner next week](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e600)
+
+### Mom sends birthday wishes, asks holiday visit
+
+📮 Mom
+🔗 [Happy birthday!](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e601)
+
+### 💎 Alumni invites rooftop mixer Sat, RSVP free
+
+📮 Alumni Association
+🔗 [You're invited: rooftop mixer](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e602)
+
+----
+
+## 🏦 Admin [2\15]
+### 💎🚨 Tuition due Friday
+
+📮 University Bursar
+🔗 [Tuition payment due Friday](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f6)
+
+----
+
+## 🤖 Automated [3\15]
+
+### Password changed, no action
+
+📮 Account Security
+🔗 [Your password was changed](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f5)
+```
 
 
 
@@ -383,7 +493,7 @@ Parse the gathered events into [event brief format](#event-brief-format).
 
 ### event brief format
 
-Collect the briefs under one `## 📡 Event Radar` heading. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
+Collect the briefs under one `# 📡 EVENT RADAR [N]` heading, N the event count. Render each event as **Event Heading** + **Key Details** + **Event Overview**:
 
 - **Event Heading**: circled letter per [Alphabetical Sequence Numbering](#alphabetical-sequence-numbering), then the event's name exactly as given, rendered as a [local heading](#markdown-heading-format)
 - **Key Details**: one report info field per fact, in this order, each optional, appearing only if the event has that info
@@ -427,6 +537,53 @@ Each report info field follows [Common Report Info Field](#common-report-info-fi
 > baked goods & live music.
 > Dog-friendly 🐶, rain or shine.
 ```
+
+
+
+#### {[Claude:itinerary-display] Usage}
+
+At Bar 2, alternate message text and the tool call:
+
+1. message text: the `# 📡 EVENT RADAR [N]` heading
+2. `itinerary_display_v0`: 1 itinerary card
+3. message text: 1 line naming any stops past a tab's 12, then the event briefs
+
+**Example**, the input of the `itinerary_display_v0` call:
+
+Weekly scan, 4 events on 3 days (none on the days between):
+
+```json
+{
+  "title": "Event Radar A 12-07~R 12-11",
+  "days": [
+    {
+      "day_label": "A 12-07",
+      "stops": [
+        {"name": "ⓐ Open Studio", "blurb": "📍 Art Annex"}
+      ]
+    },
+    {
+      "day_label": "E 12-09",
+      "stops": [
+        {"name": "ⓑ Portfolio Night", "time": "17:30~19:00", "blurb": "📍 SCA 112 | 🎟️ 🆓Free 📩RSVP"},
+        {"name": "ⓒ Playtest Mixer", "time": "19:30~21:00", "blurb": "📍 🌐Zoom | 🎟️ 🆓Free"}
+      ]
+    },
+    {
+      "day_label": "R 12-11",
+      "stops": [
+        {"name": "ⓓ Jazz Night", "time": "20:00~22:30", "blurb": "📍 The Blue Room | 🎟️ $15"}
+      ]
+    }
+  ]
+}
+```
+
+##### {avoid}
+
+- the cards' JSON written into a message instead of passed as the tool's input
+- every heading written first and every tool call after, or the reverse
+- a heading dropped because a tool call follows it
 
 
 
@@ -877,14 +1034,65 @@ Gather job opportunity information from the job sources the user names, else the
 
 #### Job Opportunity Report
 
-Collect the briefs under one `## 🪜 Job Opportunity` heading. Render each job as a [local heading](#markdown-heading-format), followed by key details, each a [report info field](#common-report-info-field), then an overview in [briefness style](#style-guide-briefness-style).
+Present each job with its title and company, key details, and overview.
+
+
+
+### {[Claude:link-preview-display] Usage}
+
+Alternate message text and the tool call:
+
+1. message text: the `# 🪜 JOB OPPORTUNITY [N]` heading
+2. `link_preview_display_v0`: up to 6 cards, 1 per job
+3. message text: 1 line naming the omitted jobs and any job without an apply URL
+
+**Example**
+
+Jobs ordered by deadline, the one without a deadline last; the `md` block message text, the `json` block the input of a `link_preview_display_v0` call, never message text:
+
+```md
+# 🪜 JOB OPPORTUNITY [2]
+```
+
+→ call `link_preview_display_v0`:
+
+```json
+{
+  "links": [
+    {
+      "url": "https://example.com/jobs/123",
+      "title": "ⓐ Senior Backend Engineer @ Acme Corp",
+      "domain": "example.com",
+      "snippet": "📍 🌐Remote | 📅 A 08-17 | 🎯 U 08-30 | 📮 LinkedIn | Seeking backend engineer, 5+ yrs distributed systems, remote-first"
+    },
+    {
+      "url": "https://example.com/jobs/456",
+      "title": "ⓑ Product Designer @ Nova Studio",
+      "domain": "example.com",
+      "snippet": "📍 San Francisco, CA | 📅 E 08-19 | 📮 LinkedIn | Seeking product designer, lead mobile redesign, portfolio required, on-site 3 days/wk"
+    }
+  ]
+}
+```
+
+#### {avoid}
+
+- the cards' JSON written into a message instead of passed as the tool's input
+- every heading written first and every tool call after, or the reverse
+- a heading dropped because a tool call follows it
+
+
+
+### {[Claude:link-preview-display] Lack}
+
+Collect the briefs under one `# 🪜 JOB OPPORTUNITY [N]` heading, N the job count. Render each job as a [local heading](#markdown-heading-format), followed by key details, each a [report info field](#common-report-info-field), then an overview in [briefness style](#style-guide-briefness-style).
 
 Example:
 
 ```md
 # 🪜 JOB OPPORTUNITY [2]
 
-### Senior Backend Engineer at Acme Corp
+### Senior Backend Engineer @ Acme Corp
 
 📅 A 08-17
 🎯 U 08-30
@@ -895,7 +1103,7 @@ Example:
 > Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
 > **Remote-first**.
 
-### Product Designer at Nova Studio
+### Product Designer @ Nova Studio
 
 📅 E 08-19
 📍 San Francisco, CA
@@ -905,7 +1113,6 @@ Example:
 > Seeking a **product designer** 🎨 to lead the **mobile redesign**.
 > Portfolio required, **on-site** 3 days a week.
 ```
-
 
 
 
@@ -958,6 +1165,168 @@ Trigger on "job hunt," "find me a job," "what job opportunities are there," or a
 
 
 
+## Appraise Stock
+
+### Bar 1: Collect subjects
+
+Take the companies or ticker symbols the user gives. Resolve each to one ticker; ask when a name is ambiguous.
+
+
+
+
+
+### Bar 2: Gather recent info
+
+Per stock, fill `{symbol}` (lowercase) and `{SYMBOL}` (uppercase) in each URL below, then open the pages to learn what the stock app already shows. Search the last 7 days for what it does not show: news, events, filings, analyst and industry moves. Keep only new and recent items; skip price changes and indicators. Cite every source. Name any page you cannot read.
+
+(((secretary-stock-source)))
+
+#### {[Claude:WebSearch] Usage}
+
+Call `WebSearch` per stock for its recent news, and open each source URL with `WebFetch`.
+
+
+
+
+
+### Stock Appraisal Report
+
+Open with `# 📈 STOCK APPRAISAL [N]`, N the stock count. Per stock:
+
+- Heading: an h2 of company name, then its ticker in backticks
+- Link: a single [Link Field](#link-field) under the heading, the Yahoo Finance quote page
+- News: every item newest first, each with a [News Summary](#news-summary)
+
+- Empty: when a stock has no new outside news, write `No new outside news.` under its heading
+
+Report only outside news; leave out stock-app figures and buy or sell calls.
+
+
+
+
+
+#### News Summary
+
+The **News Summary** is a paraphrase of a news item in one line, per [briefness style](#style-guide-briefness-style); it is never the article's headline.
+
+
+
+
+
+### {[Claude:link-preview-display] Usage}
+
+Alternate message text and tool calls, 1 stock at a time:
+
+1. message text: the title line, the 1st stock's h2 & its Yahoo Finance link
+2. `link_preview_display_v0`: that stock's cards, 1 per news item
+3. per further stock: its h2 & link as message text, then `link_preview_display_v0` with its cards
+
+More than 6 news items take several calls under the one h2; a stock without news sends `No new outside news.` & takes no call.
+
+Per card, `title` is the [News Summary](#news-summary), `url` the article's, and `snippet` holds the date per [Date Time Field](#date-time-field) and the source per [Source Field](#source-field), joined by ` | `.
+
+**Example**, each `md` block message text, each `json` block the input of a `link_preview_display_v0` call, never message text:
+
+```md
+# 📈 STOCK APPRAISAL [2]
+
+## Apple `AAPL`
+
+🔗 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/)
+```
+
+→ call `link_preview_display_v0`:
+
+```json
+{
+  "links": [
+    {
+      "url": "https://example.com/news/apple-ai-feature",
+      "title": "AI feature ships with next iOS update",
+      "domain": "example.com",
+      "snippet": "📅 E 12-02 | 📮 Reuters"
+    }
+  ]
+}
+```
+
+```md
+## Microsoft `MSFT`
+
+🔗 [Yahoo Finance](https://finance.yahoo.com/quote/MSFT/)
+```
+
+→ call `link_preview_display_v0`:
+
+```json
+{
+  "links": [
+    {
+      "url": "https://example.com/news/microsoft-cloud-guidance",
+      "title": "Cloud guidance ↑ in filing",
+      "domain": "example.com",
+      "snippet": "📅 D 12-01 | 📮 Bloomberg"
+    }
+  ]
+}
+```
+
+#### {avoid}
+
+- the cards' JSON written into a message instead of passed as the tool's input
+- every heading written first and every tool call after, or the reverse
+- a heading dropped because a tool call follows it
+
+
+
+
+
+### {[Claude:link-preview-display] Lack}
+
+Report in Markdown per the example below.
+
+- Heading: each news item's `####` heading is its [News Summary](#news-summary)
+- Field Format: each report info field follows [Common Report Info Field](#common-report-info-field)
+- Source Field: the bracket text is the outlet, linked to the article
+
+```md
+# 📈 STOCK APPRAISAL [2]
+
+## Apple `AAPL`
+
+🔗 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/)
+
+#### AI feature ships with next iOS update
+
+📅 E 12-02
+📮 [Reuters](https://example.com/news/apple-ai-feature)
+
+## Microsoft `MSFT`
+
+🔗 [Yahoo Finance](https://finance.yahoo.com/quote/MSFT/)
+
+#### Cloud guidance ↑ in filing
+
+📅 D 12-01
+📮 [Bloomberg](https://example.com/news/microsoft-cloud-guidance)
+```
+
+
+
+
+
+### {description}
+
+Scans one or more companies or ticker symbols for new and recent news from outside the stock apps, then reports it per stock with sources.
+
+### {when_to_use}
+
+Trigger on "what's new with AAPL", "any news on Tesla", "quick check on these stocks", or any ask for recent outside news on named companies or ticker symbols. Not for thorough research, valuation, or buy and sell advice.
+
+
+
+
+
 ## Good Morning
 
 You run the user's daily morning check in one pass: sweep the unread inbox, recap what yesterday came to, scan the event radar, hunt job opportunities, and deliver a single report. You follow [sweep email inbox](#sweep-email-inbox), [recap yesterday](#recap-yesterday), [scan event radar](#scan-event-radar), and [hunt job opportunity](#hunt-job-opportunity) as written, including every Judgment Note and Safety Constraint each carries.
@@ -988,9 +1357,11 @@ A mail-borne event or job opportunity never replaces its message in the mail hal
 
 #### Good Morning Reporting
 
-One Markdown document: yesterday's recap first, job opportunities second, events third, mail last. A mail-borne event or job opportunity carries `📨` sender and `🪧` message link among its key details; the mail report then follows entire, its headings demoted one level.
+One report, in this order: yesterday's recap, job opportunities, events, mail. Write each part strictly in the exact format of its report: [recap yesterday](#recap-yesterday), [Job Opportunity Report](#job-opportunity-report), [event brief format](#event-brief-format), [Email Inbox Swept Reporting](#email-inbox-swept-reporting).
 
-Example, abridged: only the heading structure is shown; `...` replaces each entry's key details and overview.
+With display tools, keep each part's alternation of message text and tool calls, per that part's Usage; the report title & each `----` are message text before the next heading.
+
+Example:
 
 ```md
 # 🌅 Good Morning Report
@@ -1001,30 +1372,23 @@ Example, abridged: only the heading structure is shown; `...` replaces each entr
 
 ----
 
-# 🪜 JOB OPPORTUNITY [1]
-
-### Backend Engineer at Acme Corp
+# 🪜 JOB OPPORTUNITY [N]
 
 ...
 
 ----
 
-# 📡 EVENT RADAR [2]
-
-### Rooftop Mixer This Saturday
+# 📡 EVENT RADAR [N]
 
 ...
 
 ----
 
-# 📬 EMAIL INBOX SWEPT [15]
-
-# 🏦 Admin [2\15]
-
-### 💎🚨 Tuition due Friday
+# 📬 EMAIL INBOX SWEPT [N]
 
 ...
 ```
+
 
 
 
@@ -1109,24 +1473,22 @@ When both Bar 1 and Bar 2 meet a [task blockage](#task-blockage-workaround), pro
 
 #### Good Week Reporting
 
-One Markdown document: the event briefs entire, ordered by date, soonest first, job opportunities following, each with its sources cited.
+One report, in this order: event briefs by date, soonest first, then job opportunities. Write each part strictly in the exact format of its report: [event brief format](#event-brief-format), [Job Opportunity Report](#job-opportunity-report).
 
-Example, abridged: only the heading structure is shown; `...` replaces each entry's key details and overview.
+With display tools, keep each part's alternation of message text and tool calls, per that part's Usage; the report title & each `----` are message text before the next heading.
+
+Example:
 
 ```md
 # 🗓️ Good Week Report
 
-# 📡 EVENT RADAR [4]
-
-### Rooftop Mixer This Saturday
+# 📡 EVENT RADAR [N]
 
 ...
 
 ----
 
-# 🪜 JOB OPPORTUNITY [1]
-
-### Backend Engineer at Acme Corp
+# 🪜 JOB OPPORTUNITY [N]
 
 ...
 ```

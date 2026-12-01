@@ -202,6 +202,11 @@ flowchart LR
     hunt_job_opportunity --> field_location
     hunt_job_opportunity --> field_link
     hunt_job_opportunity --> field_source
+    appraise_stock["appraise-stock"] --> agent_task_blockage_workaround
+    appraise_stock --> style_briefness_style
+    appraise_stock --> field_date_time
+    appraise_stock --> field_link
+    appraise_stock --> field_source
     recap_yesterday["recap-yesterday"] --> element_dt_watch_day
     recap_today["recap-today"] --> element_dt_watch_day
     recap_yesterday --> style_briefness_style

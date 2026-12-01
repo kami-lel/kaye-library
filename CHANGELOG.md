@@ -1,9 +1,5 @@
 # kaye-library CHANGELOG
 
-<!--
-todo good morning incl finance report
--->
-
 
 
 
@@ -30,7 +26,26 @@ todo good morning incl finance report
 
 ### Security
 
-[unreleased]: https://github.com/kami-lel/kaye-library/compare/v1.6.2...dev
+[unreleased]: https://github.com/kami-lel/kaye-library/compare/v1.6.3...dev
+
+## 2026-12-01: Patch Release [1.6.3]
+
+### Added
+
+- `appraise-stock`: scans companies or ticker symbols for new outside news, one report section per stock, link preview cards where `Claude:link-preview-display` is present; its stock app URLs live in `secretary/stock-sources.md`, spliced by the library-registered `secretary-stock-source` substitution
+- `scan-event-radar-daily`, `scan-event-radar-weekly`: an itinerary card, one tab per day, ahead of the Markdown briefs where `Claude:itinerary-display` is present
+- `hunt-job-opportunity`, `sweep-email-inbox`: link preview cards where `Claude:link-preview-display` is present, the jobs one card per job and the mail one call per category; the Markdown reports stay for every other target
+
+### Changed
+
+- `play-suite`: a subagent-mode Voice's `Agent` call now sets every field, its `description` `<emoji> Solo Voice`, and a minimal `model` and `effort` guessed from the Voice's Movements
+
+### Fixed
+
+- `good-morning`, `good-week`: reports no longer come out condensed; each Reporting node states the report order and sends each part to the exact format of its own skill
+- `sweep-email-inbox`, `appraise-stock`, `hunt-job-opportunity`, `scan-event-radar-daily`, `scan-event-radar-weekly`, `good-morning`, `good-week`: report headings no longer vanish between display tool calls; each heading is written as message text right before the tool call it heads, never as the cards' JSON
+
+[1.6.3]: https://github.com/kami-lel/kaye-library/compare/v1.6.2...v1.6.3
 
 ## 2026-11-28: Patch Release [1.6.2]
 

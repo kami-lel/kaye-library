@@ -276,7 +276,7 @@ class TestPlaySuiteDispatch:
     @pytest.mark.parametrize(
         "surface, needle",
         [
-            ("claude-vsc", "1 `Agent` call in the background"),
+            ("claude-vsc", "1 `Agent` call, its fields set as follows"),
             ("hermes", "1 `delegate_task` call"),
             ("codex", "With no subagent tool, run every instrumental Voice"),
         ],

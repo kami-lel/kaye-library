@@ -384,7 +384,19 @@ When halting for [Plan for Suite: Rework](#plan-for-suite-rework), load `rework-
 
 #### {[Claude:Agent~] Usage}
 
-Start a subagent-mode Voice with 1 `Agent` call in the background, its prompt naming the Plan file and the Voice, and carrying nothing else.
+Start a subagent-mode Voice with 1 `Agent` call, its fields set as follows:
+
+- `subagent_type`: `general-purpose`
+- `description`: the Voice's emoji, then `Solo Voice`, eg `🎻 Solo Voice`
+- `prompt`: 1 line naming the Plan file by absolute path and the Voice, eg `Run the 🎻 Violin Voice of /abs/path/plan-file.md`
+- `run_in_background`: `true`
+- `model` and `effort`: the lowest pair that meets every End State of the Voice's Movements, eg `haiku` and `low` for spelled-out edits, `sonnet` and `medium` for ordinary coding, `opus` and `high` for design calls or a subtle bug
+
+Between 2 values, take the lower.
+
+##### {avoid}
+
+Setting `isolation`; choosing `fork`; putting anything in `prompt` beyond the Plan file and the Voice; asking the user for `model` or `effort`; `fable` model; `xhigh` or `max` effort unless the user asks.
 
 #### {[Hermes:delegate_task] Usage}
 
