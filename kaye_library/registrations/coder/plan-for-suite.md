@@ -416,19 +416,49 @@ When halting for [Plan for Suite: Rework](#plan-for-suite-rework), load `rework-
 
 #### {[Claude:Agent~] Usage}
 
+<!--
+FIXME still need mpv
+-->
+
 Start a subagent-mode Voice with 1 `Agent` call, its fields set as follows:
 
 - `subagent_type`: `general-purpose`
 - `description`: the Voice's emoji, then `Solo Voice`, eg `🎻 Solo Voice`
 - `prompt`: 1 line naming the Plan file by absolute path and the Voice, eg `Run the 🎻 Violin Voice of /abs/path/plan-file.md`
 - `run_in_background`: `true`
-- `model` and `effort`: the lowest pair that meets every End State of the Voice's Movements, eg `haiku` and `low` for spelled-out edits, `sonnet` and `medium` for ordinary coding, `opus` and `high` for design calls or a subtle bug
+- `model` and `effort`: per [Model and Effort](#model-and-effort)
 
-Between 2 values, take the lower.
+###### Model and Effort
+
+Allowed values, high to low:
+
+- `model`: `sonnet`, `haiku`
+- `effort`: `medium`, `low`
+
+Pick each separately:
+
+1. start at least 1 tier below your own, counting on the full ladder; if yours is already the lowest, use the lowest
+   - `model`: `fable` > `opus` > `sonnet` > `haiku`
+   - `effort`: `max` > `xhigh` > `high` > `medium` > `low`
+2. go lower still when you deem it will meet every End State of the Voice's Movements
+
+###### Escalation
+
+When the Voice reports an End State unmet, you may rerun it once:
+
+1. ask the user to approve, naming the unmet End State and the new `model` and `effort`
+2. raise each by 1 tier within the allowed values, even past your starting limit
+
+Halt per [Plan for Suite: Rework](#plan-for-suite-rework) instead if any of these holds:
+
+- neither value can rise
+- the user declines
+- the rerun fails too
+- the report shows a mismatch with the Plan
 
 ##### {avoid}
 
-Setting `isolation`; choosing `fork`; putting anything in `prompt` beyond the Plan file and the Voice; asking the user for `model` or `effort`; `fable` model; `xhigh` or `max` effort unless the user asks.
+Setting `isolation`; choosing `fork`; putting anything in `prompt` beyond the Plan file and the Voice; asking the user to choose `model` or `effort`; any value outside the allowed ones, even in a rerun.
 
 #### {[Hermes:delegate_task] Usage}
 
