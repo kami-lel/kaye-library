@@ -138,8 +138,8 @@ class TestPlanForSuiteDecide:
         [
             "open with a Movement that cuts it",
             "that Movement also plants the linked worktree",
-            "favor the Main Voice",
-            "stretch of 3+ Movements you perform alone",
+            "Use instrumental Voices whenever possible",
+            "every Voice holds at least 5 Movements",
         ],
     )
     def test_decides_branch_worktree_and_voices(self, needle):

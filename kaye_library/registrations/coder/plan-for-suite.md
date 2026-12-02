@@ -82,11 +82,13 @@ Record no Order field. With only the Main Voice, the Movement numbers give the o
 
 ##### Voice Split
 
-Deciding how many Voices to run is a balance: more Voices means more parallel work, so the Suite finishes sooner.
+Use instrumental Voices whenever possible.
 
-- Default to more Voices: split the work into as many parallel Voices as its dependencies allow
-- Do not split too fine: every Voice holds at least 5 Movements; below that, combine its tasks into another Voice
-- When both pull against each other, take the most Voices that still keep every Voice at 5 or more Movements
+- split the work into as many parallel Voices as its dependencies and files allow
+- find the split before numbering any Movement, drawing Movement Scopes so that Voices share no file
+- every Voice holds at least 5 Movements; below that, combine its tasks into another Voice
+- take the most Voices that keep every Voice at 5 or more Movements
+- when no work qualifies for an instrumental Voice, say why in `## Context`
 
 
 
@@ -209,7 +211,7 @@ If stale merged branches are in the way, add 1 Movement that prunes them per [Pr
 
 ###### Instrumental Voice Movements
 
-Form an instrumental [Voice](#movement-voice-and-suite) only if the Suite has a feature branch and a stretch of 3+ Movements you perform alone whose Scopes share no file with the Main Voice or any other Voice. Otherwise keep the work in the Main Voice; favor the Main Voice and keep the Voice count low.
+If the Suite has a feature branch, form instrumental [Voices](#movement-voice-and-suite), per [Voice Split](#voice-split), from the Movements you perform alone whose Scopes share no file with the Main Voice or any other Voice running alongside them. Keep all other work in the Main Voice.
 
 Each Voice formed adds 2 housekeeping Movements:
 

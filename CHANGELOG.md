@@ -1,8 +1,7 @@
 # kaye-library CHANGELOG
 
 <!--
-BUG multiple voices utilization always avoided as 1st step
-FIXME subagent must use even lower tier
+Fixme subagent must use even lower tier
 Fixme reduce CLAUDE.md to save token for subagent
 -->
 
@@ -26,6 +25,7 @@ Fixme reduce CLAUDE.md to save token for subagent
 
 - `plan-for-suite`: in Claude Code, approving the Plan saves it and asks whether to start `play-suite`, instead of running it at once
 - `plan-for-suite`: the Plan file must work on its own, so it and the codebase alone are enough to play the Suite
+- `plan-for-suite`: instrumental Voices are used whenever possible, each still holding at least 5 Movements; a Plan with only the Main Voice says why
 - `plan-for-suite`: the `## Order` graph is always a top-down Mermaid `graph TD`, each node labeled with its whole Movement heading
 - `style-markdown-diagrams`: its heading `Diagrams` is now `Mermaid Diagrams`, anchor `#mermaid-diagrams`
 
