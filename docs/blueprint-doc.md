@@ -31,10 +31,12 @@ flowchart LR
     agent_files_and_folders --> element_dt_year_month_day_format["element-dt-year-month-day-format"]
     sync_unit_test --> element_triage_tags["element-triage-tags"]
     review_gaps["review-gaps"] --> element_triage_tags
-    coder --> element_triage_tags
-    coder --> repo_structure["repo-structure"]
+    coder --> working_with_git["working-with-git"]
     coder --> proj_context_engineering["proj-context-engineering"]
     coder --> style_briefness_style["style-briefness-style"]
+    coder --> style_letter_case_commentary_case["style-letter-case-commentary-case"]
+    coder --> style_letter_case_title_case["style-letter-case-title-case"]
+    coder --> style_letter_case_pascal_case["style-letter-case-pascal-case"]
     coder --> style_letter_case_snake_case["style-letter-case-snake-case"]
     coder --> style_letter_case_all_caps["style-letter-case-all-caps"]
     coder_command_usage_message["coder-command-usage-message"] --> style_letter_case_all_caps
@@ -225,8 +227,8 @@ flowchart LR
     chat_kaye["chat-kaye"] --> chat
     chat_kaye --> persona
     element_alphabetical_sequence_numbering_in_chat --> element_alphabetical_sequence_numbering["element-alphabetical-sequence-numbering"]
-    coder --> chat
-    coder --> persona
+    coder --> chat_basic
+    coder --> persona_coder["persona-coder"]
     rapid --> style_markdown
 ```
 
@@ -234,7 +236,7 @@ flowchart LR
 
 Every blueprint registers in `kaye_library/registrations/<group>/<group>_bp.py` through the helpers of `registrations/_common.py`: `register_exportable`, `register_prompt`, `register_internal` and `register_abbr_glossary`, bound to the `kaye-library` consumer by the engine's `bind_registrars`, plus the engine's `register_node`, `register_leaf` and `glossary_blueprint`, which `_common.py` re-exports. They are `kaye-engine` public API, so a third consumer builds its own the same way; see the engine's [Registration Helpers](https://github.com/kami-lel/kaye-engine/blob/dev/docs/prompt-doc.md#registration-helpers). A blueprint is built whole before it registers, never edited afterwards.
 
-`chat` and `persona` are internal and persona-free; `chat-kaye`, `chat-basic-kaye` and `coder` stack on them and turn `for Kaye` and `in chat` on, so the entry's render profile picks the persona and the chat format. A consumer replaces `chat` or `persona` in place with `override_blueprint`, so every entry picks up its version by name, and re-homes `chat-kaye` into its plugin with `override_exportable`; `coder` never depends on `chat-kaye`, so what a consumer adds there stays out of `coder`.
+`chat`, `persona` and `persona-coder` are internal and persona-free. `chat-kaye` and `chat-basic-kaye` turn `for Kaye` and `in chat` on, `coder` only `for Kaye`, so the entry's render profile picks the persona and the chat format. A consumer replaces `chat`, `persona` or `persona-coder` in place with `override_blueprint`, so every entry picks up its version by name, and re-homes `chat-kaye` into its plugin with `override_exportable`; `coder` stands on `chat-basic` and `persona-coder`, so what a consumer adds to `chat`, `persona` or `chat-kaye` stays out of `coder`.
 
 ## Blueprint Invocation Graph
 

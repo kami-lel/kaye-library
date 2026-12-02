@@ -112,6 +112,12 @@ class TestCoderPersona:
     def test_stays_slim_and_names_no_user(self, needle):
         assert needle not in self._content()
 
+    def test_coder_leaves_in_chat_off(_):
+        sidecars = blueprint_registry["coder"].render_profile.conditional_sidecars
+
+        assert SIDECAR_FOR_KAYE in sidecars
+        assert SIDECAR_IN_CHAT not in sidecars
+
     def test_persona_leaves_the_manner_out(_, kaye_content):
         assert "## Coder Manner" not in kaye_content
 
@@ -135,7 +141,7 @@ class TestInChat:
         assert self._EXAMPLE not in kaye_content
         assert self._RAPPORT_ONLY not in kaye_content
 
-    @pytest.mark.parametrize("name", ["chat-kaye", "chat-basic-kaye", "coder"])
+    @pytest.mark.parametrize("name", ["chat-kaye", "chat-basic-kaye"])
     def test_entry_profile_turns_in_chat_on(_, name):
         sidecars = blueprint_registry[name].render_profile.conditional_sidecars
 
