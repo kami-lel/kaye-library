@@ -1,5 +1,14 @@
 # kaye-library CHANGELOG
 
+<!--
+Bug multiple voices utilization always avoided as 1st step
+Fixme reduce CLAUDE.md to save token for subagent
+Fixme subagent must use even lower tier
+Fixme plan for suite dep graph format: TD, full mvmt heading
+Fixme plan file should not dep on other plan/design/tech file
+Fixme approve plan = save it, ask again if to start it
+-->
+
 
 
 
@@ -28,6 +37,18 @@
 
 [unreleased]: https://github.com/kami-lel/kaye-library/compare/v1.6.3...dev
 
+
+
+
+
+
+
+
+
+
+
+
+
 ## 2026-12-01: Patch Release [1.6.3]
 
 ### Added
@@ -47,6 +68,18 @@
 
 [1.6.3]: https://github.com/kami-lel/kaye-library/compare/v1.6.2...v1.6.3
 
+
+
+
+
+
+
+
+
+
+
+
+
 ## 2026-11-28: Patch Release [1.6.2]
 
 ### Added
@@ -61,6 +94,18 @@
 - README and docs name the assistant Kaye
 
 [1.6.2]: https://github.com/kami-lel/kaye-library/compare/v1.6.1...v1.6.2
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## 2026-11-27: Patch Release [1.6.1]
 
