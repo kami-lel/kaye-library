@@ -1,9 +1,5 @@
 # kaye-library CHANGELOG
 
-<!--
-Fixme subagent must use even lower tier
-Fixme reduce CLAUDE.md to save token for subagent
--->
 
 
 
@@ -21,11 +17,18 @@ Fixme reduce CLAUDE.md to save token for subagent
 
 ### Added
 
+- `persona-coder`: internal, replaceable persona of `coder`, holding Signature and the new Coder Manner node
+
 ### Changed
 
+- `coder`: rewritten for a code agent as work loop, scope, editing, verification, autonomy, debugging, and report rules; its chat-era duties, the programming language codes, and the second copy of both coder glossaries are gone
+- `coder`: depends on `chat-basic` and `persona-coder` instead of `chat` and `persona`, so what a consumer adds to those two no longer reaches it; the rapport format (`{in chat}`) is gone from it
+- `coder`: adds Working with Git and the Commentary, Title, Kebab, and Pascal letter cases, naming new non-code files in Kebab Case; takes only the triage tag definition and meanings; no longer carries Repository Structure
+- `coder`: invokes `sync-unit-test` only when tests fail after an intended behavior change
 - `plan-for-suite`: in Claude Code, approving the Plan saves it and asks whether to start `play-suite`, instead of running it at once
 - `plan-for-suite`: the Plan file must work on its own, so it and the codebase alone are enough to play the Suite
 - `plan-for-suite`: instrumental Voices are used whenever possible, each still holding at least 5 Movements; a Plan with only the Main Voice says why
+- `plan-for-suite`: in Claude Code, a subagent Voice runs at least 1 `model` tier and 1 `effort` tier below the main session, lower still when that will do, never `fable`, `opus`, `high`, `xhigh`, or `max`
 - `plan-for-suite`: the `## Order` graph is always a top-down Mermaid `graph TD`, each node labeled with its whole Movement heading
 - `style-markdown-diagrams`: its heading `Diagrams` is now `Mermaid Diagrams`, anchor `#mermaid-diagrams`
 
