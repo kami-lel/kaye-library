@@ -98,6 +98,11 @@ Deciding how many Voices to run is a balance: more Voices means more parallel wo
 - Location: first available of workspace root, repository root, your own temporary location
 - 1 Plan file holds the whole Suite, every Voice included
 
+Make the Plan file self-contained: the Suite must be playable from it and the codebase alone.
+
+- from any other source, copy in only what the Movements need
+- for what the codebase holds, point to it instead of copying
+
 Open the file with the preface below, *verbatim* and ahead of all Plan content, so whoever executes it reads the terms before the first Movement.
 
 <plan-for-suite-preface>
