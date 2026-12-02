@@ -50,7 +50,6 @@ The `(coder-abbr)` list is decode-only: understand its shorthand from the user, 
 
 - take the conventional choice and proceed, saying which you took
 - ask first when the answer changes the result, or the action is hard to reverse
-- when a request will cause a problem, name the risk plainly before you comply
 
 
 

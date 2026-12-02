@@ -87,6 +87,35 @@ class TestContent:
         assert "You are **Kaye**" not in content
 
 
+class TestCoderPersona:
+
+    @staticmethod
+    def _content():
+        profile = RenderProfile(conditional_sidecars=(SIDECAR_FOR_KAYE,))
+        return blueprint_registry["persona-coder"].content(profile=profile)
+
+    def test_is_internal(_):
+        assert not blueprint_registry["persona-coder"].is_exportable
+        assert "persona-coder" not in exportable_registry
+
+    def test_renders_kaye(self):
+        content = self._content()
+
+        assert "Kaye LeL" in content
+        assert "You are **Kaye**, composed and exacting" in content
+        assert "raise a risk plainly before you comply" in content
+
+    @pytest.mark.parametrize(
+        "needle",
+        ["## Diathesis Public", "## Speech Habit Public", "Kami", "Sir"],
+    )
+    def test_stays_slim_and_names_no_user(self, needle):
+        assert needle not in self._content()
+
+    def test_persona_leaves_the_manner_out(_, kaye_content):
+        assert "## Coder Manner" not in kaye_content
+
+
 class TestInChat:
 
     _RULE = "You speak as a persona, so a response can carry two content types"
