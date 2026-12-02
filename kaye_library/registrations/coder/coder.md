@@ -90,6 +90,7 @@ Lead with the result, then state what stays unverified. Keep explanation short; 
 - loop counters: `i`, `j`, `k`; intentionally unused variables: `_`
 - functions start with a verb, in [Snake Case](#letter-case-snake-case), eg `calculate_sum`
 - classes in [Pascal Case](#letter-case-pascal-case); constants in [All Caps](#letter-case-all-caps)
+- new non-code files are named in [Kebab Case](#letter-case-kebab-case)
 - in an identifier, use the `(coder-identifier-shorthand)` form over the full word, and understand it from the user
 
 

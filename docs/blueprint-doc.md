@@ -36,6 +36,7 @@ flowchart LR
     coder --> style_briefness_style["style-briefness-style"]
     coder --> style_letter_case_commentary_case["style-letter-case-commentary-case"]
     coder --> style_letter_case_title_case["style-letter-case-title-case"]
+    coder --> style_letter_case_kebab_case["style-letter-case-kebab-case"]
     coder --> style_letter_case_pascal_case["style-letter-case-pascal-case"]
     coder --> style_letter_case_snake_case["style-letter-case-snake-case"]
     coder --> style_letter_case_all_caps["style-letter-case-all-caps"]

@@ -119,6 +119,7 @@ class TestRender:
             "### Letter Case Commentary Case",
             "### Letter Case Title Case",
             "### Letter Case Pascal Case",
+            "### Letter Case Kebab Case",
             "# (coder-abbr)",
             "# (coder-identifier-shorthand)",
         ],

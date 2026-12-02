@@ -65,6 +65,7 @@ def register_coder_blueprints():
             "style-briefness-style",
             "style-letter-case-commentary-case",
             "style-letter-case-title-case",
+            "style-letter-case-kebab-case",
             "style-letter-case-pascal-case",
             "style-letter-case-snake-case",
             "style-letter-case-all-caps",
