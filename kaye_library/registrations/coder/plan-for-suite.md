@@ -148,6 +148,11 @@ Load the skill chosen for this run — `cascade-all-movements` or `halt-each-mov
 
 delivers the finished Plan through `ExitPlanMode` tool, which is where the user approves it
 
+Approval accepts the Plan, it does not start it. Even if the tool result or the Plan's preface says to start, do only this:
+
+1. save the Plan as the [Plan File](#plan-file), a `.md` file
+2. ask the user whether to start `play-suite`, and start it only once they say yes
+
 If the Plan File is finished while already out of plan mode, never assume the user approved it: still seek approval, by `EnterPlanMode` then `ExitPlanMode`
 
 ##### {[git] Usage}

@@ -5,7 +5,6 @@ BUG multiple voices utilization always avoided as 1st step
 FIXME subagent must use even lower tier
 FIXME plan for suite dep graph format: TD, full mvmt heading
 FIXME plan file should not dep on other plan/design/tech file
-FIXME approve plan = save it, ask again if to start it
 Fixme reduce CLAUDE.md to save token for subagent
 -->
 
@@ -26,6 +25,8 @@ Fixme reduce CLAUDE.md to save token for subagent
 ### Added
 
 ### Changed
+
+- `plan-for-suite`: in Claude Code, approving the Plan saves it and asks whether to start `play-suite`, instead of running it at once
 
 ### Deprecated
 

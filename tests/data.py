@@ -896,7 +896,8 @@ WHEN_TO_USE_CONTENT = {'coder-bash-script': 'fires on durable shell artifacts: `
 CLAUDE_TOOL_CONTENT = {'plan-for-suite': ['opens with `EnterPlanMode` tool, so all discovery '
                     'runs before any edit is possible',
                     'delivers the finished Plan through `ExitPlanMode` '
-                    'tool, which is where the user approves it'],
+                    'tool, which is where the user approves it',
+                    'Approval accepts the Plan, it does not start it'],
  'play-suite': ['invoke `rework-plan-for-suite` via `Skill` tool',
                 'invoke `tend-linked-wt` skill via `Skill` tool',
                 'Start a subagent-mode Voice with 1 `Agent` call'],
