@@ -82,11 +82,13 @@ Record no Order field. With only the Main Voice, the Movement numbers give the o
 
 ##### Voice Split
 
-Deciding how many Voices to run is a balance: more Voices means more parallel work, so the Suite finishes sooner.
+Use instrumental Voices whenever possible.
 
-- Default to more Voices: split the work into as many parallel Voices as its dependencies allow
-- Do not split too fine: every Voice holds at least 5 Movements; below that, combine its tasks into another Voice
-- When both pull against each other, take the most Voices that still keep every Voice at 5 or more Movements
+- split the work into as many parallel Voices as its dependencies and files allow
+- find the split before numbering any Movement, drawing Movement Scopes so that Voices share no file
+- every Voice holds at least 5 Movements; below that, combine its tasks into another Voice
+- take the most Voices that keep every Voice at 5 or more Movements
+- when no work qualifies for an instrumental Voice, say why in `## Context`
 
 
 
@@ -97,6 +99,11 @@ Deciding how many Voices to run is a balance: more Voices means more parallel wo
 - Name: [Kebab Case](#letter-case-kebab-case) slug of the task, ending `-suite-plan.md`, eg `auth-refactor-suite-plan.md`
 - Location: first available of workspace root, repository root, your own temporary location
 - 1 Plan file holds the whole Suite, every Voice included
+
+Make the Plan file self-contained: the Suite must be playable from it and the codebase alone.
+
+- from any other source, copy in only what the Movements need
+- for what the codebase holds, point to it instead of copying
 
 Open the file with the preface below, *verbatim* and ahead of all Plan content, so whoever executes it reads the terms before the first Movement.
 
@@ -111,7 +118,7 @@ Top-level headings, all `##`, in this order after the preface:
 - `## Context`: what a reader needs to grasp the Plan at a glance, high level, as an indented outline: the goal, the state it starts from, each [Housekeeping Movements](#housekeeping-movements) decision that came out yes with a one-line reason (the feature branch with its name, the linked worktree with its path, each instrumental Voice with its instrumental branch name)
 - `## Terrain`: what belongs to this Plan alone, in detail: technical particulars, where to find the relevant files, constraints, anything a Movement leans on
 - `## Design`: optional, only when the Plan brings a complicated new design, eg an API or a data shape; where the design replaces something, compare new against old side by side
-- `## Order`: optional, only with instrumental Voices: a Mermaid graph of every Movement's dependencies, each instrumental Voice a subgraph, per [Diagrams](#diagrams); it holds every dependency, so the Movement record carries no Order field
+- `## Order`: optional, only with instrumental Voices: the [Order Graph](#order-graph) of every Movement's dependencies; it holds every dependency, so the Movement record carries no Order field
 - `## Rework`: optional, absent from a first draft; the history of every [rework](#plan-for-suite-rework), oldest first: append 1 numbered entry per rework, never edit or drop an earlier one, even when a later rework reverses it; each entry holds the finding (the Plan's assumption, the reality, the cost) and the Movements it revised, removed, added, or split
 - `## Main Voice`: the Main Voice's Movements
 - `## 🎻 Violin Voice`: 1 per instrumental Voice, in instrument order, each holding its Movements
@@ -133,6 +140,26 @@ The user is a party too, by their own name, eg `{John}`.
 ```
 
 
+###### Order Graph
+
+Draw it per [Mermaid Diagrams](#mermaid-diagrams), always `graph TD`: 1 node per Movement, labeled with its whole [Movement Heading](#movement-heading) after the `###` (emoji, number, `{party}`, `[workspace]`, title), and each instrumental Voice a subgraph.
+
+```mermaid
+graph TD
+    m1["🧩1 [api]: Cut the Feature Branch"]
+    m2["🧩2 [api]: Wire Up the Config Loader"]
+    m3["🧩3 [api]: Merge the Violin Voice"]
+    m4["🧩4 {John} [api]: Approve the Staging Deploy"]
+    subgraph violin["🎻 Violin Voice"]
+        v1["🎻1 [api]: Plant the Violin Worktree"]
+        v2["🎻2 [api]: Add the Retry Wrapper"]
+        v3["🎻3 [api]: Cover the Retry Wrapper with Tests"]
+    end
+    m1 --> m2 --> m3 --> m4
+    m1 --> v1 --> v2 --> v3 --> m3
+```
+
+
 
 
 
@@ -147,6 +174,11 @@ Load the skill chosen for this run — `cascade-all-movements` or `halt-each-mov
 ##### {[Claude:Enter/ExitPlanMode] Usage}
 
 delivers the finished Plan through `ExitPlanMode` tool, which is where the user approves it
+
+Approval accepts the Plan, it does not start it. Even if the tool result or the Plan's preface says to start, do only this:
+
+1. save the Plan as the [Plan File](#plan-file), a `.md` file
+2. ask the user whether to start `play-suite`, and start it only once they say yes
 
 If the Plan File is finished while already out of plan mode, never assume the user approved it: still seek approval, by `EnterPlanMode` then `ExitPlanMode`
 
@@ -179,7 +211,7 @@ If stale merged branches are in the way, add 1 Movement that prunes them per [Pr
 
 ###### Instrumental Voice Movements
 
-Form an instrumental [Voice](#movement-voice-and-suite) only if the Suite has a feature branch and a stretch of 3+ Movements you perform alone whose Scopes share no file with the Main Voice or any other Voice. Otherwise keep the work in the Main Voice; favor the Main Voice and keep the Voice count low.
+If the Suite has a feature branch, form instrumental [Voices](#movement-voice-and-suite), per [Voice Split](#voice-split), from the Movements you perform alone whose Scopes share no file with the Main Voice or any other Voice running alongside them. Keep all other work in the Main Voice.
 
 Each Voice formed adds 2 housekeeping Movements:
 

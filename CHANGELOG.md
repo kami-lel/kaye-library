@@ -1,12 +1,8 @@
 # kaye-library CHANGELOG
 
 <!--
-Bug multiple voices utilization always avoided as 1st step
-Fixme reduce CLAUDE.md to save token for subagent
 Fixme subagent must use even lower tier
-Fixme plan for suite dep graph format: TD, full mvmt heading
-Fixme plan file should not dep on other plan/design/tech file
-Fixme approve plan = save it, ask again if to start it
+Fixme reduce CLAUDE.md to save token for subagent
 -->
 
 
@@ -26,6 +22,12 @@ Fixme approve plan = save it, ask again if to start it
 ### Added
 
 ### Changed
+
+- `plan-for-suite`: in Claude Code, approving the Plan saves it and asks whether to start `play-suite`, instead of running it at once
+- `plan-for-suite`: the Plan file must work on its own, so it and the codebase alone are enough to play the Suite
+- `plan-for-suite`: instrumental Voices are used whenever possible, each still holding at least 5 Movements; a Plan with only the Main Voice says why
+- `plan-for-suite`: the `## Order` graph is always a top-down Mermaid `graph TD`, each node labeled with its whole Movement heading
+- `style-markdown-diagrams`: its heading `Diagrams` is now `Mermaid Diagrams`, anchor `#mermaid-diagrams`
 
 ### Deprecated
 

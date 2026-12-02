@@ -731,7 +731,7 @@ Not addressed yet: a flyover introduction, suggested by a player
 
 #### Charts
 
-- chart data whose shape reads faster as a picture than as a list, ie a metric across builds or periods, a survey's split, a before-and-after count; draw it in Mermaid per [Diagrams](#diagrams), never as a screenshot of a spreadsheet
+- chart data whose shape reads faster as a picture than as a list, ie a metric across builds or periods, a survey's split, a before-and-after count; draw it in Mermaid per [Mermaid Diagrams](#mermaid-diagrams), never as a screenshot of a spreadsheet
 - pick the form by the data: `xychart-beta` for a measure vs build or period, `pie` for shares of one whole, `flowchart` for a flow a fix changed
 - title it "Y vs X", and caption it like an image, saying what to notice
 - keep the finding in words: the chart shows the evidence, the entry states the conclusion

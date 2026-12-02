@@ -57,12 +57,12 @@ Every skill in the Suite workflow, what it does, and when it fires. Call one by 
 
 Turns an oversized task into a Plan file, then holds for your approval. Runs in 2 phases:
 
-- **Gather**: read-only. Kaye reads entry points, conventions, and the files the task touches, establishes what already exists, is half done, or is missing, and asks you about anything ambiguous (scope, priorities, trade-offs). In Claude Code this runs in plan mode, so no edit is possible.
+- **Gather**: read-only. Kaye reads entry points, conventions, and the files the task touches, establishes what already exists, is half done, or is missing, and asks you about anything ambiguous (scope, priorities, trade-offs). In Claude Code this runs in plan mode, so no edit is possible. Approving there only saves the Plan file; Kaye then asks whether to start `/play-suite`.
 - **Write the Plan**: Kaye splits the task into numbered Movements and saves them to `<task>-suite-plan.md` (workspace root, else repository root). Each Movement records its **Scope** (files, all named, few), **Statement** (what and why, in a line or two), **End State**, **Party** (who performs it: Kaye, you, or another party by name), and **Status** (`Pending`).
 
-The file opens with a fixed preface telling whoever runs it which skill to load first, then `## Context`, `## Terrain` (technical particulars, relevant files, constraints), and, when needed, `## Design`, `## Order` (a dependency graph, only with Voices), and `## Rework`. Movements sit under `## Main Voice` and one `## 🎻 Violin Voice`-style heading per instrumental Voice.
+The file opens with a fixed preface telling whoever runs it which skill to load first, then `## Context`, `## Terrain` (technical particulars, relevant files, constraints), and, when needed, `## Design`, `## Order` (a top-down dependency graph labeled with the Movement headings, only with Voices), and `## Rework`. Movements sit under `## Main Voice` and one `## 🎻 Violin Voice`-style heading per instrumental Voice. It works on its own: what the run needs from an outside design or plan is copied in, while files in the codebase are only pointed to.
 
-Kaye also decides the housekeeping on its own from the repository state: a Movement that cuts a **feature branch** (when git is in use and some Movement edits a tracked file), one that plants a **linked worktree** (when the main worktree is busy or you asked to leave it untouched), a closing Movement that **lands** the branch, and an instrumental **Voice** only when 3+ Movements of Kaye-only work share no file with any other Voice. Voice count favors few and large: each Voice holds at least 5 Movements.
+Kaye also decides the housekeeping on its own from the repository state: a Movement that cuts a **feature branch** (when git is in use and some Movement edits a tracked file), one that plants a **linked worktree** (when the main worktree is busy or you asked to leave it untouched), a closing Movement that **lands** the branch, and instrumental **Voices** whenever possible: as many as Kaye-only work sharing no file with a Voice running alongside it allows, provided there is a feature branch and each Voice holds at least 5 Movements. When no work qualifies, `## Context` says why.
 
 Fires on "plan this", "break into Movements", "go step by step". Not for one-turn tasks.
 
@@ -291,7 +291,11 @@ This plan has 5 Movements in the Main Voice and a parallel Violin Voice. Each Mo
 
 Kaye asks how fast to run. Halt means 1 Movement per Turn, the safe choice for a first run.
 
-> Kaye: Plan updated. Run under halt-each-movement or cascade-all-movements?
+> Kaye: Plan saved. Start `/play-suite` now?
+
+> You: yes
+
+> Kaye: Run under halt-each-movement or cascade-all-movements?
 
 > You: halt
 

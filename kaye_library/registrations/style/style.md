@@ -165,7 +165,7 @@ Any equation, formula, variable, or calculation in a reply or Markdown file, eve
 
 
 
-### Diagrams
+### Mermaid Diagrams
 
 Use **Mermaid** syntax inside fenced code blocks to render diagrams, graphs, flowcharts, and visual representations. Eg
 
