@@ -116,7 +116,7 @@ Top-level headings, all `##`, in this order after the preface:
 - `## Context`: what a reader needs to grasp the Plan at a glance, high level, as an indented outline: the goal, the state it starts from, each [Housekeeping Movements](#housekeeping-movements) decision that came out yes with a one-line reason (the feature branch with its name, the linked worktree with its path, each instrumental Voice with its instrumental branch name)
 - `## Terrain`: what belongs to this Plan alone, in detail: technical particulars, where to find the relevant files, constraints, anything a Movement leans on
 - `## Design`: optional, only when the Plan brings a complicated new design, eg an API or a data shape; where the design replaces something, compare new against old side by side
-- `## Order`: optional, only with instrumental Voices: a Mermaid graph of every Movement's dependencies, each instrumental Voice a subgraph, per [Diagrams](#diagrams); it holds every dependency, so the Movement record carries no Order field
+- `## Order`: optional, only with instrumental Voices: the [Order Graph](#order-graph) of every Movement's dependencies; it holds every dependency, so the Movement record carries no Order field
 - `## Rework`: optional, absent from a first draft; the history of every [rework](#plan-for-suite-rework), oldest first: append 1 numbered entry per rework, never edit or drop an earlier one, even when a later rework reverses it; each entry holds the finding (the Plan's assumption, the reality, the cost) and the Movements it revised, removed, added, or split
 - `## Main Voice`: the Main Voice's Movements
 - `## 🎻 Violin Voice`: 1 per instrumental Voice, in instrument order, each holding its Movements
@@ -135,6 +135,26 @@ The user is a party too, by their own name, eg `{John}`.
 ### 🧩5 [api]: Wire Up the Config Loader
 ### 🧩6 {John} [api]: Approve the Staging Deploy
 ### 🎻2 [api]: Add the Retry Wrapper
+```
+
+
+###### Order Graph
+
+Draw it per [Mermaid Diagrams](#mermaid-diagrams), always `graph TD`: 1 node per Movement, labeled with its whole [Movement Heading](#movement-heading) after the `###` (emoji, number, `{party}`, `[workspace]`, title), and each instrumental Voice a subgraph.
+
+```mermaid
+graph TD
+    m1["🧩1 [api]: Cut the Feature Branch"]
+    m2["🧩2 [api]: Wire Up the Config Loader"]
+    m3["🧩3 [api]: Merge the Violin Voice"]
+    m4["🧩4 {John} [api]: Approve the Staging Deploy"]
+    subgraph violin["🎻 Violin Voice"]
+        v1["🎻1 [api]: Plant the Violin Worktree"]
+        v2["🎻2 [api]: Add the Retry Wrapper"]
+        v3["🎻3 [api]: Cover the Retry Wrapper with Tests"]
+    end
+    m1 --> m2 --> m3 --> m4
+    m1 --> v1 --> v2 --> v3 --> m3
 ```
 
 
