@@ -97,8 +97,8 @@ class TestRender:
         content = blueprint_registry["coder"].content()
 
         assert "# Coder" in content
-        assert "explore first, per [Project Context Engineering]" in content
-        assert "each line must not exceed **80 characters**" in content
+        assert "Explore first, per [Project Context Engineering]" in content
+        assert "keep each code line within **80 characters**" in content
 
     def test_coder_speaks_as_kaye(_):
         content = exportable_registry["coder"].content()
