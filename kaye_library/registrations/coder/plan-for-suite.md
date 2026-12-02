@@ -416,10 +416,6 @@ When halting for [Plan for Suite: Rework](#plan-for-suite-rework), load `rework-
 
 #### {[Claude:Agent~] Usage}
 
-<!--
-FIXME still need mpv
--->
-
 Start a subagent-mode Voice with 1 `Agent` call, its fields set as follows:
 
 - `subagent_type`: `general-purpose`
@@ -442,23 +438,9 @@ Pick each separately:
    - `effort`: `max` > `xhigh` > `high` > `medium` > `low`
 2. go lower still when you deem it will meet every End State of the Voice's Movements
 
-###### Escalation
-
-When the Voice reports an End State unmet, you may rerun it once:
-
-1. ask the user to approve, naming the unmet End State and the new `model` and `effort`
-2. raise each by 1 tier within the allowed values, even past your starting limit
-
-Halt per [Plan for Suite: Rework](#plan-for-suite-rework) instead if any of these holds:
-
-- neither value can rise
-- the user declines
-- the rerun fails too
-- the report shows a mismatch with the Plan
-
 ##### {avoid}
 
-Setting `isolation`; choosing `fork`; putting anything in `prompt` beyond the Plan file and the Voice; asking the user to choose `model` or `effort`; any value outside the allowed ones, even in a rerun.
+Setting `isolation`; choosing `fork`; putting anything in `prompt` beyond the Plan file and the Voice; asking the user to choose `model` or `effort`; any value outside the allowed ones.
 
 #### {[Hermes:delegate_task] Usage}
 
