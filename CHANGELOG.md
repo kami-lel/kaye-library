@@ -1,8 +1,5 @@
 # kaye-library CHANGELOG
 
-<!--
-FIXME reduce CLAUDE.md to save token for subagent
--->
 
 
 
