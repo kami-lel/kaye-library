@@ -25,7 +25,7 @@ _MARKDOWN_RULES = (
     ("style-markdown-heading", "Markdown Heading Format"),
     ("style-markdown-list", "List Format"),
     ("style-markdown-math", "Math Formatting"),
-    ("style-markdown-diagrams", "Diagrams"),
+    ("style-markdown-diagrams", "Mermaid Diagrams"),
     ("style-markdown-reference-link", "Reference Link Format"),
 )
 

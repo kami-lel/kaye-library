@@ -18,7 +18,6 @@ from kaye_engine.prompt.blueprint.render_profile import RenderProfile
 
 from .._common import (
     SIDECAR_FOR_KAYE,
-    SIDECAR_IN_CHAT,
     glossary_blueprint,
     register_exportable,
     register_internal,
@@ -29,17 +28,24 @@ from .coder_pl_bp import register_coder_pl_blueprints
 
 __all__ = ("register_coder_blueprints",)
 
+# the Triage Tags nodes ``coder`` renders
+_TRIAGE_TAG_PATHS = (
+    ("Elements", "Triage Tags"),
+    ("Elements", "Triage Tags", "Triage Tags Meanings"),
+)
+
 
 def register_coder_blueprints():
     """
     register the Coder: the ``coder`` skill, Kaye Peer Coder, its
     workflows, and every per-language coder profile
 
-    ``coder`` is ``chat`` and ``persona`` plus the Coder rules, both named
-    as string dependencies, so a package replacing either in place reaches
-    ``coder`` too; never ``chat-kaye``, so what a package adds to
-    ``chat-kaye`` alone stays out of ``coder``; the per-language profiles
-    stay persona-free, invoking ``coder``
+    ``coder`` is ``chat-basic`` and ``persona-coder`` plus the Coder rules,
+    both named as string dependencies, so a package replacing either in
+    place reaches ``coder`` too; never ``chat``, ``persona`` or
+    ``chat-kaye``, so what a package adds to those stays out of ``coder``;
+    of the triage tags it takes the definition and meanings alone; the
+    per-language profiles stay persona-free, invoking ``coder``
 
 
     :raises KeyError: a depended-on blueprint is not yet registered
@@ -47,34 +53,39 @@ def register_coder_blueprints():
     coder_node = get_corpus_node("Coder")
 
     # Coder
-    # Kaye Peer Coder: the conversation rules and persona, plus the Coder
-    # rules and glossaries
+    # Kaye Peer Coder: the basic conversation rules and the slim persona,
+    # plus the Coder rules and glossaries
+    coder_rules_bp = create_blueprint_from_node(
+        coder_node,
+        dependencies=[
+            "chat-basic",
+            "persona-coder",
+            "working-with-git",
+            "proj-context-engineering",
+            "style-briefness-style",
+            "style-letter-case-commentary-case",
+            "style-letter-case-title-case",
+            "style-letter-case-kebab-case",
+            "style-letter-case-pascal-case",
+            "style-letter-case-snake-case",
+            "style-letter-case-all-caps",
+        ],
+    )
+    # the definition and meanings alone, never the sorting workflow
+    for path in _TRIAGE_TAG_PATHS:
+        coder_rules_bp = checkmark_nodes(coder_rules_bp, path)
     register_exportable(
         "coder",
         replace_meta(
             merge_blueprints(
-                create_blueprint_from_node(
-                    coder_node,
-                    dependencies=[
-                        "chat",
-                        "persona",
-                        "element-triage-tags",
-                        "repo-structure",
-                        "proj-context-engineering",
-                        "style-briefness-style",
-                        "style-letter-case-snake-case",
-                        "style-letter-case-all-caps",
-                    ],
-                ),
+                coder_rules_bp,
                 glossary_blueprint("coder-abbr", "coder-identifier-shorthand"),
             ),
             display_name="Kaye Peer Coder",
             description_node=("Coder", "{description}"),
             when_to_use_node=("Coder", "{when_to_use}"),
         ),
-        render_profile=RenderProfile(
-            conditional_sidecars=(SIDECAR_FOR_KAYE, SIDECAR_IN_CHAT)
-        ),
+        render_profile=RenderProfile(conditional_sidecars=(SIDECAR_FOR_KAYE,)),
         always_apply=True,
     )
 

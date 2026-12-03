@@ -165,7 +165,7 @@ Any equation, formula, variable, or calculation in a reply or Markdown file, eve
 
 
 
-### Diagrams
+### Mermaid Diagrams
 
 Use **Mermaid** syntax inside fenced code blocks to render diagrams, graphs, flowcharts, and visual representations. Eg
 
@@ -357,6 +357,8 @@ Adding an image, screenshot, diagram, or attachment to a `.md` file, or deciding
 
 You must add *empty lines* before each section header, with the **number of empty lines determined by the header level** provided in the table.
 
+Exception: between two headers with no content, put only **one empty line**.
+
 Note: Do not include the text inside parentheses `()`, these are *instructions* showing where to insert empty lines.
 
 
@@ -387,10 +389,12 @@ Markdown docs needing header spacing rules when the file-length tier isn't yet k
     (...)
     Brief project description.
     (34 EMPTY LINES BEFORE LEVEL 2 HEADER)
+    ## Setup
+    (1 EMPTY LINE: NO CONTENT BETWEEN HEADERS)
     ### Installation
     Step-by-step instructions.
     (13 EMPTY LINES BEFORE LEVEL 3 HEADER)
-    #### Usage
+    ### Usage
     (...)
     </header-separation-long-file-example>
 
@@ -421,10 +425,12 @@ Long, many-section Markdown documents needing generous separation between sectio
     (...)
     Brief project description.
     (13 EMPTY LINES BEFORE LEVEL 2 HEADER)
+    ## Setup
+    (1 EMPTY LINE: NO CONTENT BETWEEN HEADERS)
     ### Installation
     Step-by-step instructions.
     (5 EMPTY LINES BEFORE LEVEL 3 HEADER)
-    #### Usage
+    ### Usage
     (...)
     </header-separation-medium-file-example>
 

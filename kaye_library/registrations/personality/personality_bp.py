@@ -23,11 +23,29 @@ _PERSONA_PATHS = (
     ("Personality", "{in chat}"),
 )
 
+# the short persona a code agent loads: who signs, and how it behaves
+_CODER_PERSONA_PATHS = (
+    ("Personality", "Signature"),
+    ("Personality", "Coder Manner"),
+)
+
+
+def _compose_persona(paths):
+    """
+    :return: the Personality root with each of ``paths`` taken whole
+    :rtype: Blueprint
+    """
+    bp = checkmark_nodes(create_blueprint(), ("Personality",))
+    for path in paths:
+        bp = checkmark_nodes(bp, path, is_recursive=True)
+    return bp
+
 
 def register_personality_blueprints():
     """
-    register the internal, not exportable ``persona``: the Personality root
-    with its Signature, Diathesis Public, Speech Habit Public and
+    register the internal, not exportable ``persona`` and ``persona-coder``
+
+    ``persona`` is the Personality root with its Signature, Diathesis Public, Speech Habit Public and
     ``{in chat}`` nodes, each whole
 
     persona-free: it names no persona of its own, so an entry renders the
@@ -35,18 +53,29 @@ def register_personality_blueprints():
     another persona's ``{for NAME}`` sections beneath these nodes never
     leaks it into a Kaye entry; a package replaces it in place, by name,
     with ``override_blueprint``
+
+    ``persona-coder``, the persona of ``coder``, is the root with Signature
+    and Coder Manner alone, persona-free and replaceable the same way
     """
-    bp = checkmark_nodes(create_blueprint(), ("Personality",))
-    for path in _PERSONA_PATHS:
-        bp = checkmark_nodes(bp, path, is_recursive=True)
     register_internal(
         "persona",
         replace_meta(
-            bp,
+            _compose_persona(_PERSONA_PATHS),
             display_name="Persona",
             description=(
                 "the persona layer, its persona picked by the entry's "
                 "render profile"
+            ),
+        ),
+    )
+    register_internal(
+        "persona-coder",
+        replace_meta(
+            _compose_persona(_CODER_PERSONA_PATHS),
+            display_name="Persona Coder",
+            description=(
+                "the slim persona of a code agent, its persona picked by the "
+                "entry's render profile"
             ),
         ),
     )

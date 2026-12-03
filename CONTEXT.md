@@ -1,6 +1,6 @@
 # kaye-library CONTEXT
 
-**Last updated:** 2026-12-01, v1.6.3. History lives in [CHANGELOG.md](CHANGELOG.md) and `git log`, not here.
+**Last updated:** 2026-12-03, v1.6.4. History lives in [CHANGELOG.md](CHANGELOG.md) and `git log`, not here.
 
 System knowledge for the **kaye-library** repository: architecture, boundaries, known gaps. Read alongside [AGENTS.md](AGENTS.md); [README.md](README.md) is the landing page, with a Simplified Chinese translation in [README.zh-CN.md](README.zh-CN.md).
 
@@ -21,9 +21,8 @@ The dependency runs one way: `kaye_library` imports `kaye_engine`, never a consu
 |---|---|
 | language | Python, 3.11 or newer |
 | packaging | setuptools; console script `kaye-library`; `registrations/**/*.md` and `abbrs.json` ship as package data |
-| runtime dependencies | `kaye-engine` (git reference at an exact tag, not on PyPI), `kamilog` (git, pinned at `v3.0.1`) |
-| release | `.github/workflows/release.yml`: a `v*` tag equal to the `pyproject.toml` version runs `kaye-library build-github-release-assets dist` and attaches `dist/` to a GitHub Release (a pre-release for `-alpha` and `-beta`): the Desktop plugin zip, the Windows and Linux VS Code installers, and the Chat and Chat + Coder system prompts as `.md`, named `kaye-library-VERSION-TYPE[-X].ext`; a stable tag also builds the marketplace and pushes it to `kami-lel/kaye-library-marketplace` through `scripts/sync-marketplace-paths.sh` and the `MARKETPLACE_DEPLOY_KEY` deploy key, committing `release vX.Y.Z` and tagging it when changed; only `.claude-plugin/`, `.agents/`, `plugins/` are replaced there |
-| test dependencies | `pytest`, `pydantic`, `pyyaml` |
+| runtime dependencies | `kaye-engine`, `kamilog`: git references at exact tags, not on PyPI |
+| release | `.github/workflows/release.yml`: a `v*` tag equal to the `pyproject.toml` version builds the assets (Desktop plugin zip, Windows and Linux VS Code installers, Chat and Chat + Coder system prompts) onto a GitHub Release, a pre-release for `-alpha` and `-beta`; a stable tag also pushes the marketplace to `kami-lel/kaye-library-marketplace` by deploy key `MARKETPLACE_DEPLOY_KEY`, replacing only `.claude-plugin/`, `.agents/`, `plugins/` there |
 
 ## Repository Layout
 
@@ -49,7 +48,7 @@ A host calls the five steps in this order, or `setup_kaye_library_for_kaye_engin
 4. `register_kaye_library_corpus()`: records every corpus file under its node; the host then registers its own sources and calls `load_corpus_tree()` once
 5. `register_kaye_library_blueprints()`, once the tree is loaded
 
-Step 5 registers the chat stack (`registrations/chat/`) in every setup: internal `chat-basic` (the Markdown style, chat sequence numbering, Agentic and Turn Progress Dispatch, the `Chat Agent` corpus), internal `chat` (`chat-basic` alone, persona-free), internal `chat-basic-kaye` (`chat-basic` + `persona`, the Hermes soul) and exportable `chat-kaye` (`chat` + `persona`, always applied), both rendering `for Kaye` and `in chat`. A host replaces `chat` or `persona` in place with `override_blueprint` and re-homes `chat-kaye` with `override_exportable`. `coder`, Kaye Peer Coder, depends on `chat` and `persona` by name, never `chat-kaye`, so a host's replacements reach it but its `chat-kaye` additions do not. `persona` takes each Personality kind node whole, so a host's `{for <persona>}` sections nested beneath them ride along, gated by the entry's profile. Standalone setup then adds the default `secretary-email-authuser` of `0`, names `kaye-library` the entry consumer, and configures the Claude CLI and Codex (`kaye-library codex`, alias `o`) with `chat-kaye` and `coder`, and Hermes with the `chat-basic-kaye` soul. A process runs exactly one setup: a host composing the steps never calls the standalone function.
+Step 5 registers the chat stack (`registrations/chat/`) in every setup: internal `chat-basic` (the Markdown style, chat sequence numbering, Agentic and Turn Progress Dispatch, the `Chat Agent` corpus), internal `chat` (`chat-basic` alone, persona-free), internal `chat-basic-kaye` (`chat-basic` + `persona`, the Hermes soul) and exportable `chat-kaye` (`chat` + `persona`, always applied), both rendering `for Kaye` and `in chat`. A host replaces `chat`, `persona` or `persona-coder` in place with `override_blueprint` and re-homes `chat-kaye` with `override_exportable`. `coder`, Kaye Peer Coder, depends on `chat-basic` and `persona-coder` by name and renders `for Kaye` alone, so of the persona and chat layers only a host's `chat-basic` or `persona-coder` replacement reaches it. `persona` takes each of its Personality kind nodes whole, so a host's `{for <persona>}` sections nested beneath them ride along, gated by the entry's profile. Standalone setup then adds the default `secretary-email-authuser` of `0`, names `kaye-library` the entry consumer, and configures the Claude CLI and Codex (`kaye-library codex`, alias `o`) with `chat-kaye` and `coder`, and Hermes with the `chat-basic-kaye` soul. A process runs exactly one setup: a host composing the steps never calls the standalone function.
 
 Every exportable names its consumer at registration (`kaye-library`), so each consumer exports as its own plugin. A host may replace a library skill with `override_exportable(name, blueprint, consumer=...)` built over the library skill's own blueprint object, taken before the override: `commit-sense` and `coder` are each one library entry, and the skill keeps its name and moves to the host's plugin.
 
@@ -68,7 +67,7 @@ Thirteen authored root nodes plus two dynamic placements; every root has exactly
 | Projects | Semantic Version, AGENTS and doc writers, Project Context Engineering |
 | Git | `git.md`: Working with Git, commit sense, Resolve Merge Conflict; `repo.md`: Repository Structure, README, CHANGELOG, CONTEXT, CREDITS, DEVLOG writers, Prune Merged Branches, Submit Pull Request; `workflow.md`: create and maintain workflows; `branch.md`: feature branch, landing and release workflows |
 | Perforce | Working with Perforce |
-| Personality | the Public Kaye, 1 `{for <persona>}` section per kind node: Signature (display name), Diathesis Public (character), Speech Habit Public (address-free lines), `{in chat}` (the Personality/Task split, its `(((person-signifier)))` list, each persona's format example); taken whole by internal, persona-free `persona`, the entry's render profile picking the persona |
+| Personality | the Public Kaye, 1 `{for <persona>}` section per kind node: Signature (display name), Diathesis Public (character), Speech Habit Public (address-free lines), `{in chat}` (the Personality/Task split, its `(((person-signifier)))` list, each persona's format example), taken whole by internal, persona-free `persona`; Coder Manner (the short code agent manner), taken with Signature by internal `persona-coder`; the entry's render profile picks the persona |
 | Coder | the coding rules, Brace Style, Comment Banner, Command Usage Message, Plan for Suite (its shared Execution rules, the internal `plan-for-suite-execution`; Play Suite, Rework, and Solo Voice, each an exportable skill), Sync Unit Test, Gap Review; one child per language file |
 | Unity Engine | the Unity 6 C# rules (naming, class-role suffixes, inspector fields, units, input, owner-driven activation, game tuning, logging), Assets Management, MonoBehaviour, Scriptable Object; each section also exports as its own standalone `u3d-*` skill; builds on Coder C Sharp |
 | Amanuensis | Chicago Citation (Note, Bibliography), Bibliographer, assemble bibliography, Redactor, Dispositor with Scholiast, Config Writer (Keybinding Writer under it), Minutes Clerk |
@@ -76,6 +75,7 @@ Thirteen authored root nodes plus two dynamic placements; every root has exactly
 | Meta Prompt | Write Large Language Model Prompt and the skill-metadata writers (Write Skill Description, When to Use, both) |
 | `(today)`, `(element-dt-days-of-week)` | dynamic placements carrying authored preface text |
 
+- every Secretary report skill carries Common Report Format (file delivery, closing dispatch): through a report info field's ancestors, else through the internal `secretary-common-report-format` dependency
 - the language files register under `("Coder",)`, `repo.md`, `workflow.md`, `branch.md` under `("Git",)`; every other file, Unity Engine included, registers under the root
 - a consumer registers its own sources under the root or its own nodes and never reuses a library root name
 - `#slug` links follow heading text, so a link from library text must point at library text
@@ -102,7 +102,7 @@ Glossaries register in `registrations/<group>/<group>_glossary.py` through `regi
 - stays out: the user's identity, contact data, accounts, schedules, finance, media libraries, a host's own personas and their routers, and any corpus no library blueprint selects
 - `tests/privacy_test.py` enforces the boundary over every shipped file; without the gitignored `tests/privacy-forbidden.local.txt` only its generic check runs
 - `commit-sense` and `commit-sense-branch-merging` render the `for Kaye` sidecar of their `Co-author Trailer` and of their own node (the examples), so they sign as Kaye; the merge skill always appends the trailer; a host's personas add their own `{for <persona>}` trailers under that heading
-- the `Coder` root carries no conversation rules: the `coder` skill adds them through `chat` and `persona`, while every language profile invokes `coder` and stays persona-free
+- the `Coder` root carries no conversation rules: the `coder` skill adds them through `chat-basic` and `persona-coder`, while every language profile invokes `coder` and stays persona-free
 
 ## Abbreviation Database
 

@@ -2,9 +2,11 @@
 coder_test.py
 
 Unit Tests (using pytest) for: the Coder corpus and skills the library
-ships -- ``coder`` as Kaye Peer Coder, ``chat`` plus the rules; every
+ships -- ``coder`` as Kaye Peer Coder, ``chat-basic`` plus the rules; every
 language profile under the ``Coder`` node, persona-free
 """
+
+import re
 
 import pytest
 from kaye_engine.exportable import exportable_registry
@@ -68,7 +70,6 @@ class TestBlueprints:
         entry = exportable_registry["coder"]
 
         assert entry.consumer == "kaye-library"
-        assert "element-triage-tags" in entry.blueprint.dependencies
         assert entry.display_name == "Kaye Peer Coder"
         assert entry.always_apply
 
@@ -79,13 +80,14 @@ class TestBlueprints:
     def test_sync_unit_test_ships(_):
         assert "sync-unit-test" in exportable_registry
 
-    def test_coder_depends_on_chat_and_persona_by_name(_):
+    def test_coder_depends_on_chat_basic_and_slim_persona_by_name(_):
         dependencies = blueprint_registry["coder"].blueprint.dependencies
 
-        assert "chat" in dependencies
-        assert "persona" in dependencies
-        assert "chat-kaye" not in dependencies
-        assert "element-triage-tags" in dependencies
+        assert "chat-basic" in dependencies
+        assert "persona-coder" in dependencies
+        assert "working-with-git" in dependencies
+        for name in ("chat", "persona", "chat-kaye", "repo-structure"):
+            assert name not in dependencies
 
     def test_chat_coder_is_gone(_):
         assert "chat-coder" not in blueprint_registry
@@ -97,15 +99,55 @@ class TestRender:
         content = blueprint_registry["coder"].content()
 
         assert "# Coder" in content
-        assert "explore first, per [Project Context Engineering]" in content
-        assert "each line must not exceed **80 characters**" in content
+        assert "Explore first, per [Project Context Engineering]" in content
+        assert "keep each code line within **80 characters**" in content
 
     def test_coder_speaks_as_kaye(_):
         content = exportable_registry["coder"].content()
 
         assert "# Chat Agent" in content
-        assert "## Diathesis Public" in content
+        assert "## Coder Manner" in content
+        assert "## Diathesis Public" not in content
         assert "Kaye LeL" in content
+
+    @pytest.mark.parametrize(
+        "heading",
+        [
+            "## Working with Git",
+            "### Triage Tags Meanings",
+            "## Project Context Engineering",
+            "### Letter Case Commentary Case",
+            "### Letter Case Title Case",
+            "### Letter Case Pascal Case",
+            "### Letter Case Kebab Case",
+            "# (coder-abbr)",
+            "# (coder-identifier-shorthand)",
+        ],
+    )
+    def test_coder_loads(_, heading):
+        assert heading in exportable_registry["coder"].content()
+
+    @pytest.mark.parametrize(
+        "needle",
+        [
+            "## Repository Structure",
+            "### Sort and Group Triage Tag",
+            "# Perforce",
+            "## {in chat}",
+        ],
+    )
+    def test_coder_leaves_out(_, needle):
+        assert needle not in exportable_registry["coder"].content()
+
+    def test_every_link_has_its_heading(_):
+        content = exportable_registry["coder"].content()
+        prose = re.sub(r"^```.*?^```", "", content, flags=re.S | re.M)
+        anchors = {
+            re.sub(r"[^\w\- ]", "", h.strip().lower()).replace(" ", "-")
+            for h in re.findall(r"^#+ (.*)$", prose, flags=re.M)
+        }
+
+        assert set(re.findall(r"\]\(#([^)\s]+)\)", prose)) <= anchors
 
     @pytest.mark.parametrize("needle", ["Kami", "Sir"])
     def test_coder_names_no_user(_, needle):
@@ -138,8 +180,8 @@ class TestPlanForSuiteDecide:
         [
             "open with a Movement that cuts it",
             "that Movement also plants the linked worktree",
-            "favor the Main Voice",
-            "stretch of 3+ Movements you perform alone",
+            "Use instrumental Voices whenever possible",
+            "every Voice holds at least 5 Movements",
         ],
     )
     def test_decides_branch_worktree_and_voices(self, needle):
