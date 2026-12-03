@@ -2,7 +2,6 @@
 
 <!--
 TODO use artifact
-FIXME good * try to summarize
 -->
 
 
@@ -40,6 +39,8 @@ FIXME good * try to summarize
 ### Removed
 
 ### Fixed
+
+- `good-morning`, `good-week`: each report part follows its own skill's format in full; the Reporting nodes name the skill behind each part and ban summaries and extras
 
 ### Security
 
