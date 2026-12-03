@@ -110,6 +110,25 @@ def _register_manage_gtd_leaf(slug, name, leaf_name, dependencies=None):
     )
 
 
+# carries the file sending Usage shared by every report; a report holding a
+# report info field gets it through that field's ancestors already
+_COMMON_REPORT_FORMAT = "secretary-common-report-format"
+
+
+def _register_common_report_format():
+    """
+    register the internal Common Report Format node
+    """
+    bp, _ = walk_and_checkmark(
+        create_blueprint(), ["Secretary", "Common Report Format"]
+    )
+
+    register_internal(
+        _COMMON_REPORT_FORMAT,
+        replace_meta(bp, display_name="Common Report Format"),
+    )
+
+
 _DATE_TIME_DEPENDENCIES = (
     "element-dt-month-day-format",
     "element-dt-time-format",
@@ -166,6 +185,7 @@ def _register_daily_recap_leaf(slug, name, leaf_name):
         dependencies=[
             "style-briefness-style",
             "element-dt-watch-day",
+            _COMMON_REPORT_FORMAT,
         ],
     )
     bp, daily_recap_path = walk_and_checkmark(bp, ["Secretary", "daily recap"])
@@ -221,6 +241,7 @@ def register_secretary_blueprints():
     :raises SystemExit: ``stock-sources.md`` cannot be read
     """
     _register_stock_source_substitution()
+    _register_common_report_format()
 
     _register_node_blueprint("draft-email", "Draft Email", "draft email")
 
@@ -330,7 +351,16 @@ def register_secretary_blueprints():
     )
 
     _register_node_blueprint(
-        "good-morning", "Good Morning", "Good Morning", recursively=True
+        "good-morning",
+        "Good Morning",
+        "Good Morning",
+        recursively=True,
+        dependencies=[_COMMON_REPORT_FORMAT],
     )
 
-    _register_node_blueprint("good-week", "Good Week", "Good Week")
+    _register_node_blueprint(
+        "good-week",
+        "Good Week",
+        "Good Week",
+        dependencies=[_COMMON_REPORT_FORMAT],
+    )

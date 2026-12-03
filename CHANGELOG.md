@@ -11,15 +11,19 @@
 
 
 
-
 ## [Unreleased]
 
 ### Added
 
+- report skills (`sweep-email-inbox`, `scan-event-radar-*`, `recap-*`, `hunt-job-opportunity`, `appraise-stock`, `good-morning`, `good-week`): where `Claude:SendUserFile` is present, the whole report is sent as 1 rendered `.md` file in place of chat; every report closes with a Turn Progress Dispatch
 - `persona-coder`: internal, replaceable persona of `coder`, holding Signature and the new Coder Manner node
 
 ### Changed
 
+- Secretary prompts: reorganized and reworded; contradictions removed on mailbox label changes, allowed tools, held-aside mail, report delivery in chat vs. file, and the push approval step
+- `sweep-email-inbox`: `[a\N]` counts a category's messages; Important and Urgent prefix each message heading; mail over 30 messages is read in batches, reported once
+- `scan-event-radar-*`: `when_to_use` covers gathering events, not only formatting a supplied list
+- `style-heading-separation` and its long and medium variants: 2 headers with no content between them take 1 empty line, not the table's count
 - `coder`: rewritten for a code agent as work loop, scope, editing, verification, autonomy, debugging, and report rules; its chat-era duties, the programming language codes, and the second copy of both coder glossaries are gone
 - `coder`: depends on `chat-basic` and `persona-coder` instead of `chat` and `persona`, so what a consumer adds to those two no longer reaches it; the rapport format (`{in chat}`) is gone from it
 - `coder`: adds Working with Git and the Commentary, Title, Kebab, and Pascal letter cases, naming new non-code files in Kebab Case; takes only the triage tag definition and meanings; no longer carries Repository Structure
@@ -36,6 +40,8 @@
 ### Removed
 
 ### Fixed
+
+- `good-morning`, `good-week`: each report part follows its own skill's format in full; the Reporting nodes name the skill behind each part and ban summaries and extras
 
 ### Security
 
