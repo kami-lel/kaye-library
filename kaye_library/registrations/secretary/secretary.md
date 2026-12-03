@@ -2,7 +2,18 @@
 
 ## Common Report Format
 
-Any report is delivered as the turn's own reply, never written out and printed or attached as a separate file.
+Close every report with a [Turn Progress Dispatch](#turn-progress-dispatch): 1~3 lines, each a symbol prefix and a short [Title Case](#letter-case-title-case) summary of where the report leaves the user.
+
+- Report in Chat: the dispatch follows the report
+- Report in a File: the dispatch is all the chat holds
+- Report as a Part: no dispatch of its own; the larger report closes with 1
+
+Example, after a report with 1 item left for the user to settle:
+
+```md
+🏁 Inbox Swept, 15 Messages Reported
+🙋 Which Category for the Held-Aside Message
+```
 
 
 
@@ -11,6 +22,21 @@ Any report is delivered as the turn's own reply, never written out and printed o
 
 
 
+
+
+
+
+
+### {[Claude:SendUserFile] Usage}
+
+When `SendUserFile` is available, present the report as a Markdown file instead of in chat:
+
+- write the entire report to a `.md` file, strictly in the report format as given: same headings, order, fields, and emojis, nothing added or dropped
+- send it with `SendUserFile`, `display: "render"`
+- the file holds the Markdown report alone: no display tool call, card, or its JSON goes into it
+- put no report in chat, neither as text nor as a display tool card: only the Turn Progress Dispatch
+- only when the file cannot be sent, report in chat, a display tool Usage applying
+- as 1 part of a larger report, write no file here: the larger report's file holds this part
 
 
 
@@ -220,6 +246,50 @@ Report fields only, no paragraph.
 - Category Order: priority order ranks the Categories; group the report in that priority order, empty categories omitted
 - Held-Aside Items: close held-aside or failed items as plain lines
 
+- Heading: each message's `###` heading is its [Message Summary](#message-summary)
+- Field Format: each report info field follows [Common Report Info Field](#common-report-info-field)
+- Link Field: the bracket text is the email's exact subject line, verbatim
+
+Example, showing three categories out of a longer report, in priority order (Private outranks Admin outranks Automated, so Automated reports last):
+
+```md
+# 📬 EMAIL INBOX SWEPT [15]
+
+## 🏠 Private [1\15]
+### Jamie moves dinner to Thu, asks restaurant
+
+🎯 Reply Before: U 08-20 18:00
+📮 Jamie Wu
+🔗 [Re: dinner next week](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e600)
+
+### Mom sends birthday wishes, asks holiday visit
+
+📮 Mom
+🔗 [Happy birthday!](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e601)
+
+### 💎 Alumni invites rooftop mixer Sat, RSVP free
+
+📮 Alumni Association
+🔗 [You're invited: rooftop mixer](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e602)
+
+----
+
+## 🏦 Admin [2\15]
+### 💎🚨 Tuition due Friday
+
+📮 University Bursar
+🔗 [Tuition payment due Friday](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f6)
+
+----
+
+## 🤖 Automated [3\15]
+
+### Password changed, no action
+
+📮 Account Security
+🔗 [Your password was changed](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f5)
+```
+
 
 
 
@@ -236,6 +306,14 @@ The **Message Summary** is a paraphrase of an email's content in one line, per [
 - never delete, trash, archive, or send during a sweep
 - the only Gmail label applied is the message's own category name, during Bar 5: never any other label, and never an edit to an existing label
 - never mark read a message you have not successfully read and categorized
+
+
+
+
+
+
+
+
 
 
 
@@ -331,59 +409,6 @@ Per card, `title` is the [Message Summary](#message-summary), and the last `snip
 - the cards' JSON written into a message instead of passed as the tool's input
 - every heading written first and every tool call after, or the reverse
 - a heading dropped because a tool call follows it
-
-
-
-
-#### {[Claude:link-preview-display] Lack}
-
-Report in Markdown per the example below.
-
-- Heading: each message's `###` heading is its [Message Summary](#message-summary)
-- Field Format: each report info field follows [Common Report Info Field](#common-report-info-field)
-- Link Field: the bracket text is the email's exact subject line, verbatim
-
-Example, showing three categories out of a longer report, in priority order (Private outranks Admin outranks Automated, so Automated reports last):
-
-```md
-# 📬 EMAIL INBOX SWEPT [15]
-
-## 🏠 Private [1\15]
-### Jamie moves dinner to Thu, asks restaurant
-
-🎯 Reply Before: U 08-20 18:00
-📮 Jamie Wu
-🔗 [Re: dinner next week](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e600)
-
-### Mom sends birthday wishes, asks holiday visit
-
-📮 Mom
-🔗 [Happy birthday!](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e601)
-
-### 💎 Alumni invites rooftop mixer Sat, RSVP free
-
-📮 Alumni Association
-🔗 [You're invited: rooftop mixer](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e602)
-
-----
-
-## 🏦 Admin [2\15]
-### 💎🚨 Tuition due Friday
-
-📮 University Bursar
-🔗 [Tuition payment due Friday](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f6)
-
-----
-
-## 🤖 Automated [3\15]
-
-### Password changed, no action
-
-📮 Account Security
-🔗 [Your password was changed](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f5)
-```
-
-
 
 
 #### {description}
@@ -540,6 +565,10 @@ Each report info field follows [Common Report Info Field](#common-report-info-fi
 
 
 
+
+
+
+
 #### {[Claude:itinerary-display] Usage}
 
 At Bar 2, alternate message text and the tool call:
@@ -584,8 +613,6 @@ Weekly scan, 4 events on 3 days (none on the days between):
 - the cards' JSON written into a message instead of passed as the tool's input
 - every heading written first and every tool call after, or the reverse
 - a heading dropped because a tool call follows it
-
-
 
 
 #### {description}
@@ -1036,6 +1063,49 @@ Gather job opportunity information from the job sources the user names, else the
 
 Present each job with its title and company, key details, and overview.
 
+Collect the briefs under one `# 🪜 JOB OPPORTUNITY [N]` heading, N the job count. Render each job as a [local heading](#markdown-heading-format), followed by key details, each a [report info field](#common-report-info-field), then an overview in [briefness style](#style-guide-briefness-style).
+
+Example:
+
+```md
+# 🪜 JOB OPPORTUNITY [2]
+
+### Senior Backend Engineer @ Acme Corp
+
+📅 A 08-17
+🎯 U 08-30
+📍 Remote
+🔗 [Job Posting](https://example.com/jobs/123)
+📮 LinkedIn
+
+> Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
+> **Remote-first**.
+
+### Product Designer @ Nova Studio
+
+📅 E 08-19
+📍 San Francisco, CA
+🔗 [Job Posting](https://example.com/jobs/456)
+📮 LinkedIn
+
+> Seeking a **product designer** 🎨 to lead the **mobile redesign**.
+> Portfolio required, **on-site** 3 days a week.
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ### {[Claude:link-preview-display] Usage}
@@ -1080,48 +1150,6 @@ Jobs ordered by deadline, the one without a deadline last; the `md` block messag
 - the cards' JSON written into a message instead of passed as the tool's input
 - every heading written first and every tool call after, or the reverse
 - a heading dropped because a tool call follows it
-
-
-
-### {[Claude:link-preview-display] Lack}
-
-Collect the briefs under one `# 🪜 JOB OPPORTUNITY [N]` heading, N the job count. Render each job as a [local heading](#markdown-heading-format), followed by key details, each a [report info field](#common-report-info-field), then an overview in [briefness style](#style-guide-briefness-style).
-
-Example:
-
-```md
-# 🪜 JOB OPPORTUNITY [2]
-
-### Senior Backend Engineer @ Acme Corp
-
-📅 A 08-17
-🎯 U 08-30
-📍 Remote
-🔗 [Job Posting](https://example.com/jobs/123)
-📮 LinkedIn
-
-> Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
-> **Remote-first**.
-
-### Product Designer @ Nova Studio
-
-📅 E 08-19
-📍 San Francisco, CA
-🔗 [Job Posting](https://example.com/jobs/456)
-📮 LinkedIn
-
-> Seeking a **product designer** 🎨 to lead the **mobile redesign**.
-> Portfolio required, **on-site** 3 days a week.
-```
-
-
-
-
-
-
-
-
-
 
 
 ### {description}
@@ -1201,6 +1229,32 @@ Open with `# 📈 STOCK APPRAISAL [N]`, N the stock count. Per stock:
 
 Report only outside news; leave out stock-app figures and buy or sell calls.
 
+- Heading: each news item's `####` heading is its [News Summary](#news-summary)
+- Field Format: each report info field follows [Common Report Info Field](#common-report-info-field)
+- Source Field: the bracket text is the outlet, linked to the article
+
+```md
+# 📈 STOCK APPRAISAL [2]
+
+## Apple `AAPL`
+
+🔗 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/)
+
+#### AI feature ships with next iOS update
+
+📅 E 12-02
+📮 [Reuters](https://example.com/news/apple-ai-feature)
+
+## Microsoft `MSFT`
+
+🔗 [Yahoo Finance](https://finance.yahoo.com/quote/MSFT/)
+
+#### Cloud guidance ↑ in filing
+
+📅 D 12-01
+📮 [Bloomberg](https://example.com/news/microsoft-cloud-guidance)
+```
+
 
 
 
@@ -1208,6 +1262,16 @@ Report only outside news; leave out stock-app figures and buy or sell calls.
 #### News Summary
 
 The **News Summary** is a paraphrase of a news item in one line, per [briefness style](#style-guide-briefness-style); it is never the article's headline.
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1276,43 +1340,6 @@ Per card, `title` is the [News Summary](#news-summary), `url` the article's, and
 - the cards' JSON written into a message instead of passed as the tool's input
 - every heading written first and every tool call after, or the reverse
 - a heading dropped because a tool call follows it
-
-
-
-
-
-### {[Claude:link-preview-display] Lack}
-
-Report in Markdown per the example below.
-
-- Heading: each news item's `####` heading is its [News Summary](#news-summary)
-- Field Format: each report info field follows [Common Report Info Field](#common-report-info-field)
-- Source Field: the bracket text is the outlet, linked to the article
-
-```md
-# 📈 STOCK APPRAISAL [2]
-
-## Apple `AAPL`
-
-🔗 [Yahoo Finance](https://finance.yahoo.com/quote/AAPL/)
-
-#### AI feature ships with next iOS update
-
-📅 E 12-02
-📮 [Reuters](https://example.com/news/apple-ai-feature)
-
-## Microsoft `MSFT`
-
-🔗 [Yahoo Finance](https://finance.yahoo.com/quote/MSFT/)
-
-#### Cloud guidance ↑ in filing
-
-📅 D 12-01
-📮 [Bloomberg](https://example.com/news/microsoft-cloud-guidance)
-```
-
-
-
 
 
 ### {description}
@@ -1403,6 +1430,12 @@ Example of the order only: each `...` stands for that part's whole body, every e
 
 
 
+
+
+### {[Claude:SendUserFile] Usage}
+
+- send 1 file for the entire report, all subreports combined: `# 🌅 Good Morning Report`, then yesterday's recap, job opportunities, events, mail, in that order, `----` between parts
+- never a separate file per subreport
 
 
 ### {description}
@@ -1517,6 +1550,12 @@ Example of the order only: each `...` stands for that part's whole body, every e
 
 
 
+
+
+### {[Claude:SendUserFile] Usage}
+
+- send 1 file for the entire report, all subreports combined: `# 🗓️ Good Week Report`, then events, job opportunities, in that order, `----` between parts
+- never a separate file per subreport
 
 
 ### {description}

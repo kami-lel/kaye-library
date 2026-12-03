@@ -1,9 +1,5 @@
 # kaye-library CHANGELOG
 
-<!--
-TODO use artifact
--->
-
 
 
 
@@ -19,6 +15,7 @@ TODO use artifact
 
 ### Added
 
+- report skills (`sweep-email-inbox`, `scan-event-radar-*`, `recap-*`, `hunt-job-opportunity`, `appraise-stock`, `good-morning`, `good-week`): where `Claude:SendUserFile` is present, the whole report is sent as 1 rendered `.md` file in place of chat; every report closes with a Turn Progress Dispatch
 - `persona-coder`: internal, replaceable persona of `coder`, holding Signature and the new Coder Manner node
 
 ### Changed
