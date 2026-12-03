@@ -15,25 +15,7 @@
 
 ### Added
 
-- report skills (`sweep-email-inbox`, `scan-event-radar-*`, `recap-*`, `hunt-job-opportunity`, `appraise-stock`, `good-morning`, `good-week`): where `Claude:SendUserFile` is present, the whole report is sent as 1 rendered `.md` file in place of chat; every report closes with a Turn Progress Dispatch
-- `persona-coder`: internal, replaceable persona of `coder`, holding Signature and the new Coder Manner node
-
 ### Changed
-
-- Secretary prompts: reorganized and reworded; contradictions removed on mailbox label changes, allowed tools, held-aside mail, report delivery in chat vs. file, and the push approval step
-- `sweep-email-inbox`: `[a\N]` counts a category's messages; Important and Urgent prefix each message heading; mail over 30 messages is read in batches, reported once
-- `scan-event-radar-*`: `when_to_use` covers gathering events, not only formatting a supplied list
-- `style-heading-separation` and its long and medium variants: 2 headers with no content between them take 1 empty line, not the table's count
-- `coder`: rewritten for a code agent as work loop, scope, editing, verification, autonomy, debugging, and report rules; its chat-era duties, the programming language codes, and the second copy of both coder glossaries are gone
-- `coder`: depends on `chat-basic` and `persona-coder` instead of `chat` and `persona`, so what a consumer adds to those two no longer reaches it; the rapport format (`{in chat}`) is gone from it
-- `coder`: adds Working with Git and the Commentary, Title, Kebab, and Pascal letter cases, naming new non-code files in Kebab Case; takes only the triage tag definition and meanings; no longer carries Repository Structure
-- `coder`: invokes `sync-unit-test` only when tests fail after an intended behavior change
-- `plan-for-suite`: in Claude Code, approving the Plan saves it and asks whether to start `play-suite`, instead of running it at once
-- `plan-for-suite`: the Plan file must work on its own, so it and the codebase alone are enough to play the Suite
-- `plan-for-suite`: instrumental Voices are used whenever possible, each still holding at least 5 Movements; a Plan with only the Main Voice says why
-- `plan-for-suite`: in Claude Code, a subagent Voice runs at least 1 `model` tier and 1 `effort` tier below the main session, lower still when that will do, never `fable`, `opus`, `high`, `xhigh`, or `max`
-- `plan-for-suite`: the `## Order` graph is always a top-down Mermaid `graph TD`, each node labeled with its whole Movement heading
-- `style-markdown-diagrams`: its heading `Diagrams` is now `Mermaid Diagrams`, anchor `#mermaid-diagrams`
 
 ### Deprecated
 
@@ -41,9 +23,48 @@
 
 ### Fixed
 
-- `good-morning`, `good-week`: each report part follows its own skill's format in full; the Reporting nodes name the skill behind each part and ban summaries and extras
-
 ### Security
+
+
+
+
+
+
+
+
+
+
+
+
+
+## 2026-12-03: Patch Release [1.6.4]
+
+### Added
+
+- report skills: whole report sent as 1 rendered `.md` file where `Claude:SendUserFile` exists; every report closes w/ Turn Progress Dispatch
+- `persona-coder`: internal, replaceable persona of `coder`
+
+### Changed
+
+- `coder`: rewritten for code agents: work loop, scope, editing, verification, autonomy, debugging, report rules
+- `coder`: builds on `chat-basic` & `persona-coder`, not `chat` & `persona`; rapport format gone
+- `coder`: adds Git working rules & 4 letter cases; drops Repository Structure, programming language codes, chat-era duties
+- `coder`: runs `sync-unit-test` only when tests fail after intended behavior change
+- `plan-for-suite`: approval saves Plan, then asks before starting `play-suite`
+- `plan-for-suite`: self-contained Plan file; instrumental Voices whenever possible; top-down `## Order` graph
+- `plan-for-suite`: Claude Code subagent Voices run below main session's `model` & `effort`
+- Secretary prompts: reorganized, contradictions removed
+- `sweep-email-inbox`: per-category message count & priority prefixes; large mail read in batches, reported once
+- `scan-event-radar-*`: also trigger on gathering events
+- `style-heading-separation` & variants: 1 empty line b/t stacked headers
+- `style-markdown-diagrams`: heading `Diagrams` -> `Mermaid Diagrams`
+
+> [!WARNING]
+> Breaking: what a consumer adds to `chat` or `persona` no longer reaches `coder`; override `chat-basic` or `persona-coder` instead. Anchor `#diagrams` & node `Diagrams` now `#mermaid-diagrams` & `Mermaid Diagrams`; update links & blueprint paths
+
+### Fixed
+
+- `good-morning`, `good-week`: each report part follows its own skill's format in full
 
 
 
@@ -573,7 +594,8 @@
 - tests: skill export as folders & zips, standalone setup, third-consumer registration, privacy scan, skill invocations resolve, doc links resolve
 - docs: README, AGENTS, CONTEXT, blueprint, glossary, corpus registration & boundary documents
 
-[unreleased]: https://github.com/kami-lel/kaye-library/compare/v1.6.3...dev
+[unreleased]: https://github.com/kami-lel/kaye-library/compare/v1.6.4...dev
+[1.6.4]: https://github.com/kami-lel/kaye-library/compare/v1.6.3...v1.6.4
 [1.6.3]: https://github.com/kami-lel/kaye-library/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/kami-lel/kaye-library/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/kami-lel/kaye-library/compare/v1.6.0...v1.6.1
