@@ -13,6 +13,18 @@
       }
     }
   },
+  "all": {
+    "abbrs": {
+      "ⓐ": {
+        "priority": 6,
+        "tags": [
+          "agent-chat-encircled-letter-command-abbr",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
   "Automated": {
     "abbrs": {
       "🤖": {
@@ -436,6 +448,18 @@
       }
     },
     "remark": "recurring subscriptions and digests: mailing lists, blog updates, product announcements, promotional campaigns, and event or entertainment listings"
+  },
+  "no": {
+    "abbrs": {
+      "ⓝ": {
+        "priority": 6,
+        "tags": [
+          "agent-chat-encircled-letter-command-abbr",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
   },
   "Optional": {
     "abbrs": {
@@ -1392,14 +1416,13 @@
   },
   "continue": {
     "abbrs": {
-      "c": {
+      "ⓒ": {
         "priority": 6,
         "tags": [
-          "letters_only",
-          "agent-chat-directive-abbr",
+          "agent-chat-encircled-letter-command-abbr",
           "single_character"
         ],
-        "wrap": "word"
+        "wrap": "symbol"
       },
       "🥁": {
         "priority": 1,
@@ -2933,15 +2956,6 @@
   },
   "next": {
     "abbrs": {
-      "n": {
-        "priority": 6,
-        "tags": [
-          "letters_only",
-          "agent-chat-directive-abbr",
-          "single_character"
-        ],
-        "wrap": "word"
-      },
       "🧭": {
         "priority": 21,
         "remark": "what is planned, or likely, for the next Round",
@@ -4178,14 +4192,13 @@
   },
   "verify (user's work)": {
     "abbrs": {
-      "v": {
+      "ⓥ": {
         "priority": 6,
         "tags": [
-          "letters_only",
-          "agent-chat-directive-abbr",
+          "agent-chat-encircled-letter-command-abbr",
           "single_character"
         ],
-        "wrap": "word"
+        "wrap": "symbol"
       }
     }
   },
@@ -4447,6 +4460,18 @@
           "units-of-measure"
         ],
         "wrap": "unit"
+      }
+    }
+  },
+  "yes": {
+    "abbrs": {
+      "ⓨ": {
+        "priority": 6,
+        "tags": [
+          "agent-chat-encircled-letter-command-abbr",
+          "single_character"
+        ],
+        "wrap": "symbol"
       }
     }
   },

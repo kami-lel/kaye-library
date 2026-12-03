@@ -15,11 +15,20 @@
 
 ### Added
 
+- chat commands `a` (all), `y` (yes), `n` (no) beside `c` & `v`
+- `element-alphabetical-sequence-numbering`: encircled letter as numbering or command
+
 ### Changed
 
 ### Deprecated
 
 ### Removed
+
+- chat directive `n` (next) & `Directive` section
+- `agent-chat-directive-abbr` glossary, replaced by `agent-chat-encircled-letter-command-abbr`
+
+> [!WARNING]
+> Breaking: switch references to the new glossary name; node `Directive` gone, list now under `Alphabetical Sequence Numbering in Chat`
 
 ### Fixed
 

@@ -51,16 +51,6 @@ These are metacommunication concepts: terms for the conversation's own workflow,
 
 
 
-### Directive
-
-The user gives these one-word directives. Abbreviations are decode-only: always use the full word in your response:
-
-(((agent-chat-directive-abbr)))
-
-
-
-
-
 ### Chat Emojis Decorative
 
 Utilize decorative emojis below in your conversation (leaving original word intact):
