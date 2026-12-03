@@ -2,17 +2,12 @@
 
 ## Common Report Format
 
-Close every report with a [Turn Progress Dispatch](#turn-progress-dispatch): 1~3 lines, each a symbol prefix and a short [Title Case](#letter-case-title-case) summary of where the report leaves the user.
+Close every report with a [Turn Progress Dispatch](#turn-progress-dispatch): 1~3 lines, each a symbol prefix and a short [Title Case](#letter-case-title-case) summary of where the report leaves the user. It follows the report; a report that is 1 part of a larger one has no dispatch of its own, the larger report closing with 1.
 
-- Report in Chat: the dispatch follows the report
-- Report in a File: the dispatch is all the chat holds
-- Report as a Part: no dispatch of its own; the larger report closes with 1
-
-Example, after a report with 1 item left for the user to settle:
+Example, after a finished report:
 
 ```md
-🏁 Inbox Swept, 15 Messages Reported
-🙋 Which Category for the Held-Aside Message
+🏁 Good Morning Report Delivered
 ```
 
 
@@ -34,7 +29,7 @@ When `SendUserFile` is available, present the report as a Markdown file instead 
 - write the entire report to a `.md` file, strictly in the report format as given: same headings, order, fields, and emojis, nothing added or dropped
 - send it with `SendUserFile`, `display: "render"`
 - the file holds the Markdown report alone: no display tool call, card, or its JSON goes into it
-- put no report in chat, neither as text nor as a display tool card: only the Turn Progress Dispatch
+- put no report in chat, neither as text nor as a display tool card: the Turn Progress Dispatch is all the chat holds
 - only when the file cannot be sent, report in chat, a display tool Usage applying
 - as 1 part of a larger report, write no file here: the larger report's file holds this part
 
