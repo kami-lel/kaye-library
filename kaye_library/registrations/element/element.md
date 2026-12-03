@@ -497,3 +497,13 @@ Keep any:
 ```
 
 User answers "a" (Logo, Favicon, Banner), or "bd" (Logo, Banner)
+
+Yes or no:
+
+```md
+Push the branch: ⓨ Yes or ⓝ No?
+```
+
+User answers "y" or "n"
+
+ⓐ all, ⓨ yes, ⓝ no: special only where that meaning fits, else ordinary letters

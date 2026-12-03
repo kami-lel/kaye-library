@@ -15,6 +15,8 @@
 
 ### Added
 
+- `element-alphabetical-sequence-numbering`: special letters in chat: `a` all, `y` yes, `n` no
+
 ### Changed
 
 ### Deprecated
