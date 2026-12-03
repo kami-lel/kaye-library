@@ -41,30 +41,23 @@
 
 ### Added
 
-- report skills: whole report sent as 1 rendered `.md` file where `Claude:SendUserFile` exists; every report closes w/ Turn Progress Dispatch
-- `persona-coder`: internal, replaceable persona of `coder`
+- reports sent as 1 `.md` file where supported
+- internal `persona-coder`
 
 ### Changed
 
-- `coder`: rewritten for code agents: work loop, scope, editing, verification, autonomy, debugging, report rules
-- `coder`: builds on `chat-basic` & `persona-coder`, not `chat` & `persona`; rapport format gone
-- `coder`: adds Git working rules & 4 letter cases; drops Repository Structure, programming language codes, chat-era duties
-- `coder`: runs `sync-unit-test` only when tests fail after intended behavior change
-- `plan-for-suite`: approval saves Plan, then asks before starting `play-suite`
-- `plan-for-suite`: self-contained Plan file; instrumental Voices whenever possible; top-down `## Order` graph
-- `plan-for-suite`: Claude Code subagent Voices run below main session's `model` & `effort`
-- Secretary prompts: reorganized, contradictions removed
-- `sweep-email-inbox`: per-category message count & priority prefixes; large mail read in batches, reported once
-- `scan-event-radar-*`: also trigger on gathering events
-- `style-heading-separation` & variants: 1 empty line b/t stacked headers
-- `style-markdown-diagrams`: heading `Diagrams` -> `Mermaid Diagrams`
+- `coder`: rewritten for code agents, leaner
+- `plan-for-suite`: confirms before running; self-contained Plan, more Voices
+- Secretary prompts: clearer, contradictions gone
+- `style-heading-separation`: 1 empty line b/t stacked headers
+- `Diagrams` heading -> `Mermaid Diagrams`
 
 > [!WARNING]
-> Breaking: what a consumer adds to `chat` or `persona` no longer reaches `coder`; override `chat-basic` or `persona-coder` instead. Anchor `#diagrams` & node `Diagrams` now `#mermaid-diagrams` & `Mermaid Diagrams`; update links & blueprint paths
+> Breaking: `coder` now builds on `chat-basic` & `persona-coder`: move `chat` / `persona` overrides there; update `Diagrams` links & paths
 
 ### Fixed
 
-- `good-morning`, `good-week`: each report part follows its own skill's format in full
+- `good-morning`, `good-week`: full format for every report part
 
 
 
