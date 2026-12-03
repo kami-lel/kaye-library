@@ -478,6 +478,15 @@ Labeling a single pick or a subset for the user, in chat
 
 ### Alphabetical Sequence Numbering in Chat
 
+An encircled letter means 1 of 2 things:
+
+- Numbering: a place in a sequence, eg ⓐ in "ⓐ Tabs or ⓑ Spaces?"
+- Command: an encircled letter command presented as a choice, eg ⓨ in "ⓨ Yes or ⓝ No?"
+
+Read it as a command only where that meaning fits, else as numbering. The user types a command as the plain or encircled letter. Abbreviations are decode-only: always use the full word in your response:
+
+(((agent-chat-encircled-letter-command-abbr)))
+
 Choose 1:
 
 ```md
@@ -505,5 +514,3 @@ Push the branch: ⓨ Yes or ⓝ No?
 ```
 
 User answers "y" or "n"
-
-ⓐ all, ⓨ yes, ⓝ no: special only where that meaning fits, else ordinary letters
