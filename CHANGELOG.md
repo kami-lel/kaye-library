@@ -12,7 +12,6 @@
 
 
 
-
 ## [Unreleased]
 
 ### Added
@@ -39,8 +38,6 @@
 ### Fixed
 
 ### Security
-
-[unreleased]: https://github.com/kami-lel/kaye-library/compare/v1.6.3...dev
 
 
 
@@ -71,8 +68,6 @@
 - `good-morning`, `good-week`: reports no longer come out condensed; each Reporting node states the report order and sends each part to the exact format of its own skill
 - `sweep-email-inbox`, `appraise-stock`, `hunt-job-opportunity`, `scan-event-radar-daily`, `scan-event-radar-weekly`, `good-morning`, `good-week`: report headings no longer vanish between display tool calls; each heading is written as message text right before the tool call it heads, never as the cards' JSON
 
-[1.6.3]: https://github.com/kami-lel/kaye-library/compare/v1.6.2...v1.6.3
-
 
 
 
@@ -97,8 +92,6 @@
 - `plan-for-suite`: Plan file fixes its `##` layout; branch, worktree, merge, and push work become Housekeeping Movements
 - voice branch renamed instrumental branch
 - README and docs name the assistant Kaye
-
-[1.6.2]: https://github.com/kami-lel/kaye-library/compare/v1.6.1...v1.6.2
 
 
 
@@ -134,8 +127,6 @@
 
 > [!WARNING]
 > Breaking: skill `execute-plan-for-suite` renamed `play-suite`, no alias; a Plan file whose preface names the old skill needs the new name; content keyed on node `Plan for Suite: Bar 4: Execution` or `Plan for Suite: Solo Voice` no longer renders
-
-[1.6.1]: https://github.com/kami-lel/kaye-library/compare/v1.6.0...v1.6.1
 
 
 
@@ -183,8 +174,6 @@
 > [!WARNING]
 > Breaking: skill `style-markdown-extended` gone; consumers depending on it switch to the 5 `style-markdown-*` skills
 
-[1.6.0]: https://github.com/kami-lel/kaye-library/compare/v1.5.1...v1.6.0
-
 
 
 
@@ -219,8 +208,6 @@
 
 > [!WARNING]
 > Breaking: blueprints `persona-kaye` & `persona-kaye-speech-habit` gone, & `coder` no longer depends on `chat-kaye`; consumers overriding or depending on them switch to `persona` / `chat`
-
-[1.5.1]: https://github.com/kami-lel/kaye-library/compare/v1.5.0...v1.5.1
 
 
 
@@ -284,9 +271,6 @@
 - `registrations/personality/` gets its `__init__.py`, so setuptools packages it like every other group, not as deprecated data
 - `AGENTS.local.md` & `CONTEXT.local.md` git-ignored at any depth
 
-[1.5.0]: https://github.com/kami-lel/kaye-library/compare/v1.4.1...v1.5.0
-
-
 
 
 
@@ -315,8 +299,6 @@
 
 > [!WARNING]
 > Skill `plan-for-suite-execution` renamed `execute-plan-for-suite`; update every reference to the old name before upgrading
-
-[1.4.1]: https://github.com/kami-lel/kaye-library/compare/v1.4.0...v1.4.1
 
 
 
@@ -356,8 +338,6 @@
 > [!WARNING]
 > Release plugin zip renamed; update any script or link pointing at `kaye-library-claude-VERSION.zip`
 
-[1.4.0]: https://github.com/kami-lel/kaye-library/compare/v1.3.1...v1.4.0
-
 
 
 
@@ -379,8 +359,6 @@
 ### Changed
 
 - README: kaye-engine named as companion repo up top, skill examples 5 → 14, each pitched by problem it fixes
-
-[1.3.1]: https://github.com/kami-lel/kaye-library/compare/v1.3.0...v1.3.1
 
 
 
@@ -432,8 +410,6 @@
 
 - the `description` and `when_to_use` the library passes to `register_abbr_glossary` were unsupported by engine `v11.0.1`; fixed by the new pin
 
-[1.3.0]: https://github.com/kami-lel/kaye-library/compare/v1.2.1...v1.3.0
-
 
 
 
@@ -477,8 +453,6 @@
 > [!WARNING]
 > skills `coder-u3d`, `coder-u3d-mb`, `coder-u3d-so`, `coder-u3d-assets-management` and glossaries `coder-u3d-abbr`, `coder-u3d-identifier` are renamed; update every reference to the `u3d*` names before upgrading
 
-[1.2.1]: https://github.com/kami-lel/kaye-library/compare/v1.2.0...v1.2.1
-
 
 
 
@@ -509,16 +483,23 @@
 > [!WARNING]
 > requires `kaye-engine` v11.0.0; packages building on the library must upgrade their engine pin before updating
 
-[1.2.0]: https://github.com/kami-lel/kaye-library/compare/v1.1.1...v1.2.0
+
+
+
+
+
+
+
+
+
+
+
 
 ## 2026-10-30: Patch Release [1.1.1]
 
 ### Changed
 
 - `agent-unreachable-task-workaround`: the several-items example links the release page
-
-[1.1.1]: https://github.com/kami-lel/kaye-library/compare/v1.1.0...v1.1.1
-
 
 
 
@@ -557,8 +538,6 @@
 
 - `commit-sense`: file ledger names the file with its extension, not the directory path
 
-[1.1.0]: https://github.com/kami-lel/kaye-library/compare/v1.0.0...v1.1.0
-
 
 
 
@@ -588,4 +567,19 @@
 - tests: skill export as folders & zips, standalone setup, third-consumer registration, privacy scan, skill invocations resolve, doc links resolve
 - docs: README, AGENTS, CONTEXT, blueprint, glossary, corpus registration & boundary documents
 
+[unreleased]: https://github.com/kami-lel/kaye-library/compare/v1.6.3...dev
+[1.6.3]: https://github.com/kami-lel/kaye-library/compare/v1.6.2...v1.6.3
+[1.6.2]: https://github.com/kami-lel/kaye-library/compare/v1.6.1...v1.6.2
+[1.6.1]: https://github.com/kami-lel/kaye-library/compare/v1.6.0...v1.6.1
+[1.6.0]: https://github.com/kami-lel/kaye-library/compare/v1.5.1...v1.6.0
+[1.5.1]: https://github.com/kami-lel/kaye-library/compare/v1.5.0...v1.5.1
+[1.5.0]: https://github.com/kami-lel/kaye-library/compare/v1.4.1...v1.5.0
+[1.4.1]: https://github.com/kami-lel/kaye-library/compare/v1.4.0...v1.4.1
+[1.4.0]: https://github.com/kami-lel/kaye-library/compare/v1.3.1...v1.4.0
+[1.3.1]: https://github.com/kami-lel/kaye-library/compare/v1.3.0...v1.3.1
+[1.3.0]: https://github.com/kami-lel/kaye-library/compare/v1.2.1...v1.3.0
+[1.2.1]: https://github.com/kami-lel/kaye-library/compare/v1.2.0...v1.2.1
+[1.2.0]: https://github.com/kami-lel/kaye-library/compare/v1.1.1...v1.2.0
+[1.1.1]: https://github.com/kami-lel/kaye-library/compare/v1.1.0...v1.1.1
+[1.1.0]: https://github.com/kami-lel/kaye-library/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/kami-lel/kaye-library/releases/tag/v1.0.0
