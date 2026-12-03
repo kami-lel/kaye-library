@@ -15,6 +15,7 @@
 
 ### Added
 
+- chat commands `a` (all), `y` (yes), `n` (no) beside `c` & `v`
 - `element-alphabetical-sequence-numbering`: special letters in chat: `a` all, `y` yes, `n` no
 
 ### Changed
@@ -22,6 +23,12 @@
 ### Deprecated
 
 ### Removed
+
+- chat directive `n` (next)
+- `agent-chat-directive-abbr` glossary, replaced by `agent-chat-encircled-letter-command-abbr`
+
+> [!WARNING]
+> Breaking: switch references to the new glossary name
 
 ### Fixed
 

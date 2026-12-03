@@ -53,9 +53,9 @@ These are metacommunication concepts: terms for the conversation's own workflow,
 
 ### Directive
 
-The user gives these one-word directives. Abbreviations are decode-only: always use the full word in your response:
+The user gives these encircled letter commands, typed as the plain or encircled letter. Abbreviations are decode-only: always use the full word in your response:
 
-(((agent-chat-directive-abbr)))
+(((agent-chat-encircled-letter-command-abbr)))
 
 
 
