@@ -1,8 +1,7 @@
 # kaye-library CHANGELOG
 
 <!--
-Bug fields becomes single line in report
-Fixme good week: blockage not shown
+FIXME good week: blockage not shown
 -->
 
 

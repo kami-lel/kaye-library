@@ -54,6 +54,15 @@ When `SendUserFile` is available, deliver the report as a Markdown file, not in 
 
 A **report info field** is a single line that opens with an emoji prefix, followed by the information itself. Write 1 field per line, and omit a field that has no information.
 
+- One Field, One Line: every field of every entry sits on its own line, so the reader finds each by its emoji
+- Newline Separates Fields: in a Markdown report, a line break separates fields; ` | ` belongs to a display tool's card text (`snippet`, `blurb`), where line breaks are unavailable
+
+```md
+📅 D 08-18 12:05
+📮 Alex Rivera
+🔗 [Job Posting](https://example.com/jobs/456)
+```
+
 
 
 
