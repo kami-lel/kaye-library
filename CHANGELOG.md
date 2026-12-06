@@ -17,33 +17,62 @@ Fixme good week: blockage not shown
 
 
 
-
 ## [Unreleased]
 
 ### Added
 
-- `persona-coder`: internal, replaceable persona of `coder`, holding Signature and the new Coder Manner node
+- chat commands `a` (all), `y` (yes), `n` (no) beside `c` & `v`
+- `element-alphabetical-sequence-numbering`: encircled letter as numbering or command
 
 ### Changed
-
-- `coder`: rewritten for a code agent as work loop, scope, editing, verification, autonomy, debugging, and report rules; its chat-era duties, the programming language codes, and the second copy of both coder glossaries are gone
-- `coder`: depends on `chat-basic` and `persona-coder` instead of `chat` and `persona`, so what a consumer adds to those two no longer reaches it; the rapport format (`{in chat}`) is gone from it
-- `coder`: adds Working with Git and the Commentary, Title, Kebab, and Pascal letter cases, naming new non-code files in Kebab Case; takes only the triage tag definition and meanings; no longer carries Repository Structure
-- `coder`: invokes `sync-unit-test` only when tests fail after an intended behavior change
-- `plan-for-suite`: in Claude Code, approving the Plan saves it and asks whether to start `play-suite`, instead of running it at once
-- `plan-for-suite`: the Plan file must work on its own, so it and the codebase alone are enough to play the Suite
-- `plan-for-suite`: instrumental Voices are used whenever possible, each still holding at least 5 Movements; a Plan with only the Main Voice says why
-- `plan-for-suite`: in Claude Code, a subagent Voice runs at least 1 `model` tier and 1 `effort` tier below the main session, lower still when that will do, never `fable`, `opus`, `high`, `xhigh`, or `max`
-- `plan-for-suite`: the `## Order` graph is always a top-down Mermaid `graph TD`, each node labeled with its whole Movement heading
-- `style-markdown-diagrams`: its heading `Diagrams` is now `Mermaid Diagrams`, anchor `#mermaid-diagrams`
 
 ### Deprecated
 
 ### Removed
 
+- chat directive `n` (next) & `Directive` section
+- `agent-chat-directive-abbr` glossary, replaced by `agent-chat-encircled-letter-command-abbr`
+
+> [!WARNING]
+> Breaking: switch references to the new glossary name; node `Directive` gone, list now under `Alphabetical Sequence Numbering in Chat`
+
 ### Fixed
 
 ### Security
+
+
+
+
+
+
+
+
+
+
+
+
+
+## 2026-12-03: Patch Release [1.6.4]
+
+### Added
+
+- reports sent as 1 `.md` file where supported
+- internal `persona-coder`
+
+### Changed
+
+- `coder`: rewritten for code agents, leaner
+- `plan-for-suite`: confirms before running; self-contained Plan, more Voices
+- Secretary prompts: clearer, contradictions gone
+- `style-heading-separation`: 1 empty line b/t stacked headers
+- `Diagrams` heading -> `Mermaid Diagrams`
+
+> [!WARNING]
+> Breaking: `coder` now builds on `chat-basic` & `persona-coder`: move `chat` / `persona` overrides there; update `Diagrams` links & paths
+
+### Fixed
+
+- `good-morning`, `good-week`: full format for every report part
 
 
 
@@ -573,7 +602,8 @@ Fixme good week: blockage not shown
 - tests: skill export as folders & zips, standalone setup, third-consumer registration, privacy scan, skill invocations resolve, doc links resolve
 - docs: README, AGENTS, CONTEXT, blueprint, glossary, corpus registration & boundary documents
 
-[unreleased]: https://github.com/kami-lel/kaye-library/compare/v1.6.3...dev
+[unreleased]: https://github.com/kami-lel/kaye-library/compare/v1.6.4...dev
+[1.6.4]: https://github.com/kami-lel/kaye-library/compare/v1.6.3...v1.6.4
 [1.6.3]: https://github.com/kami-lel/kaye-library/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/kami-lel/kaye-library/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/kami-lel/kaye-library/compare/v1.6.0...v1.6.1

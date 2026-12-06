@@ -11,8 +11,8 @@ __all__ = ("register_agent_abbr_glossaries",)
 
 def register_agent_abbr_glossaries():
     """
-    register ``agent-chat-decorative``, ``agent-chat-directive-abbr``,
-    ``agent-chat-discourse-unit``,
+    register ``agent-chat-decorative``, ``agent-chat-discourse-unit``,
+    ``agent-chat-encircled-letter-command-abbr``,
     ``agent-chat-turn-progress-dispatch-decorative``,
     ``agent-movement-and-suite-decorative``,
     ``agent-movement-and-suite-discourse-unit``,
@@ -23,7 +23,7 @@ def register_agent_abbr_glossaries():
         "agent-chat-decorative", False, is_dyn_substitution=True
     )
     register_abbr_glossary(
-        "agent-chat-directive-abbr",
+        "agent-chat-encircled-letter-command-abbr",
         False,
         is_sorted=True,
         is_dyn_substitution=True,

@@ -214,6 +214,10 @@ flowchart LR
     recap_today["recap-today"] --> element_dt_watch_day
     recap_yesterday --> style_briefness_style
     recap_today --> style_briefness_style
+    recap_yesterday --> common_report_format["secretary-common-report-format"]
+    recap_today --> common_report_format
+    good_morning["good-morning"] --> common_report_format
+    good_week["good-week"] --> common_report_format
 ```
 
 #### Chat
