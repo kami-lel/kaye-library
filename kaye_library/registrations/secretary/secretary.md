@@ -7,6 +7,7 @@ Close every report with a [Turn Progress Dispatch](#turn-progress-dispatch):
 - Shape: 1~3 lines, each 1~2 symbol prefixes and a short [Title Case](#letter-case-title-case) summary of where the report leaves the user
 - Place: after the report, never inside it
 - Combined Report: a report that is 1 part of a larger report has no dispatch of its own; the larger report closes with 1
+- Blockage Interaction: the `🚧` lines, the `🙋` question, and the dispatch about a blockage stay in chat, written after the report is delivered
 
 Example, after a finished Good Morning report:
 
@@ -32,10 +33,10 @@ When `SendUserFile` is available, deliver the report as a Markdown file, not in 
 
 - write the entire report to a `.md` file, strictly in its report format: same headings, order, fields, and emojis, nothing added or dropped
 - send it with `SendUserFile`, `display: "render"`
-- the file holds the Markdown report alone: no display tool call, card, or its JSON
-- chat holds the Turn Progress Dispatch, plus any question the task still needs answered: no report text, no display tool card
-- a display tool Usage (`link_preview_display_v0`, `itinerary_display_v0`) does not apply to a report sent as a file
-- only when the file cannot be sent, report in chat, any display tool Usage then applying
+- the file holds the Markdown report alone
+- Blockage Case: when a part of the report is blocked, write the partial report to the file, leaving that part's heading with 1 `🚧` line naming the blockage in place of its content
+- Resolved Blockage: once the user clears the blockage, edit that same file in place, replacing the `🚧` line with the part's content, then send the updated file
+- only when the file cannot be sent, report in chat
 - a report that is 1 part of a larger report gets no file of its own: the larger report's file holds it
 
 
@@ -53,6 +54,15 @@ When `SendUserFile` is available, deliver the report as a Markdown file, not in 
 ### Common Report Info Field
 
 A **report info field** is a single line that opens with an emoji prefix, followed by the information itself. Write 1 field per line, and omit a field that has no information.
+
+- One Field, One Line: every field of every entry sits on its own line, so the reader finds each by its emoji
+- Newline Separates Fields: in a Markdown report, a line break separates fields; ` | ` belongs to a display tool's card text (`snippet`, `blurb`), where line breaks are unavailable
+
+```md
+📅 D 08-18 12:05
+📮 Alex Rivera
+🔗 [Job Posting](https://example.com/jobs/456)
+```
 
 
 
@@ -1709,6 +1719,8 @@ An event or job opportunity may appear in a message of any category, an Automate
 
 A mail-borne event or job opportunity never replaces its message in the mail part: the message is still reported where its category places it.
 
+When a part meets a [task blockage](#task-blockage-workaround), present the partial report first, then write the blockage content of every blocked part in chat: the `🚧` lines, then the closing `🙋` line.
+
 
 
 
@@ -1775,6 +1787,7 @@ Example of the order only: each `...` stands for that part's whole body, every e
 
 - send 1 file for the entire report, all subreports combined: `# 🌅 Good Morning Report`, then yesterday's recap, job opportunities, events, mail, in that order, `----` between parts
 - never a separate file per subreport
+- Blocked Part: the file holds the partial report; send it before writing any blockage content in chat
 
 
 
@@ -1897,6 +1910,8 @@ When both Bar 1 and Bar 2 meet a [task blockage](#task-blockage-workaround), pro
 2. then unblock all of Bar 1's tasks
 3. then unblock all of Bar 2's tasks
 
+Once the partial report is presented, write the blockage content of every blocked part in chat: the `🚧` lines, then the closing `🙋` line.
+
 
 
 
@@ -1949,6 +1964,7 @@ Example of the order only: each `...` stands for that part's whole body, every e
 
 - send 1 file for the entire report, all subreports combined: `# 🗓️ Good Week Report`, then events, job opportunities, in that order, `----` between parts
 - never a separate file per subreport
+- Blocked Part: the file holds the partial report; send it before writing any blockage content in chat
 
 
 
