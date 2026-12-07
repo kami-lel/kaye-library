@@ -35,6 +35,8 @@
 
 ### Fixed
 
+- `secretary` reports: 1 info field per line
+
 ### Security
 
 
