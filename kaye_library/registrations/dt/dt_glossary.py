@@ -1,15 +1,15 @@
 """
-kaye_library.registrations.datetime.datetime_glossary.py
+kaye_library.registrations.dt.dt_glossary.py
 
 register Date and Time related abbr glossaries
 """
 
 from .._common import register_abbr_glossary
 
-__all__ = ("register_datetime_abbr_glossaries",)
+__all__ = ("register_dt_abbr_glossaries",)
 
 
-def register_datetime_abbr_glossaries():
+def register_dt_abbr_glossaries():
     """
     register ``dt-days-of-week``, ``dt-watch-day-abbr``,
     ``dt-watch-week-abbr``

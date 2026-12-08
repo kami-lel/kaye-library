@@ -1,5 +1,5 @@
 """
-kaye_library.registrations.datetime.datetime_bp.py
+kaye_library.registrations.dt.dt_bp.py
 
 register Date and Time related blueprints
 """
@@ -13,7 +13,7 @@ from kaye_engine.prompt.blueprint import (
 
 from .._common import mark_as_leaf, register_exportable, register_node
 
-__all__ = ("register_datetime_blueprints",)
+__all__ = ("register_dt_blueprints",)
 
 _ROOT_NAME = "Date and Time"
 
@@ -31,7 +31,7 @@ def _register_date_format_leaf(slug, leaf_name):
 
 
 # Public API  ##################################################################
-def register_datetime_blueprints():
+def register_dt_blueprints():
     """
     register the Date and Time family blueprints
     """

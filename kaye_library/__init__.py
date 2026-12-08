@@ -61,7 +61,7 @@ _CORPUS_SOURCES = [
     ((), "chat/chat-agent.md"),
     ((), "style/style.md"),
     ((), "element/element.md"),
-    ((), "datetime/datetime.md"),
+    ((), "dt/dt.md"),
     ((), "project/project.md"),
     ((), "git/git.md"),
     (("Git",), "git/repo.md"),

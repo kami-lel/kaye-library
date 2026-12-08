@@ -20,7 +20,7 @@
 - `element-alphabetical-sequence-numbering`: encircled letter as numbering or command
 - `secretary` report file: edited in place for a blockage & its resolution; blockage lines & dispatch stay in chat
 - `good-morning`, `good-week`: blockage content written in chat after the report file
-- `Date and Time` corpus root & `registrations/datetime/` module
+- `Date and Time` corpus root & `registrations/dt/` module
 
 ### Changed
 
