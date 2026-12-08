@@ -516,6 +516,10 @@ Requests naming or converting to snake case: "snake_case", "lowercase with under
 
 lowercase words joined by hyphens, eg: `total-price`
 
+- space: replace w/ `-`, eg: user account -> `user-account`
+- number: keep as written, eg: version 2 draft -> `version-2-draft`
+- other symbol: replace w/ `_`, eg: read/write mode -> `read_write-mode`
+
 
 
 
@@ -543,6 +547,12 @@ Requests naming or converting to kebab case: "kebab-case", "lowercase with hyphe
 ### Letter Case Pascal Case
 
 each word capitalized, no separators, eg: `TotalPrice`
+
+- space: remove, eg: user account -> `UserAccount`
+- number: keep as written, eg: version 2 draft -> `Version2Draft`
+- letter case: keep a word's other capitals, eg: new API client ->
+  `NewAPIClient`
+- other symbol: replace w/ `_`, eg: read/write mode -> `Read_WriteMode`
 
 
 

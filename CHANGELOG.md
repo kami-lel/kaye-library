@@ -23,6 +23,8 @@
 
 ### Changed
 
+- `style-letter-case-kebab-case`, `style-letter-case-pascal-case`: rules for spaces, numbers & other symbols (`_`)
+
 ### Deprecated
 
 ### Removed
