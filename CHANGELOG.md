@@ -20,10 +20,12 @@
 - `element-alphabetical-sequence-numbering`: encircled letter as numbering or command
 - `secretary` report file: edited in place for a blockage & its resolution; blockage lines & dispatch stay in chat
 - `good-morning`, `good-week`: blockage content written in chat after the report file
+- `Date and Time` corpus root & `registrations/datetime/` module
 
 ### Changed
 
 - `style-letter-case-kebab-case`, `style-letter-case-pascal-case`: rules for spaces, numbers & other symbols (`_`)
+- date and time skills & glossaries split from `Elements`, renamed `element-dt-*` → `dt-*`, `glossary-element-dt-days-of-week` → `glossary-dt-days-of-week`
 
 ### Deprecated
 
@@ -34,6 +36,11 @@
 
 > [!WARNING]
 > Breaking: switch references to the new glossary name; node `Directive` gone, list now under `Alphabetical Sequence Numbering in Chat`
+
+- node `Date and Time Format` under `Elements`
+
+> [!WARNING]
+> Breaking: switch `element-dt-*` references to `dt-*`, and `#date-and-time-format` links to `#date-and-time`; no aliases
 
 ### Fixed
 
