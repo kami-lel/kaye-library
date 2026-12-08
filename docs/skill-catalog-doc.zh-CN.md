@@ -807,24 +807,57 @@ GTD 是 *Getting Things Done*（中译《搞定》）的缩写，一套经典的
 
 撑起其他所有技能的**基础积木**，小而精准。它们全是配套技能：其他技能会自动调用，一条规则处处一致。只有想单独用某条规则时，才需要手动调用。
 
-日期和时间，处处同一个格式：
-
-| 技能 | 作用 |
-|---|---|
-| `/element-dt-year-month-day-format` | 带年份的日期，星期可选 |
-| `/element-dt-month-day-format` | 不带年份的日期，星期可选 |
-| `/element-dt-time-format` | 24 小时制时间，可以精确到分钟，也可以精确到秒及小数位 |
-| `/element-dt-watch-day` ⭐ | 30 小时制的“一天”，过了午夜还算今天，夜猫子专用 |
-| `/element-dt-watch-week` | 用于规划的一周，固定以周日结尾 |
-
-还有这些：
-
 - `/element-numerical-values-with-units`：公制和美制单位并列，缩写规范
 - `/element-international-phonetic-alphabet`：在难读的词后面标上国际音标，什么语言都行
 - `/element-secondary-language-marking`：关键词的第二语言对照放进 `[]`，文档撰写技能会用到它
 - `/element-alphabetical-sequence-numbering`：用圆圈字母（ⓐ、ⓑ、ⓒ）标选项，回答时说一个字母就行
 - `/element-triage-tags`：`BUG`、`FIXME`、`TODO`、`HACK` 四种标签，每种按大小写分三档“音量”
 - `/sort-and-group-triage-tag`：把文件里已有的标签分组排好，其他内容一概不动
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## 📅 日期与时间
+
+日期和时间，处处同一个格式。它们都是辅助技能，由其他技能替你调用。
+
+| 技能 | 作用 |
+|---|---|
+| `/dt-year-month-day-format` | 带年份的日期，星期可选 |
+| `/dt-month-day-format` | 不带年份的日期，星期可选 |
+| `/dt-time-format` | 24 小时制时间，可以精确到分钟，也可以精确到秒及小数位 |
+| `/dt-watch-day` ⭐ | 30 小时制的“一天”，过了午夜还算今天，夜猫子专用 |
+| `/dt-watch-week` | 用于规划的一周，固定以周日结尾 |
 
 
 
@@ -871,5 +904,5 @@ GTD 是 *Getting Things Done*（中译《搞定》）的缩写，一套经典的
 | `/glossary-programming-language-codes` | 编程语言代号 | `py`、`ts`、`cpp` |
 | `/glossary-natural-language-codes` | 自然语言代号 | `en`、`zh`、`jp` |
 | `/glossary-units-of-measure` | 计量单位缩写 | `ft`、`lb`、`mi` |
-| `/glossary-element-dt-days-of-week` | 单字母星期代号 | 日期和日程里的星期 |
+| `/glossary-dt-days-of-week` | 单字母星期代号 | 日期和日程里的星期 |
 | `/glossary-secretary-eisenhower-matrix-quadrant` | 艾森豪威尔矩阵的四个象限 | 按重要、紧急划分，附表情符号 |

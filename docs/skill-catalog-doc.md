@@ -807,24 +807,57 @@ Two skills, opposite jobs. `/style-briefness-style` ⭐ cuts wordy drafts down t
 
 The small, exact **building blocks** behind every other skill. They are all supporting: other skills call them for you, so one rule stays the same everywhere. Call one directly only when you want just that rule.
 
-Dates and times look the same everywhere:
-
-| Skill | What It Does |
-|---|---|
-| `/element-dt-year-month-day-format` | a date with a year, weekday optional |
-| `/element-dt-month-day-format` | a date without a year, weekday optional |
-| `/element-dt-time-format` | 24-hour time, from minutes to fractions of a second |
-| `/element-dt-watch-day` ⭐ | a day that runs past midnight on a 30-hour clock, built for night owls |
-| `/element-dt-watch-week` | a planning week that always ends on Sunday |
-
-More building blocks:
-
 - `/element-numerical-values-with-units`: metric and US units side by side, correctly abbreviated
 - `/element-international-phonetic-alphabet`: IPA pronunciation after any tricky word, in any language
 - `/element-secondary-language-marking`: key terms glossed in a second language, in `[]`; the doc writers use it
 - `/element-alphabetical-sequence-numbering`: circled letters (ⓐ, ⓑ, ⓒ) for choices, so you answer with one letter
 - `/element-triage-tags`: `BUG`, `FIXME`, `TODO`, and `HACK` in three loudness tiers
 - `/sort-and-group-triage-tag`: sorts existing tags into tidy groups, changes nothing else
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## 📅 Date and Time
+
+Dates and times look the same everywhere. They are all supporting: other skills call them for you.
+
+| Skill | What It Does |
+|---|---|
+| `/dt-year-month-day-format` | a date with a year, weekday optional |
+| `/dt-month-day-format` | a date without a year, weekday optional |
+| `/dt-time-format` | 24-hour time, from minutes to fractions of a second |
+| `/dt-watch-day` ⭐ | a day that runs past midnight on a 30-hour clock, built for night owls |
+| `/dt-watch-week` | a planning week that always ends on Sunday |
 
 
 
@@ -871,5 +904,5 @@ They are all supporting: other skills load them for you, so shorthand means the 
 | `/glossary-programming-language-codes` | programming language codes | `py`, `ts`, `cpp` |
 | `/glossary-natural-language-codes` | natural language codes | `en`, `zh`, `jp` |
 | `/glossary-units-of-measure` | unit abbreviations | `ft`, `lb`, `mi` |
-| `/glossary-element-dt-days-of-week` | single-letter weekday codes | days in dates and schedules |
+| `/glossary-dt-days-of-week` | single-letter weekday codes | days in dates and schedules |
 | `/glossary-secretary-eisenhower-matrix-quadrant` | the four Eisenhower quadrants | Important and Urgent, with emoji |
