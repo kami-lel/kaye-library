@@ -221,7 +221,7 @@ FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
                    'log, tags, `CHANGELOG.md`',
                    'never a guessed motive',
                    '## Repository DEVLOG Writer',
-                   '### Year Month Day Format'],
+                   '## Year Month Day Format'],
  'maintain-credits': ['## Maintain CREDITS',
                       'remove a row whose asset has left the repository',
                       '## Repository CREDITS Writer'],
@@ -261,7 +261,7 @@ FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
                         'Title](#semantic-version-title), word for word',
                         '## 02026-03-25 (Week 8): Major Beta Release '
                         '`1.0.0-beta.2`',
-                        '### Year Month Day Format',
+                        '## Year Month Day Format',
                         '### Semantic Version Title'],
  'create-project-agents': ['### Create Project AGENTS',
                            "ground the file in the project's own material "
@@ -292,29 +292,29 @@ FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
                       'configurations, and the conversation; write only '
                       'what they support',
                       '### Repository Doc Writer'],
- 'element-dt-month-day-format': ['### Month Day Format',
+ 'element-dt-month-day-format': ['## Month Day Format',
                                  'Write `MM-DD` when the date carries no '
                                  'year.',
                                  '`H 01-16`, `01-16`, `H 12-31`',
                                  'Day of week codes:'],
- 'element-dt-time-format': ['### Time Format',
+ 'element-dt-time-format': ['## Time Format',
                             'On a 24-hour clock:',
                             '- `09:30`, minute precision, the hour padded '
                             'to two digits',
                             '- `00:00` is midnight and `12:00` is noon, '
                             'neither ever written with'],
- 'element-dt-watch-day': ['### Watch Day',
+ 'element-dt-watch-day': ['## Watch Day',
                           'A Watch Day carries the small hours of the '
                           'following morning rather than ending at '
                           'midnight.',
                           '- 07-02 06:00 = 07-02 06:00, past the Cutoff, '
                           'so it takes the new date, not 07-01 30:00'],
- 'element-dt-watch-week': ['### Watch Week',
+ 'element-dt-watch-week': ['## Watch Week',
                            'The terminal Sunday is this coming Sunday, or '
                            'the one after it when today falls Friday '
                            'through Sunday.',
                            '- Monday 08-17 to Sunday 08-23, 7 days'],
- 'element-dt-year-month-day-format': ['### Year Month Day Format',
+ 'element-dt-year-month-day-format': ['## Year Month Day Format',
                                       'Write `0YYYY-MM-DD`, the year '
                                       'padded to five digits.',
                                       '`H 02015-01-15`, `02015-01-15`, `A '

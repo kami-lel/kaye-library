@@ -70,7 +70,7 @@ A **report info field** is a single line that opens with an emoji prefix, follow
 
 #### Date Time Field
 
-The **Date Time Field** is one type of report info field: it carries a date per [Date and Time Format](#date-and-time-format).
+The **Date Time Field** is one type of report info field: it carries a date per [Date and Time](#date-and-time).
 
 ```md
 📅 D 08-18
@@ -84,7 +84,7 @@ The **Date Time Field** is one type of report info field: it carries a date per 
 
 #### Deadline Field
 
-The **Deadline Field** is one type of report info field: it marks a deadline, due date, or reply-by date, per [Date and Time Format](#date-and-time-format).
+The **Deadline Field** is one type of report info field: it marks a deadline, due date, or reply-by date, per [Date and Time](#date-and-time).
 
 ```md
 🎯 U 08-30

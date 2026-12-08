@@ -8,6 +8,7 @@ tree is loaded
 from .agent.agent_glossary import register_agent_abbr_glossaries
 from .amanuensis.amanuensis_glossary import register_amanuensis_abbr_glossaries
 from .coder.coder_glossary import register_coder_abbr_glossaries
+from .datetime.datetime_glossary import register_datetime_abbr_glossaries
 from .element.element_glossary import register_element_abbr_glossaries
 from .git.git_glossary import register_git_abbr_glossaries
 from .personality.personality_glossary import (
@@ -43,6 +44,9 @@ def register_kaye_library_blueprints():
     )
     from .coder.coder_bp import (  # pylint: disable=C0415
         register_coder_blueprints,
+    )
+    from .datetime.datetime_bp import (  # pylint: disable=C0415
+        register_datetime_blueprints,
     )
     from .element.element_bp import (  # pylint: disable=C0415
         register_element_blueprints,
@@ -91,6 +95,7 @@ def register_kaye_library_blueprints():
     register_style_blueprints()
     register_letter_case_blueprints()
     register_element_blueprints()
+    register_datetime_blueprints()
     register_agent_files_and_folders_blueprint()
     register_project_blueprints()
     register_branch_blueprints()
@@ -116,6 +121,7 @@ def register_kaye_library_abbr_glossaries():
     register_agent_abbr_glossaries()
     register_amanuensis_abbr_glossaries()
     register_coder_abbr_glossaries()
+    register_datetime_abbr_glossaries()
     register_element_abbr_glossaries()
     register_git_abbr_glossaries()
     register_personality_abbr_glossaries()

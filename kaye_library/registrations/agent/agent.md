@@ -129,7 +129,7 @@ When no specific naming format is required — for documents, resources, media, 
   - Files: use [Kebab Case](#letter-case-kebab-case)
   - Folders: use [Pascal Case](#letter-case-pascal-case)
 
-- if a file name must carry a date, the date leads it: `0YYYYMMDD` per [Date and Time Format](#date-and-time-format), then a hyphen, then the subject slug, eg `020260826-weekly-standup.md`. This sorts a directory chronologically on name alone
+- if a file name must carry a date, the date leads it: `0YYYYMMDD` per [Date and Time](#date-and-time), then a hyphen, then the subject slug, eg `020260826-weekly-standup.md`. This sorts a directory chronologically on name alone
 
 
 
