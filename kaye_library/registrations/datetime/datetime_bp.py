@@ -24,7 +24,7 @@ def _register_date_format_leaf(slug, leaf_name):
     register a date format leaf, carrying the day of week codes
     """
     bp = checkmark_nodes(create_blueprint(), (_ROOT_NAME,))
-    bp = checkmark_nodes(bp, "(element-dt-days-of-week)")
+    bp = checkmark_nodes(bp, "(dt-days-of-week)")
     bp = mark_as_leaf(bp, (_ROOT_NAME, leaf_name))
 
     register_exportable(slug, replace_meta(bp, display_name=leaf_name))
@@ -39,16 +39,16 @@ def register_datetime_blueprints():
 
     # Year Month Day Format
     _register_date_format_leaf(
-        "element-dt-year-month-day-format", "Year Month Day Format"
+        "dt-year-month-day-format", "Year Month Day Format"
     )
 
     # Month Day Format
-    _register_date_format_leaf("element-dt-month-day-format", "Month Day Format")
+    _register_date_format_leaf("dt-month-day-format", "Month Day Format")
 
     # Time Format
     register_node(
         register_exportable,
-        "element-dt-time-format",
+        "dt-time-format",
         date_time,
         "Time Format",
     )
@@ -56,16 +56,16 @@ def register_datetime_blueprints():
     # Watch Day
     register_node(
         register_exportable,
-        "element-dt-watch-day",
+        "dt-watch-day",
         date_time,
         "Watch Day",
-        dependencies=["element-dt-time-format"],
+        dependencies=["dt-time-format"],
     )
 
     # Watch Week
     register_node(
         register_exportable,
-        "element-dt-watch-week",
+        "dt-watch-week",
         date_time,
         "Watch Week",
     )

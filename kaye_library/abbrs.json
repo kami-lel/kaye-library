@@ -237,7 +237,7 @@
       "R": {
         "priority": 5,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -403,7 +403,7 @@
         "priority": 1,
         "remark": "1st letter, 1st workday",
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -607,7 +607,7 @@
       "S": {
         "priority": 5,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -632,7 +632,7 @@
       "U": {
         "priority": 7,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -645,7 +645,7 @@
       "H": {
         "priority": 4,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -659,7 +659,7 @@
         "priority": 2,
         "remark": "in Dienstag",
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -779,7 +779,7 @@
       "E": {
         "priority": 3,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -3818,7 +3818,7 @@
         "remark": "a 24-hour span, running 06:00 to 06:00 the next natural day; consecutive strict Watch Days tile without gap or overlap, so every instant belongs to exactly one",
         "tags": [
           "letters_only",
-          "element-dt-watch-day-abbr"
+          "dt-watch-day-abbr"
         ],
         "wrap": "word"
       }
@@ -4283,7 +4283,7 @@
         "remark": "a 30-hour span, running 00:00 to 06:00 the next natural day; consecutive Watch Days overlap across 00:00~06:00, so a task logged at 03:00 belongs to both this Watch Day and the one before it",
         "tags": [
           "letters_only",
-          "element-dt-watch-day-abbr"
+          "dt-watch-day-abbr"
         ],
         "wrap": "word"
       }
@@ -4296,7 +4296,7 @@
         "remark": "forward range from today through the close of a terminal Sunday",
         "tags": [
           "letters_only",
-          "element-dt-watch-week-abbr"
+          "dt-watch-week-abbr"
         ],
         "wrap": "word"
       }

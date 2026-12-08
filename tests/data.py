@@ -292,29 +292,29 @@ FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
                       'configurations, and the conversation; write only '
                       'what they support',
                       '### Repository Doc Writer'],
- 'element-dt-month-day-format': ['## Month Day Format',
+ 'dt-month-day-format': ['## Month Day Format',
                                  'Write `MM-DD` when the date carries no '
                                  'year.',
                                  '`H 01-16`, `01-16`, `H 12-31`',
                                  'Day of week codes:'],
- 'element-dt-time-format': ['## Time Format',
+ 'dt-time-format': ['## Time Format',
                             'On a 24-hour clock:',
                             '- `09:30`, minute precision, the hour padded '
                             'to two digits',
                             '- `00:00` is midnight and `12:00` is noon, '
                             'neither ever written with'],
- 'element-dt-watch-day': ['## Watch Day',
+ 'dt-watch-day': ['## Watch Day',
                           'A Watch Day carries the small hours of the '
                           'following morning rather than ending at '
                           'midnight.',
                           '- 07-02 06:00 = 07-02 06:00, past the Cutoff, '
                           'so it takes the new date, not 07-01 30:00'],
- 'element-dt-watch-week': ['## Watch Week',
+ 'dt-watch-week': ['## Watch Week',
                            'The terminal Sunday is this coming Sunday, or '
                            'the one after it when today falls Friday '
                            'through Sunday.',
                            '- Monday 08-17 to Sunday 08-23, 7 days'],
- 'element-dt-year-month-day-format': ['## Year Month Day Format',
+ 'dt-year-month-day-format': ['## Year Month Day Format',
                                       'Write `0YYYY-MM-DD`, the year '
                                       'padded to five digits.',
                                       '`H 02015-01-15`, `02015-01-15`, `A '
@@ -721,16 +721,16 @@ DESCRIPTION_CONTENT = {'coder-bash-script': 'writes Bash script files, functions
                   'guidelines.',
  'create-repo-agents': 'Creates `AGENTS.md` for a repository that has none',
  'create-repo-docs': 'Creates topic-focused `docs/` files for a repository',
- 'element-dt-month-day-format': 'Formats a date carrying no year, day of '
+ 'dt-month-day-format': 'Formats a date carrying no year, day of '
                                 'week prefix optional',
- 'element-dt-time-format': 'Formats a time of day on a 24-hour clock, '
+ 'dt-time-format': 'Formats a time of day on a 24-hour clock, '
                            'precision from minute down to sub-second',
- 'element-dt-watch-day': 'Defines the Watch Day, a day kept on a 30-hour '
+ 'dt-watch-day': 'Defines the Watch Day, a day kept on a 30-hour '
                          'clock that runs past midnight rather than ending '
                          'at it',
- 'element-dt-watch-week': 'Defines the Watch Week, a forward planning '
+ 'dt-watch-week': 'Defines the Watch Week, a forward planning '
                           'range of days closing on a terminal Sunday',
- 'element-dt-year-month-day-format': 'Formats a date carrying a year, day '
+ 'dt-year-month-day-format': 'Formats a date carrying a year, day '
                                      'of week prefix optional',
  'element-international-phonetic-alphabet': 'IPA transcription',
  'element-secondary-language-marking': 'Glosses a key term in a secondary language',
@@ -847,20 +847,20 @@ WHEN_TO_USE_CONTENT = {'coder-bash-script': 'fires on durable shell artifacts: `
               'Unity, `UnityEngine`, `.cs` under `Assets/`, '
               '`MonoBehaviour`, `ScriptableObject`',
  'commit-sense': 'write a commit message',
- 'element-dt-month-day-format': 'Any output date stated without a year: '
+ 'dt-month-day-format': 'Any output date stated without a year: '
                                 'anniversaries, birthdays, recurring '
                                 'schedules, near-term plans, entries '
                                 'inside the current year',
- 'element-dt-time-format': 'Any output time of day: schedules, meetings, '
+ 'dt-time-format': 'Any output time of day: schedules, meetings, '
                            'alarms, timestamps, log entries, span '
                            'endpoints, any hour stated as 3pm or noon',
- 'element-dt-watch-day': 'Any WD or SWD, any moment falling in the small '
+ 'dt-watch-day': 'Any WD or SWD, any moment falling in the small '
                          'hours, and any reckoning of which day a '
                          'late-night task, log entry, or event belongs to',
- 'element-dt-watch-week': 'Any horizon covering the days ahead: weekly '
+ 'dt-watch-week': 'Any horizon covering the days ahead: weekly '
                           'reviews, task ranges, plans and deadlines '
                           'stated as this week',
- 'element-dt-year-month-day-format': 'Any output date whose year is known '
+ 'dt-year-month-day-format': 'Any output date whose year is known '
                                      'or matters: deadlines, timestamps, '
                                      'log entries, filenames, historical '
                                      'dates, spans crossing a year '

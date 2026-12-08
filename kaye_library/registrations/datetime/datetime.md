@@ -95,7 +95,7 @@ Any output time of day: schedules, meetings, alarms, timestamps, log entries, sp
 
 ## Watch Day
 
-(((element-dt-watch-day-abbr)))
+(((dt-watch-day-abbr)))
 
 A Watch Day carries the small hours of the following morning rather than ending at midnight. Those hours keep the earlier date and count on from 24, up to the Cutoff at 06:00, where the new date takes over and the time is written normally again.
 
@@ -135,7 +135,7 @@ Any WD or SWD, any moment falling in the small hours, and any reckoning of which
 
 ## Watch Week
 
-(((element-dt-watch-week-abbr)))
+(((dt-watch-week-abbr)))
 
 The terminal Sunday is this coming Sunday, or the one after it when today falls Friday through Sunday.
 
@@ -160,6 +160,6 @@ Any horizon covering the days ahead: weekly reviews, task ranges, plans and dead
 
 
 
-## (element-dt-days-of-week)
+## (dt-days-of-week)
 
 Each code is one letter, unique per day, because English initials repeat (T and S each name 2 days); German fills the gaps. Day of week codes:

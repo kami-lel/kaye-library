@@ -11,11 +11,11 @@ __all__ = ("register_datetime_abbr_glossaries",)
 
 def register_datetime_abbr_glossaries():
     """
-    register ``element-dt-days-of-week``, ``element-dt-watch-day-abbr``,
-    ``element-dt-watch-week-abbr``
+    register ``dt-days-of-week``, ``dt-watch-day-abbr``,
+    ``dt-watch-week-abbr``
     """
     register_abbr_glossary(
-        "element-dt-days-of-week",
+        "dt-days-of-week",
         True,
         is_sorted=True,
         description=(
@@ -28,8 +28,8 @@ def register_datetime_abbr_glossaries():
         ),
     )
     register_abbr_glossary(
-        "element-dt-watch-day-abbr", False, is_dyn_substitution=True
+        "dt-watch-day-abbr", False, is_dyn_substitution=True
     )
     register_abbr_glossary(
-        "element-dt-watch-week-abbr", False, is_dyn_substitution=True
+        "dt-watch-week-abbr", False, is_dyn_substitution=True
     )

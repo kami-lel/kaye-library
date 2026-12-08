@@ -49,7 +49,7 @@ def register_repo_blueprints():
 
     :raises KeyError: ``style-briefness-style``, ``style-good-writing``,
             ``proj-version-extended``, ``proj-version-title``,
-            ``element-dt-year-month-day-format``,
+            ``dt-year-month-day-format``,
             ``style-markdown-file-assets``, ``element-triage-tags``,
             ``ready-land-feature``, or ``git-feature-summary`` is not yet
             registered
@@ -99,7 +99,7 @@ def register_repo_blueprints():
         dependencies=[
             "style-briefness-style",
             "style-good-writing",
-            "element-dt-year-month-day-format",
+            "dt-year-month-day-format",
             "proj-version-title",
             "style-markdown-file-assets",
             "element-triage-tags",
