@@ -115,6 +115,32 @@
       }
     }
   },
+  "Central European Summer Time": {
+    "abbrs": {
+      "CEST": {
+        "priority": 1,
+        "remark": "UTC+2, Rome",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Central European Time": {
+    "abbrs": {
+      "CET": {
+        "priority": 1,
+        "remark": "UTC+1, Rome",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
   "CSS": {
     "abbrs": {
       "css": {
@@ -161,6 +187,32 @@
         "priority": 5,
         "tags": [
           "natural-language-codes"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Eastern Daylight Time": {
+    "abbrs": {
+      "EDT": {
+        "priority": 1,
+        "remark": "UTC-4, Boston",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Eastern Standard Time": {
+    "abbrs": {
+      "EST": {
+        "priority": 1,
+        "remark": "UTC-5, Boston",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
         ],
         "wrap": "word"
       }
@@ -269,6 +321,33 @@
       }
     }
   },
+  "Hong Kong Time": {
+    "abbrs": {
+      "HKT": {
+        "priority": 1,
+        "remark": "UTC+8, Hong Kong",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "hour to minute `hh:mm`, the hour padded to two digits": {
+    "abbrs": {
+      "DT4": {
+        "priority": 6,
+        "remark": "`04:06`; compact: `0406`; range: `04:06~45`, `04:06~09:30`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr",
+          "dt-stamp-dt4-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
   "HTML": {
     "abbrs": {
       "html": {
@@ -349,6 +428,19 @@
       }
     }
   },
+  "Japan Standard Time": {
+    "abbrs": {
+      "JST": {
+        "priority": 1,
+        "remark": "UTC+9, Tokyo",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
   "JavaScript": {
     "abbrs": {
       "js": {
@@ -423,6 +515,20 @@
       }
     }
   },
+  "month to day `MM-dd` when the date carries no year, no compact variant": {
+    "abbrs": {
+      "DTD": {
+        "priority": 7,
+        "remark": "`01-16`; day of week: `H 01-16`, `H 12-31`; range: `01-16~20`, `01-16~02-03`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr",
+          "dt-stamp-dtd-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
   "Movement finished": {
     "abbrs": {
       "🎏": {
@@ -471,6 +577,32 @@
           "secretary-calendar-name"
         ],
         "wrap": "symbol"
+      }
+    }
+  },
+  "Pacific Daylight Time": {
+    "abbrs": {
+      "PDT": {
+        "priority": 1,
+        "remark": "UTC-7, Santa Cruz",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Pacific Standard Time": {
+    "abbrs": {
+      "PST": {
+        "priority": 1,
+        "remark": "UTC-8, Santa Cruz",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
       }
     }
   },
@@ -2209,6 +2341,19 @@
           "emoji"
         ],
         "wrap": "symbol"
+      }
+    }
+  },
+  "Greenwich Mean Time": {
+    "abbrs": {
+      "GMT": {
+        "priority": 1,
+        "remark": "UTC+0, London",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
       }
     }
   },
@@ -4460,6 +4605,72 @@
           "units-of-measure"
         ],
         "wrap": "unit"
+      }
+    }
+  },
+  "year to day `yyyyy-MM-dd`, the year padded to five digits": {
+    "abbrs": {
+      "DT9": {
+        "priority": 4,
+        "remark": "`02020-04-24`; compact: `020200424`; day of week: `R 02020-04-24`; range: `02020-04-24~25`, `02020-04-24~05-02`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr",
+          "dt-stamp-dt9-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "year to millisecond": {
+    "abbrs": {
+      "DT18": {
+        "priority": 1,
+        "remark": "`02020-04-24 04:06:09.030`; compact: `020200424040609030`; day of week: `R 02020-04-24 04:06:09.030`; range: `02020-04-24 04:06:09.030~11.500`, `02020-04-24 04:06:09.030~07:11.500`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "year to minute": {
+    "abbrs": {
+      "DT13": {
+        "priority": 3,
+        "remark": "`02020-04-24 04:06`; compact: `0202004240406`; day of week: `R 02020-04-24 04:06`; range: `02020-04-24 04:06~09`, `02020-04-24 04:06~09:30`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "year to month": {
+    "abbrs": {
+      "DT7": {
+        "priority": 5,
+        "remark": "`02020-04`; compact: `0202004`; range: `02020-04~06`, `02020-04~02021-01`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "year to second": {
+    "abbrs": {
+      "DT15": {
+        "priority": 2,
+        "remark": "`02020-04-24 04:06:09`; compact: `020200424040609`; day of week: `R 02020-04-24 04:06:09`; range: `02020-04-24 04:06:09~35`, `02020-04-24 04:06:09~07:35`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr"
+        ],
+        "wrap": "word"
       }
     }
   },
