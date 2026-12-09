@@ -130,8 +130,8 @@ def _register_common_report_format():
 
 
 _DATE_TIME_DEPENDENCIES = (
-    "dt-month-day-format",
-    "dt-time-format",
+    "dt-stamp-dtd",
+    "dt-stamp-dt4",
 )
 
 _REPORT_INFO_FIELD_NAMES = (
