@@ -221,7 +221,7 @@ FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
                    'log, tags, `CHANGELOG.md`',
                    'never a guessed motive',
                    '## Repository DEVLOG Writer',
-                   '### Year Month Day Format'],
+                   '### Year Month Day Stamp DT9'],
  'maintain-credits': ['## Maintain CREDITS',
                       'remove a row whose asset has left the repository',
                       '## Repository CREDITS Writer'],
@@ -261,7 +261,7 @@ FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
                         'Title](#semantic-version-title), word for word',
                         '## 02026-03-25 (Week 8): Major Beta Release '
                         '`1.0.0-beta.2`',
-                        '### Year Month Day Format',
+                        '### Year Month Day Stamp DT9',
                         '### Semantic Version Title'],
  'create-project-agents': ['### Create Project AGENTS',
                            "ground the file in the project's own material "
@@ -292,34 +292,40 @@ FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
                       'configurations, and the conversation; write only '
                       'what they support',
                       '### Repository Doc Writer'],
- 'element-dt-month-day-format': ['### Month Day Format',
-                                 'Write `MM-DD` when the date carries no '
-                                 'year.',
-                                 '`H 01-16`, `01-16`, `H 12-31`',
-                                 'Day of week codes:'],
- 'element-dt-time-format': ['### Time Format',
-                            'On a 24-hour clock:',
-                            '- `09:30`, minute precision, the hour padded '
-                            'to two digits',
-                            '- `00:00` is midnight and `12:00` is noon, '
-                            'neither ever written with'],
- 'element-dt-watch-day': ['### Watch Day',
+ 'dt-stamp-dtd': [
+                  '### Month Day Stamp DTD',
+                  'DTD:month to day `MM-dd` when the date carries no year, no compact variant (`01-16`; day of week: `H 01-16`, `H 12-31`; range: `01-16~20`, `01-16~02-03`)',
+                  'Day of week codes:'],
+ 'dt-stamp-all': ['## Date Time Stamp',
+              '- 24-hour clock; midnight is `00:00`, never `24:00`; never '
+              'written with `am` or `pm`',
+              'Close a stamp with a timezone code',
+              'A **date time range** joins a start stamp and an end stamp '
+              'with the range separator `~`, the end stamp starting at its '
+              'first element that differs from the start stamp',
+              '### All Date Time Stamp',
+              'DT18:year to millisecond',
+              'DTD:month to day `MM-dd`',
+              'Pick the shortest stamp that holds',
+              'Day of week codes:'],
+ 'dt-stamp-dt4': [
+                  '### Time Stamp DT4',
+                  'DT4:hour to minute `hh:mm`, the hour padded to two digits (`04:06`; compact: `0406`; range: `04:06~45`, `04:06~09:30`)'],
+ 'dt-watch-day': ['## Watch Day',
                           'A Watch Day carries the small hours of the '
                           'following morning rather than ending at '
                           'midnight.',
                           '- 07-02 06:00 = 07-02 06:00, past the Cutoff, '
                           'so it takes the new date, not 07-01 30:00'],
- 'element-dt-watch-week': ['### Watch Week',
+ 'dt-watch-week': ['## Watch Week',
                            'The terminal Sunday is this coming Sunday, or '
                            'the one after it when today falls Friday '
                            'through Sunday.',
                            '- Monday 08-17 to Sunday 08-23, 7 days'],
- 'element-dt-year-month-day-format': ['### Year Month Day Format',
-                                      'Write `0YYYY-MM-DD`, the year '
-                                      'padded to five digits.',
-                                      '`H 02015-01-15`, `02015-01-15`, `A '
-                                      '01984-12-31`',
-                                      'Day of week codes:'],
+ 'dt-stamp-dt9': [
+                  '### Year Month Day Stamp DT9',
+                  'DT9:year to day `yyyyy-MM-dd`, the year padded to five digits (`02020-04-24`; compact: `020200424`; day of week: `R 02020-04-24`; range: `02020-04-24~25`, `02020-04-24~05-02`)',
+                  'Day of week codes:'],
  'element-secondary-language-marking': ['## Secondary Language Marking',
                                         '[config file]'],
  'element-international-phonetic-alphabet': ['## International Phonetic '
@@ -721,17 +727,12 @@ DESCRIPTION_CONTENT = {'coder-bash-script': 'writes Bash script files, functions
                   'guidelines.',
  'create-repo-agents': 'Creates `AGENTS.md` for a repository that has none',
  'create-repo-docs': 'Creates topic-focused `docs/` files for a repository',
- 'element-dt-month-day-format': 'Formats a date carrying no year, day of '
-                                'week prefix optional',
- 'element-dt-time-format': 'Formats a time of day on a 24-hour clock, '
-                           'precision from minute down to sub-second',
- 'element-dt-watch-day': 'Defines the Watch Day, a day kept on a 30-hour '
-                         'clock that runs past midnight rather than ending '
-                         'at it',
- 'element-dt-watch-week': 'Defines the Watch Week, a forward planning '
-                          'range of days closing on a terminal Sunday',
- 'element-dt-year-month-day-format': 'Formats a date carrying a year, day '
-                                     'of week prefix optional',
+ 'dt-stamp-dtd': 'Writes a yearless date as an `MM-dd` stamp',
+ 'dt-stamp-all': 'Defines the whole date time stamp family, DT18 to DTD',
+ 'dt-stamp-dt4': 'Writes a time of day as an `hh:mm` stamp on a 24-hour clock',
+ 'dt-watch-day': 'Defines the Watch Day (WD) and strict Watch Day (SWD)',
+ 'dt-watch-week': 'Defines the Watch Week (WWk), a forward range from today',
+ 'dt-stamp-dt9': 'Writes a date with its year as a `yyyyy-MM-dd` stamp',
  'element-international-phonetic-alphabet': 'IPA transcription',
  'element-secondary-language-marking': 'Glosses a key term in a secondary language',
  'element-numerical-values-with-units': 'Presents numerical values in both metric and US units',
@@ -847,24 +848,12 @@ WHEN_TO_USE_CONTENT = {'coder-bash-script': 'fires on durable shell artifacts: `
               'Unity, `UnityEngine`, `.cs` under `Assets/`, '
               '`MonoBehaviour`, `ScriptableObject`',
  'commit-sense': 'write a commit message',
- 'element-dt-month-day-format': 'Any output date stated without a year: '
-                                'anniversaries, birthdays, recurring '
-                                'schedules, near-term plans, entries '
-                                'inside the current year',
- 'element-dt-time-format': 'Any output time of day: schedules, meetings, '
-                           'alarms, timestamps, log entries, span '
-                           'endpoints, any hour stated as 3pm or noon',
- 'element-dt-watch-day': 'Any WD or SWD, any moment falling in the small '
-                         'hours, and any reckoning of which day a '
-                         'late-night task, log entry, or event belongs to',
- 'element-dt-watch-week': 'Any horizon covering the days ahead: weekly '
-                          'reviews, task ranges, plans and deadlines '
-                          'stated as this week',
- 'element-dt-year-month-day-format': 'Any output date whose year is known '
-                                     'or matters: deadlines, timestamps, '
-                                     'log entries, filenames, historical '
-                                     'dates, spans crossing a year '
-                                     'boundary',
+ 'dt-stamp-dtd': 'Any date stated without a year: birthdays, anniversaries',
+ 'dt-stamp-all': 'Any date and time written together or at a precision beyond day or minute',
+ 'dt-stamp-dt4': 'Any time of day: meetings, alarms, schedules',
+ 'dt-watch-day': '"WD", "SWD", any moment between 00:00 and 06:00',
+ 'dt-watch-week': '"WWk", "this week", "days ahead"',
+ 'dt-stamp-dt9': 'Any date whose year is known or matters: deadlines, log entries',
  'proj-agents-writer': 'Creating, updating, reviewing `AGENTS.md` for '
                        'generic project',
  'proj-version-extended': 'Choosing or validating a version string for a '

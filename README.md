@@ -23,7 +23,7 @@ Every time you explain your commit style, your Markdown taste, or how a README s
 
 ## 🗂️ What's Inside
 
-140+ skills across 11 groups:
+140+ skills across 12 groups:
 
 | | Group | What Kaye Learns |
 |---|---|---|
@@ -36,7 +36,8 @@ Every time you explain your commit style, your Markdown taste, or how a README s
 | 🎮 | Unity Engine | Unity 6 C# naming, inspector fields, input, activation, game tuning, asset placement |
 | 🪄 | Meta Prompt | writers for LLM system prompts and skill descriptions |
 | 🎨 | Style | Markdown, heading spacing, every letter case, briefness, good writing |
-| 🧱 | Elements | date and time formats, units, triage tags, phonetic alphabet |
+| 🧱 | Elements | units, triage tags, phonetic alphabet |
+| 📅 | Date and Time | date and time formats, Watch Day, Watch Week |
 | 📖 | Glossaries | units, weekdays, language codes, coder abbreviations |
 
 #### 🌟 Start with the Top Picks
@@ -60,7 +61,7 @@ Every time you explain your commit style, your Markdown taste, or how a README s
 - `/draft-email`: 🗓️ emails that say exactly what you asked, nothing invented, revised as often as you like
 - `/u3d-naming`: 🎮 ends the `Hero_final2` chaos with one naming rule for every Unity class, asset, folder, and GameObject
 - `/minutes-clerk`: 🖋️ meeting minutes that track every decision and action item to done
-- `/element-dt-watch-day`: 🧱 a day that runs past midnight on a 30-hour clock, built for night owls
+- `/dt-watch-day`: 📅 a day that runs past midnight on a 30-hour clock, built for night owls
 - `/resolve-merge-conflict`: 🐙 a halted merge untangled: both sides of every hunk reconciled, conflict markers gone
 - `/write-llm-prompt`: 🪄 turns a vague system prompt into one that delivers: drafted, graded, and sharpened
 

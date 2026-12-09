@@ -115,6 +115,32 @@
       }
     }
   },
+  "Central European Summer Time": {
+    "abbrs": {
+      "CEST": {
+        "priority": 1,
+        "remark": "UTC+2, Rome",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Central European Time": {
+    "abbrs": {
+      "CET": {
+        "priority": 1,
+        "remark": "UTC+1, Rome",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
   "CSS": {
     "abbrs": {
       "css": {
@@ -161,6 +187,32 @@
         "priority": 5,
         "tags": [
           "natural-language-codes"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Eastern Daylight Time": {
+    "abbrs": {
+      "EDT": {
+        "priority": 1,
+        "remark": "UTC-4, Boston",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Eastern Standard Time": {
+    "abbrs": {
+      "EST": {
+        "priority": 1,
+        "remark": "UTC-5, Boston",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
         ],
         "wrap": "word"
       }
@@ -237,7 +289,7 @@
       "R": {
         "priority": 5,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -264,6 +316,33 @@
         "tags": [
           "letters_only",
           "u3d-identifier"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Hong Kong Time": {
+    "abbrs": {
+      "HKT": {
+        "priority": 1,
+        "remark": "UTC+8, Hong Kong",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "hour to minute `hh:mm`, the hour padded to two digits": {
+    "abbrs": {
+      "DT4": {
+        "priority": 6,
+        "remark": "`04:06`; compact: `0406`; range: `04:06~45`, `04:06~09:30`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr",
+          "dt-stamp-dt4-abbr"
         ],
         "wrap": "word"
       }
@@ -349,6 +428,19 @@
       }
     }
   },
+  "Japan Standard Time": {
+    "abbrs": {
+      "JST": {
+        "priority": 1,
+        "remark": "UTC+9, Tokyo",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
   "JavaScript": {
     "abbrs": {
       "js": {
@@ -403,7 +495,7 @@
         "priority": 1,
         "remark": "1st letter, 1st workday",
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -418,6 +510,20 @@
         "tags": [
           "letters_only",
           "u3d-identifier"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "month to day `MM-dd` when the date carries no year, no compact variant": {
+    "abbrs": {
+      "DTD": {
+        "priority": 7,
+        "remark": "`01-16`; day of week: `H 01-16`, `H 12-31`; range: `01-16~20`, `01-16~02-03`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr",
+          "dt-stamp-dtd-abbr"
         ],
         "wrap": "word"
       }
@@ -471,6 +577,32 @@
           "secretary-calendar-name"
         ],
         "wrap": "symbol"
+      }
+    }
+  },
+  "Pacific Daylight Time": {
+    "abbrs": {
+      "PDT": {
+        "priority": 1,
+        "remark": "UTC-7, Santa Cruz",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Pacific Standard Time": {
+    "abbrs": {
+      "PST": {
+        "priority": 1,
+        "remark": "UTC-8, Santa Cruz",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
       }
     }
   },
@@ -607,7 +739,7 @@
       "S": {
         "priority": 5,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -632,7 +764,7 @@
       "U": {
         "priority": 7,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -645,7 +777,7 @@
       "H": {
         "priority": 4,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -659,7 +791,7 @@
         "priority": 2,
         "remark": "in Dienstag",
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -779,7 +911,7 @@
       "E": {
         "priority": 3,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -2209,6 +2341,19 @@
           "emoji"
         ],
         "wrap": "symbol"
+      }
+    }
+  },
+  "Greenwich Mean Time": {
+    "abbrs": {
+      "GMT": {
+        "priority": 1,
+        "remark": "UTC+0, London",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
       }
     }
   },
@@ -3818,7 +3963,7 @@
         "remark": "a 24-hour span, running 06:00 to 06:00 the next natural day; consecutive strict Watch Days tile without gap or overlap, so every instant belongs to exactly one",
         "tags": [
           "letters_only",
-          "element-dt-watch-day-abbr"
+          "dt-watch-day-abbr"
         ],
         "wrap": "word"
       }
@@ -4283,7 +4428,7 @@
         "remark": "a 30-hour span, running 00:00 to 06:00 the next natural day; consecutive Watch Days overlap across 00:00~06:00, so a task logged at 03:00 belongs to both this Watch Day and the one before it",
         "tags": [
           "letters_only",
-          "element-dt-watch-day-abbr"
+          "dt-watch-day-abbr"
         ],
         "wrap": "word"
       }
@@ -4296,7 +4441,7 @@
         "remark": "forward range from today through the close of a terminal Sunday",
         "tags": [
           "letters_only",
-          "element-dt-watch-week-abbr"
+          "dt-watch-week-abbr"
         ],
         "wrap": "word"
       }
@@ -4460,6 +4605,72 @@
           "units-of-measure"
         ],
         "wrap": "unit"
+      }
+    }
+  },
+  "year to day `yyyyy-MM-dd`, the year padded to five digits": {
+    "abbrs": {
+      "DT9": {
+        "priority": 4,
+        "remark": "`02020-04-24`; compact: `020200424`; day of week: `R 02020-04-24`; range: `02020-04-24~25`, `02020-04-24~05-02`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr",
+          "dt-stamp-dt9-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "year to millisecond": {
+    "abbrs": {
+      "DT18": {
+        "priority": 1,
+        "remark": "`02020-04-24 04:06:09.030`; compact: `020200424040609030`; day of week: `R 02020-04-24 04:06:09.030`; range: `02020-04-24 04:06:09.030~11.500`, `02020-04-24 04:06:09.030~07:11.500`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "year to minute": {
+    "abbrs": {
+      "DT13": {
+        "priority": 3,
+        "remark": "`02020-04-24 04:06`; compact: `0202004240406`; day of week: `R 02020-04-24 04:06`; range: `02020-04-24 04:06~09`, `02020-04-24 04:06~09:30`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "year to month": {
+    "abbrs": {
+      "DT7": {
+        "priority": 5,
+        "remark": "`02020-04`; compact: `0202004`; range: `02020-04~06`, `02020-04~02021-01`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "year to second": {
+    "abbrs": {
+      "DT15": {
+        "priority": 2,
+        "remark": "`02020-04-24 04:06:09`; compact: `020200424040609`; day of week: `R 02020-04-24 04:06:09`; range: `02020-04-24 04:06:09~35`, `02020-04-24 04:06:09~07:35`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr"
+        ],
+        "wrap": "word"
       }
     }
   },

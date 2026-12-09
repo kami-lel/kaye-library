@@ -130,8 +130,8 @@ def _register_common_report_format():
 
 
 _DATE_TIME_DEPENDENCIES = (
-    "element-dt-month-day-format",
-    "element-dt-time-format",
+    "dt-stamp-dtd",
+    "dt-stamp-dt4",
 )
 
 _REPORT_INFO_FIELD_NAMES = (
@@ -184,7 +184,7 @@ def _register_daily_recap_leaf(slug, name, leaf_name):
     bp = create_blueprint(
         dependencies=[
             "style-briefness-style",
-            "element-dt-watch-day",
+            "dt-watch-day",
             _COMMON_REPORT_FORMAT,
         ],
     )
