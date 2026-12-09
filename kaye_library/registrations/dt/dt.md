@@ -1,20 +1,8 @@
 # Date and Time
 
-## Year Month Day Format
+## (dt-days-of-week)
 
-Write `0YYYY-MM-DD`, the year padded to five digits. The day of week code prefix is optional.
-
-`H 02015-01-15`, `02015-01-15`, `A 01984-12-31`
-
-
-
-### {description}
-
-Formats a date carrying a year, day of week prefix optional
-
-### {when_to_use}
-
-Any output date whose year is known or matters: deadlines, timestamps, log entries, filenames, historical dates, spans crossing a year boundary
+An optional prefix of a stamp carrying `dd`, one letter per day, in alphabetical order from Monday to Sunday. Day of week codes:
 
 
 
@@ -29,21 +17,6 @@ Any output date whose year is known or matters: deadlines, timestamps, log entri
 
 
 
-## Month Day Format
-
-Write `MM-DD` when the date carries no year. The day of week code prefix is optional.
-
-`H 01-16`, `01-16`, `H 12-31`
-
-
-
-### {description}
-
-Formats a date carrying no year, day of week prefix optional
-
-### {when_to_use}
-
-Any output date stated without a year: anniversaries, birthdays, recurring schedules, near-term plans, entries inside the current year
 
 
 
@@ -58,24 +31,171 @@ Any output date stated without a year: anniversaries, birthdays, recurring sched
 
 
 
-## Time Format
-
-On a 24-hour clock:
-
-- `09:30`, minute precision, the hour padded to two digits
-- `21:47:12`, second precision, the hour running on past `12` rather than restarting
-- `00:04:59.8`, `00:04:59.820`, `00:04:59.820416`, sub-second precision, the point carrying as many digits as the moment warrants
-- `00:00` is midnight and `12:00` is noon, neither ever written with `am` or `pm`
 
 
 
-### {description}
 
-Formats a time of day on a 24-hour clock, precision from minute down to sub-second
 
-### {when_to_use}
 
-Any output time of day: schedules, meetings, alarms, timestamps, log entries, span endpoints, any hour stated as 3pm or noon. Not the date beside it
+## Date Time Stamp
+
+Every date time stamp follows these rules:
+
+- Gregorian calendar
+- 24-hour clock; midnight is `00:00`, never `24:00`; never written with `am` or `pm`
+
+Each stamp has 2 variants, hold to one per document:
+
+- **separator variant**, the default: writes every separator, from `-:. `
+- **compact variant**: drops every separator, so the digits run on
+
+A **date time range** joins a start stamp and an end stamp with the range separator `~`, the end stamp starting at its first element that differs from the start stamp
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Date Time Stamp Timezone
+
+Close a stamp with a timezone code, optional, after one space.
+
+(((dt-timezone-abbr)))
+
+A range takes its timezone once, at the end, covering both ends.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Year Month Day Stamp DT9
+
+(((dt-stamp-dt9-abbr)))
+
+
+
+#### {description}
+
+Writes a date with its year as a `yyyyy-MM-dd` stamp, separator or compact, with optional day of week prefix and range
+
+#### {when_to_use}
+
+Any date whose year is known or matters: deadlines, log entries, filenames, historical dates, spans crossing a year boundary, "2026-12-09", "Dec 9, 2026", "20261209". Not a yearless date (DTD) or a time of day (DT4)
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Month Day Stamp DTD
+
+(((dt-stamp-dtd-abbr)))
+
+
+
+#### {description}
+
+Writes a yearless date as an `MM-dd` stamp, with optional day of week prefix and range
+
+#### {when_to_use}
+
+Any date stated without a year: birthdays, anniversaries, recurring schedules, near-term plans, entries inside the current year, "Dec 9", "12/9", "next Friday". Not a date that needs its year (DT9)
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Time Stamp DT4
+
+(((dt-stamp-dt4-abbr)))
+
+
+
+#### {description}
+
+Writes a time of day as an `hh:mm` stamp on a 24-hour clock, with optional range and timezone
+
+#### {when_to_use}
+
+Any time of day: meetings, alarms, schedules, log entries, span endpoints, "3pm", "9:30 am", "noon", "midnight". Not the date beside it (DT9, DTD) or a time needing seconds (DT15)
+
+
+
+
+
+
+
+
+
+
+
+
+
+### All Date Time Stamp
+
+Pick the shortest stamp that holds what the moment needs.
+
+Separators: date separator `-`, date-time separator a space, time separator `:`, fraction separator `.`.
+
+(((dt-stamp-abbr)))
+
+
+
+#### {description}
+
+Defines the whole date time stamp family, DT18 to DTD, from year down to millisecond, with separator and compact variants, day of week prefix, range, and timezone
+
+#### {when_to_use}
+
+Any date and time written together or at a precision beyond day or minute: timestamps with seconds or milliseconds, filenames, log entries, records, "DT18", "DT15", "DT13", "DT7", "compact stamp", "ISO-like". Not when DT9, DTD, or DT4 alone fits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -113,11 +233,30 @@ Natural time on the left, the same instant written as a Watch Day on the right:
 
 ### {description}
 
-Defines the Watch Day, a day kept on a 30-hour clock that runs past midnight rather than ending at it
+Defines the Watch Day (WD) and strict Watch Day (SWD), days that run past midnight, counting the small hours from 24 under the earlier date until the 06:00 Cutoff
 
 ### {when_to_use}
 
-Any WD or SWD, any moment falling in the small hours, and any reckoning of which day a late-night task, log entry, or event belongs to
+"WD", "SWD", any moment between 00:00 and 06:00, "26:00", "last night", and any question of which day a late-night task, log entry, or event belongs to
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -152,14 +291,8 @@ Today, then its Watch Week:
 
 ### {description}
 
-Defines the Watch Week, a forward planning range of days closing on a terminal Sunday
+Defines the Watch Week (WWk), a forward range from today through a terminal Sunday
 
 ### {when_to_use}
 
-Any horizon covering the days ahead: weekly reviews, task ranges, plans and deadlines stated as this week
-
-
-
-## (dt-days-of-week)
-
-Each code is one letter, unique per day, because English initials repeat (T and S each name 2 days); German fills the gaps. Day of week codes:
+"WWk", "this week", "days ahead", weekly reviews, task ranges, plans, deadlines. Not past days or a fixed Monday-to-Sunday calendar week
