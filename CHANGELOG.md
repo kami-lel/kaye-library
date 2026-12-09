@@ -21,11 +21,12 @@
 - `secretary` report file: edited in place for a blockage & its resolution; blockage lines & dispatch stay in chat
 - `good-morning`, `good-week`: blockage content written in chat after the report file
 - `Date and Time` corpus root & `registrations/dt/` module
+- `dt-stamp-all`, `dt-stamp-dt9`, `dt-stamp-dtd`, `dt-stamp-dt4`: date time stamps (`dt-stamp-abbr` glossary), sharing the internal `dt-stamp-core` (Gregorian calendar, 24-hour clock, separator & compact variants), `dt-days-of-week` & `dt-stamp-timezone-abbr` (`dt-timezone-abbr` glossary: timezone codes & `~` range)
 
 ### Changed
 
 - `style-letter-case-kebab-case`, `style-letter-case-pascal-case`: rules for spaces, numbers & other symbols (`_`)
-- date and time skills & glossaries split from `Elements`, renamed `element-dt-*` → `dt-*`, `glossary-element-dt-days-of-week` → `glossary-dt-days-of-week`
+- date and time skills & glossaries split from `Elements`, renamed `element-dt-year-month-day-format`, `element-dt-month-day-format`, `element-dt-time-format` → `dt-stamp-dt9`, `dt-stamp-dtd`, `dt-stamp-dt4`, other `element-dt-*` → `dt-*`, `glossary-element-dt-days-of-week` → `glossary-dt-days-of-week`
 
 ### Deprecated
 
@@ -40,7 +41,7 @@
 - node `Date and Time Format` under `Elements`
 
 > [!WARNING]
-> Breaking: switch `element-dt-*` references to `dt-*`, and `#date-and-time-format` links to `#date-and-time`; no aliases
+> Breaking: switch `element-dt-*` references to `dt-*` (the 3 date & time formats to `dt-stamp-dt9`, `dt-stamp-dtd`, `dt-stamp-dt4`), and `#date-and-time-format` links to `#date-and-time`; no aliases
 
 ### Fixed
 

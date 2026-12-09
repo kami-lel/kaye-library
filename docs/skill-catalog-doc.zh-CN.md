@@ -853,9 +853,10 @@ GTD 是 *Getting Things Done*（中译《搞定》）的缩写，一套经典的
 
 | 技能 | 作用 |
 |---|---|
-| `/dt-year-month-day-format` | 带年份的日期，星期可选 |
-| `/dt-month-day-format` | 不带年份的日期，星期可选 |
-| `/dt-time-format` | 24 小时制时间，可以精确到分钟，也可以精确到秒及小数位 |
+| `/dt-stamp-dt9` | 带年份的日期，星期可选 |
+| `/dt-stamp-dtd` | 不带年份的日期，星期可选 |
+| `/dt-stamp-dt4` | 24 小时制时间，精确到小时和分钟 |
+| `/dt-stamp-all` | 从年到毫秒的全部时间戳，DT18 至 DTD，含时区与时间段 |
 | `/dt-watch-day` ⭐ | 30 小时制的“一天”，过了午夜还算今天，夜猫子专用 |
 | `/dt-watch-week` | 用于规划的一周，固定以周日结尾 |
 

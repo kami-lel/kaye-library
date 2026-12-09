@@ -1,6 +1,6 @@
 # kaye-library CONTEXT
 
-**Last updated:** 2026-12-08, v1.6.4. History lives in [CHANGELOG.md](CHANGELOG.md) and `git log`, not here.
+**Last updated:** 2026-12-09, v1.6.4. History lives in [CHANGELOG.md](CHANGELOG.md) and `git log`, not here.
 
 System knowledge for the **kaye-library** repository: architecture, boundaries, known gaps. Read alongside [AGENTS.md](AGENTS.md); [README.md](README.md) is the landing page, with a Simplified Chinese translation in [README.zh-CN.md](README.zh-CN.md).
 
@@ -64,7 +64,7 @@ Fourteen authored root nodes plus two dynamic placements; every root has exactly
 | Chat Agent | the persona-free conversation rules: reply Language, Discourse Unit, Chat Emojis Decorative, letter-labeled options, the question-tool sections; registered with the five steps, taken by `chat-basic` |
 | Style Guide | Markdown Format (Extended, Footnotes, Endnotes, Header Separation), No Markdown Syntax, Letter Case, Briefness Style, Good Writing |
 | Elements | Numerical Values with Units, Triage Tags, International Phonetic Alphabet, Secondary Language Marking, ASCII only, Alphabetical Sequence Numbering (its chat section lists the encircled letter commands) |
-| Date and Time | Year Month Day Format, Month Day Format, Time Format, Watch Day, Watch Week, the day of week codes |
+| Date and Time | Date Time Stamp (the shared core, with the Year Month Day, Month Day, Time & All stamps beneath), Watch Day, Watch Week, the day of week codes |
 | Projects | Semantic Version, AGENTS and doc writers, Project Context Engineering |
 | Git | `git.md`: Working with Git, commit sense, Resolve Merge Conflict; `repo.md`: Repository Structure, README, CHANGELOG, CONTEXT, CREDITS, DEVLOG writers, Prune Merged Branches, Submit Pull Request; `workflow.md`: create and maintain workflows; `branch.md`: feature branch, landing and release workflows |
 | Perforce | Working with Perforce |

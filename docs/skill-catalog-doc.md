@@ -853,9 +853,10 @@ Dates and times look the same everywhere. They are all supporting: other skills 
 
 | Skill | What It Does |
 |---|---|
-| `/dt-year-month-day-format` | a date with a year, weekday optional |
-| `/dt-month-day-format` | a date without a year, weekday optional |
-| `/dt-time-format` | 24-hour time, from minutes to fractions of a second |
+| `/dt-stamp-dt9` | a date with a year, weekday optional |
+| `/dt-stamp-dtd` | a date without a year, weekday optional |
+| `/dt-stamp-dt4` | 24-hour time, hour and minute |
+| `/dt-stamp-all` | every date time stamp from year down to millisecond, DT18 to DTD, with timezone & range |
 | `/dt-watch-day` ⭐ | a day that runs past midnight on a 30-hour clock, built for night owls |
 | `/dt-watch-week` | a planning week that always ends on Sunday |
 

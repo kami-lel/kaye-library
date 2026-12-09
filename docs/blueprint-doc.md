@@ -28,7 +28,7 @@ flowchart LR
     plan_for_suite --> prune_merged_branches["prune-merged-branches"]
     agent_files_and_folders --> style_letter_case_kebab_case["style-letter-case-kebab-case"]
     agent_files_and_folders --> style_letter_case_pascal_case["style-letter-case-pascal-case"]
-    agent_files_and_folders --> dt_year_month_day_format["dt-year-month-day-format"]
+    agent_files_and_folders --> dt_stamp_dt9["dt-stamp-dt9"]
     sync_unit_test --> element_triage_tags["element-triage-tags"]
     review_gaps["review-gaps"] --> element_triage_tags
     coder --> working_with_git["working-with-git"]
@@ -73,7 +73,7 @@ flowchart LR
     repo_credits_writer --> style_good_writing
     repo_devlog_writer["repo-devlog-writer"] --> style_briefness_style
     repo_devlog_writer --> style_good_writing
-    repo_devlog_writer --> dt_year_month_day_format["dt-year-month-day-format"]
+    repo_devlog_writer --> dt_stamp_dt9["dt-stamp-dt9"]
     repo_devlog_writer --> proj_version_title
     repo_devlog_writer --> style_markdown_file_assets["style-markdown-file-assets"]
     repo_devlog_writer --> element_triage_tags["element-triage-tags"]
@@ -178,11 +178,21 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    field_date_time["secretary-report-info-field-date-time"] --> dt_month_day_format["dt-month-day-format"]
-    field_date_time --> dt_time_format["dt-time-format"]
-    field_deadline["secretary-report-info-field-deadline"] --> dt_month_day_format
-    field_deadline --> dt_time_format
-    dt_watch_day["dt-watch-day"] --> dt_time_format
+    field_date_time["secretary-report-info-field-date-time"] --> dt_stamp_dtd["dt-stamp-dtd"]
+    field_date_time --> dt_stamp_dt4["dt-stamp-dt4"]
+    field_deadline["secretary-report-info-field-deadline"] --> dt_stamp_dtd
+    field_deadline --> dt_stamp_dt4
+    dt_watch_day["dt-watch-day"] --> dt_stamp_dt4
+    dt_stamp_dt9["dt-stamp-dt9"] --> dt_stamp_core["dt-stamp-core"]
+    dt_stamp_dtd --> dt_stamp_core
+    dt_stamp_dt4 --> dt_stamp_core
+    dt_stamp_all["dt-stamp-all"] --> dt_stamp_core
+    dt_stamp_all --> dt_stamp_timezone_abbr["dt-stamp-timezone-abbr"]
+    dt_stamp_timezone_abbr --> dt_stamp_core
+    dt_stamp_dt9 --> dt_days_of_week["dt-days-of-week"]
+    dt_stamp_dtd --> dt_days_of_week
+    dt_stamp_all --> dt_days_of_week
+    dt_stamp_dt4 --> dt_stamp_timezone_abbr
     secretary_event_brief_format["secretary-event-brief-format"] --> style_briefness_style["style-briefness-style"]
     secretary_event_brief_format --> field_date_time
     secretary_event_brief_format --> field_location["...-field-location"]
