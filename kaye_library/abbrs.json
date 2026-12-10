@@ -141,6 +141,42 @@
       }
     }
   },
+  "circle button": {
+    "abbrs": {
+      "○": {
+        "priority": 2,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "create button": {
+    "abbrs": {
+      "🗤": {
+        "priority": 2,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "cross button": {
+    "abbrs": {
+      "✕": {
+        "priority": 2,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
   "CSS": {
     "abbrs": {
       "css": {
@@ -759,6 +795,18 @@
       }
     }
   },
+  "square button": {
+    "abbrs": {
+      "□": {
+        "priority": 2,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
   "Sunday": {
     "abbrs": {
       "U": {
@@ -782,6 +830,30 @@
           "single_character"
         ],
         "wrap": "word"
+      }
+    }
+  },
+  "touchpad": {
+    "abbrs": {
+      "▭": {
+        "priority": 2,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "triangle button": {
+    "abbrs": {
+      "△": {
+        "priority": 2,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
       }
     }
   },

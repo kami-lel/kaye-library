@@ -579,6 +579,9 @@ Stick Ⓛ Ⓡ + modifier: ⤓ press, ⇦ ⇧ ⇨ ⇩ push.
 Eg Ⓛ⤓ left stick press
 Stick either direction: ⇧Ⓛ⇩ vertical, ⇦Ⓛ⇨ horizontal
 
+Touchpad ▭ + modifier: ⤓ press, ⇦ ⇧ ⇨ ⇩ swipe.
+Eg ▭⇨ touchpad swipe right
+
 ##### {description}
 
 Records an app's, game's or system's keybindings as a reproducible note in compact key symbols.
