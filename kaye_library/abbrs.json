@@ -833,6 +833,18 @@
       }
     }
   },
+  "touchpad": {
+    "abbrs": {
+      "▭": {
+        "priority": 2,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
   "triangle button": {
     "abbrs": {
       "△": {
