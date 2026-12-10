@@ -153,6 +153,18 @@
       }
     }
   },
+  "create button": {
+    "abbrs": {
+      "🗤": {
+        "priority": 2,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
   "cross button": {
     "abbrs": {
       "✕": {
