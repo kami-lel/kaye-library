@@ -55,6 +55,19 @@ class TestStructure:
     def test_abbrs_json_path_exists(_):
         assert kaye_library.get_kaye_library_abbrs_json_path().is_file()
 
+    def test_grok_names_chat_and_coder(_):
+        from kaye_engine.cli.grok.exportable_name import (
+            get_grok_chat_exportable,
+            get_grok_merged_coder_exportable,
+        )
+        from kaye_engine.exportable import exportable_registry
+
+        assert get_grok_chat_exportable() is exportable_registry["chat-kaye"]
+        assert (
+            get_grok_merged_coder_exportable()
+            is exportable_registry["coder"]
+        )
+
 
 class TestChatBase:
 
