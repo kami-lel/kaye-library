@@ -149,14 +149,6 @@ If the project has unit tests, run [Sync Unit Test](#sync-unit-test) first.
 
 
 
-##### {[Claude:Skill] Usage}
-
-Invoke `sync-unit-test` skill via `Skill` tool.
-
-##### {[Hermes:skill_view] Usage}
-
-Load `sync-unit-test` skill with `skill_view`.
-
 
 
 

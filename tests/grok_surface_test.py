@@ -35,17 +35,7 @@ _CLAUDE_TOOL_TEXT = (
     "write_file",
 )
 
-# exportables still carrying Claude tool text: their Claude skill lines
-# are not filtered by the engine on any surface, so a Grok sibling there
-# would reach every other surface too: left for an engine fix
-_PENDING = frozenset(
-    {
-        "recap-today",
-        "recap-yesterday",
-        "ready-land-feature",
-        "submit-pr",
-    }
-)
+_PENDING = frozenset()
 
 
 @pytest.mark.parametrize("surface", ["grok", "grok-window"])
@@ -61,3 +51,20 @@ def test_no_claude_tool_text_on_grok_surfaces(surface):
             found[name] = hits
 
     assert found == {}
+
+
+_STRAY_EXPORTABLES = (
+    "recap-today",
+    "recap-yesterday",
+    "ready-land-feature",
+    "submit-pr",
+)
+
+
+@pytest.mark.parametrize("surface", ["codex", "hermes"])
+@pytest.mark.parametrize("name", _STRAY_EXPORTABLES)
+def test_no_stray_claude_skill_line_on_older_surfaces(surface, name):
+    profile = render_profile_registry[surface].profile
+    content = exportable_registry[name].content(profile=profile)
+
+    assert "via `Skill` tool" not in content
