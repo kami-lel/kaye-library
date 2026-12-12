@@ -2826,7 +2826,7 @@
       }
     }
   },
-  "left bumper": {
+  "left bumper; L1": {
     "abbrs": {
       "ᴸ🄱": {
         "priority": 10,
@@ -2862,7 +2862,7 @@
       }
     }
   },
-  "left trigger": {
+  "left trigger; L2": {
     "abbrs": {
       "ᴸ🅃": {
         "priority": 12,
@@ -3800,7 +3800,7 @@
       }
     }
   },
-  "right bumper": {
+  "right bumper; R1": {
     "abbrs": {
       "ᴿ🄱": {
         "priority": 9,
@@ -3836,7 +3836,7 @@
       }
     }
   },
-  "right trigger": {
+  "right trigger; R2": {
     "abbrs": {
       "ᴿ🅃": {
         "priority": 11,
