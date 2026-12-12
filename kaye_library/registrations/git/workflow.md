@@ -54,6 +54,10 @@ When a bare repo needs its documentation scaffolded all at once — "set up docs
 
 Invoke `create-readme`, `create-changelog`, `create-repo-agents`, and `create-repo-docs` skills via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `create-readme`, `create-changelog`, `create-repo-agents`, and `create-repo-docs` skills with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `create-readme`, `create-changelog`, `create-repo-agents`, and `create-repo-docs` skills with `skill_view`.
@@ -714,6 +718,10 @@ Trigger on "before compact", "context is about to compact", "save this session's
 ### {[Claude:Skill] Usage}
 
 Invoke `maintain-changelog` and `maintain-repo-agents` skills via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `maintain-changelog` and `maintain-repo-agents` skills with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 

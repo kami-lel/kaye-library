@@ -72,6 +72,23 @@ Rules:
 - exactly 1 entry `in_progress` in the Main Voice, plus 1 per open instrumental Voice
 - Movement added or dropped mid-Suite: edit the array in the call that closes the current Movement
 
+### {[Grok:todo_write] Usage}
+
+One `todo_write` item per Movement in the Suite, every Voice included — 1:1, never merged or split. List the Main Voice's items first, then each instrumental Voice's in instrument order, each Voice's in Movement order.
+
+- `id`: the Movement's prefix, eg `🧩1`, `🎻2`; unique within the list
+- `content`: prefix + Movement imperative
+- `status`: `pending`, `in_progress`, `completed`, or `cancelled`
+
+Status flow: `pending` at Seed (before Movement 1 opens) → `in_progress` on Open → `completed` on Close, once Working state is verified. A Movement dropped mid-Suite is `cancelled`, never deleted.
+
+Rules:
+
+- exactly 1 item `in_progress` in the Main Voice, plus 1 per open instrumental Voice
+- Movement added mid-Suite: add its item in the call that closes the current Movement
+- send `merge` true (default) with only the changed items' `id` and `status`; send `merge` false once, at Seed, to replace the whole list
+
+
 ### {[Hermes:todo_list] Usage}
 
 One `todo_list` item per Movement in the Suite, every Voice included — 1:1, never merged or split. List the Main Voice's items first, then each instrumental Voice's in instrument order, each Voice's in Movement order.
@@ -239,6 +256,37 @@ Open Movement 2 while the Violin Voice runs — resend whole array, 2 statuses c
 }
 ```
 
+#### {[Grok:todo_write] Usage}
+
+`todo_write` Examples, with prefix `🧩a SUMMARY` or `🎻a SUMMARY`
+
+Seed, with `merge` false:
+
+```json
+{
+  "merge": false,
+  "todos": [
+    {"id": "🧩1", "content": "🧩1 Rewrite the Entry Point", "status": "pending"},
+    {"id": "🧩2", "content": "🧩2 Move the Parser to Its Own Module", "status": "pending"},
+    {"id": "🧩3", "content": "🧩3 Wire the Parser Into the Entry Point", "status": "pending"},
+    {"id": "🎻1", "content": "🎻1 Update the Test Fixtures", "status": "pending"},
+    {"id": "🎻2", "content": "🎻2 Add Parser Tests", "status": "pending"}
+  ]
+}
+```
+
+Close Movement 1 and open Movement 2 — `merge` true, only the 2 changed items sent:
+
+```json
+{
+  "todos": [
+    {"id": "🧩1", "status": "completed"},
+    {"id": "🧩2", "status": "in_progress"}
+  ]
+}
+```
+
+
 #### {[Hermes:todo_list] Usage}
 
 `todo_list` Examples, with prefix `🧩a SUMMARY` or `🎻a SUMMARY`
@@ -382,6 +430,35 @@ Open Movement 2 — resend whole array, 1 status changes:
   ]
 }
 ```
+
+#### {[Grok:todo_write] Usage}
+
+`todo_write` Examples, with prefix `a\b🧩c SUMMARY`
+
+Seed, with `merge` false:
+
+```json
+{
+  "merge": false,
+  "todos": [
+    {"id": "🧩1", "content": "4\\12🧩1 Rewrite the Entry Point", "status": "pending"},
+    {"id": "🧩2", "content": "9\\12🧩2 Move the Parser to Its Own Module", "status": "pending"},
+    {"id": "🧩3", "content": "12\\12🧩3 Update the Test Fixtures", "status": "pending"}
+  ]
+}
+```
+
+Close Movement 1 and open Movement 2 — `merge` true, only the 2 changed items sent:
+
+```json
+{
+  "todos": [
+    {"id": "🧩1", "status": "completed"},
+    {"id": "🧩2", "status": "in_progress"}
+  ]
+}
+```
+
 
 #### {[Hermes:todo_list] Usage}
 

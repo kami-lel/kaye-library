@@ -181,6 +181,10 @@ Trigger when sources are being mentioned across a conversation and need tracking
 
 Invoke `amanuensis-chicago-note` skill via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `amanuensis-chicago-note` skill with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `amanuensis-chicago-note` skill with `skill_view`.

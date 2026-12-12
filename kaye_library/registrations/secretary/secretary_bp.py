@@ -191,11 +191,11 @@ def _register_daily_recap_leaf(slug, name, leaf_name):
     bp, daily_recap_path = walk_and_checkmark(bp, ["Secretary", "daily recap"])
     daily_recap = get_corpus_node(*daily_recap_path)
     for child in daily_recap.children:
-        if child.name not in _DAILY_RECAP_LEAF_NAMES:
-            # a sidecar is only ever selected by name, never via a subtree
-            bp = checkmark_nodes(
-                bp, child, is_recursive=get_sidecar_name(child) is None
-            )
+        # sidecars stay out: the variant splice selects them per surface
+        if child.name in _DAILY_RECAP_LEAF_NAMES:
+            continue
+        if get_sidecar_name(child) is None:
+            bp = checkmark_nodes(bp, child, is_recursive=True)
 
     bp = mark_as_leaf(bp, (*daily_recap_path, leaf_name))
 
