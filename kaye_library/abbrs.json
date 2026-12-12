@@ -513,21 +513,10 @@
       }
     }
   },
-  "left extra button 3": {
+  "left extra/back buttons": {
     "abbrs": {
-      "🄻3": {
+      "ᴸ3,ᴸ4,~": {
         "priority": 25,
-        "tags": [
-          "amanuensis-config-keybinding-controller"
-        ],
-        "wrap": "symbol"
-      }
-    }
-  },
-  "left extra button 4": {
-    "abbrs": {
-      "🄻4": {
-        "priority": 27,
         "tags": [
           "amanuensis-config-keybinding-controller"
         ],
@@ -537,7 +526,7 @@
   },
   "left fn button": {
     "abbrs": {
-      "🄻Fn": {
+      "ᴸFn": {
         "priority": 29,
         "tags": [
           "amanuensis-config-keybinding-controller"
@@ -779,21 +768,10 @@
       }
     }
   },
-  "right extra button 3": {
+  "right extra/back buttons": {
     "abbrs": {
-      "🅁3": {
+      "ᴿ3,ᴿ4,~": {
         "priority": 24,
-        "tags": [
-          "amanuensis-config-keybinding-controller"
-        ],
-        "wrap": "symbol"
-      }
-    }
-  },
-  "right extra button 4": {
-    "abbrs": {
-      "🅁4": {
-        "priority": 26,
         "tags": [
           "amanuensis-config-keybinding-controller"
         ],
@@ -803,7 +781,7 @@
   },
   "right fn button": {
     "abbrs": {
-      "🅁Fn": {
+      "ᴿFn": {
         "priority": 28,
         "tags": [
           "amanuensis-config-keybinding-controller"
@@ -2850,8 +2828,8 @@
   },
   "left bumper": {
     "abbrs": {
-      "🄻B": {
-        "priority": 12,
+      "ᴸ🄱": {
+        "priority": 10,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -2886,8 +2864,8 @@
   },
   "left trigger": {
     "abbrs": {
-      "🄻T": {
-        "priority": 10,
+      "ᴸ🅃": {
+        "priority": 12,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -3824,8 +3802,8 @@
   },
   "right bumper": {
     "abbrs": {
-      "🅁B": {
-        "priority": 11,
+      "ᴿ🄱": {
+        "priority": 9,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -3860,8 +3838,8 @@
   },
   "right trigger": {
     "abbrs": {
-      "🅁T": {
-        "priority": 9,
+      "ᴿ🅃": {
+        "priority": 11,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
