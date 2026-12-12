@@ -516,7 +516,7 @@
   "left extra button/back paddle; LB for DualSense": {
     "abbrs": {
       "ᴸ4": {
-        "priority": 26,
+        "priority": 24,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -525,10 +525,10 @@
       }
     }
   },
-  "left extra button/back paddle": {
+  "left extra buttons/back paddles": {
     "abbrs": {
       "ᴸ5,~": {
-        "priority": 27,
+        "priority": 25,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -540,7 +540,7 @@
   "left fn button": {
     "abbrs": {
       "ᴸFn": {
-        "priority": 29,
+        "priority": 28,
         "tags": [
           "amanuensis-config-keybinding-controller"
         ],
@@ -784,7 +784,7 @@
   "right extra button/back paddle; RB for DualSense": {
     "abbrs": {
       "ᴿ4": {
-        "priority": 24,
+        "priority": 26,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -793,10 +793,10 @@
       }
     }
   },
-  "right extra button/back paddle": {
+  "right extra buttons/back paddles": {
     "abbrs": {
       "ᴿ5,~": {
-        "priority": 25,
+        "priority": 27,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -808,7 +808,7 @@
   "right fn button": {
     "abbrs": {
       "ᴿFn": {
-        "priority": 28,
+        "priority": 29,
         "tags": [
           "amanuensis-config-keybinding-controller"
         ],
@@ -2843,7 +2843,7 @@
   "left arrow": {
     "abbrs": {
       "⮜": {
-        "priority": 18,
+        "priority": 17,
         "tags": [
           "amanuensis-config-keybinding-keyboards",
           "single_character"
@@ -2855,7 +2855,7 @@
   "left bumper; L1": {
     "abbrs": {
       "ᴸ🄱": {
-        "priority": 10,
+        "priority": 9,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -2891,7 +2891,7 @@
   "left trigger; L2": {
     "abbrs": {
       "ᴸ🅃": {
-        "priority": 12,
+        "priority": 11,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -3817,7 +3817,7 @@
   "right arrow": {
     "abbrs": {
       "⮞": {
-        "priority": 17,
+        "priority": 18,
         "tags": [
           "amanuensis-config-keybinding-keyboards",
           "single_character"
@@ -3829,7 +3829,7 @@
   "right bumper; R1": {
     "abbrs": {
       "ᴿ🄱": {
-        "priority": 9,
+        "priority": 10,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -3865,7 +3865,7 @@
   "right trigger; R2": {
     "abbrs": {
       "ᴿ🅃": {
-        "priority": 11,
+        "priority": 12,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
