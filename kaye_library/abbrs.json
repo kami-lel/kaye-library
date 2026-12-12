@@ -513,7 +513,7 @@
       }
     }
   },
-  "left extra/back button; LB for DualSense": {
+  "left extra button/back paddle; LB for DualSense": {
     "abbrs": {
       "ᴸ4": {
         "priority": 26,
@@ -525,7 +525,7 @@
       }
     }
   },
-  "left extra/back buttons": {
+  "left extra button/back paddle": {
     "abbrs": {
       "ᴸ5,~": {
         "priority": 27,
@@ -781,7 +781,7 @@
       }
     }
   },
-  "right extra/back button; RB for DualSense": {
+  "right extra button/back paddle; RB for DualSense": {
     "abbrs": {
       "ᴿ4": {
         "priority": 24,
@@ -793,7 +793,7 @@
       }
     }
   },
-  "right extra/back buttons": {
+  "right extra button/back paddle": {
     "abbrs": {
       "ᴿ5,~": {
         "priority": 25,
