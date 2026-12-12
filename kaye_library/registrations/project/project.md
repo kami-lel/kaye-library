@@ -779,6 +779,10 @@ Setting up or updating agent instructions for a generic project. Triggers: "equi
 
 Invoke `proj-agents-writer` skill via `Skill` tool, asking it to create or maintain the project's `AGENTS.md`.
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `proj-agents-writer` skill with `read_file`, and follow it, to create or maintain the project's `AGENTS.md`.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `proj-agents-writer` skill with `skill_view`, to create or maintain the project's `AGENTS.md`.

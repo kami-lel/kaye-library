@@ -34,6 +34,10 @@ Use for any C# code work, requests for C#, mentions of .NET.
 
 Invoke `coder` skill via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `coder` skill with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `coder` skill with `skill_view`.

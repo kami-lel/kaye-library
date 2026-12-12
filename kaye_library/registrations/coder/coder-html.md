@@ -22,6 +22,10 @@ Any HTML work: `.html` and `.htm` files, markup, page structure, forms, semantic
 
 Invoke `coder` skill via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `coder` skill with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `coder` skill with `skill_view`.
