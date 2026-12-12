@@ -39,7 +39,7 @@ class TestStructure:
         names = {c.name for c in _agentic().children}
 
         assert "{[Claude:Agent~] Usage}" in names
-        assert "{[Grok:spawn_subagent] Usage}" in names
+        assert "{[Grok:spawn_subagent~] Usage}" in names
 
 
 class TestTurnProgressDispatch:

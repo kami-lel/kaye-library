@@ -321,6 +321,8 @@ class TestPlaySuiteDispatch:
             ("claude-vsc", "1 `Agent` call, its fields set as follows"),
             ("hermes", "1 `delegate_task` call"),
             ("codex", "With no subagent tool, run every instrumental Voice"),
+            ("grok", "1 `spawn_subagent` call"),
+            ("grok-window", "With no subagent tool, run every instrumental Voice"),
         ],
     )
     def test_dispatch_route_per_surface(self, surface, needle):

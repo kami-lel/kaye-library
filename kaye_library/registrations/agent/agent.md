@@ -4,7 +4,7 @@
 
 Only invoke `Agent` skill on: explicit user request, explicit workflow call, or common agent use case. Avoid defaulting to `Agent` for ordinary task — delegating hides step-by-step progress from user.
 
-## {[Grok:spawn_subagent] Usage}
+## {[Grok:spawn_subagent~] Usage}
 
 Only invoke `spawn_subagent` on: explicit user request, explicit workflow call, or common agent use case. Avoid defaulting to `spawn_subagent` for ordinary task — delegating hides step-by-step progress from user.
 
