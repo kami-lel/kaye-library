@@ -2851,7 +2851,7 @@
   "left bumper": {
     "abbrs": {
       "L🄱": {
-        "priority": 12,
+        "priority": 10,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -2887,7 +2887,7 @@
   "left trigger": {
     "abbrs": {
       "L🅃": {
-        "priority": 10,
+        "priority": 12,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -3825,7 +3825,7 @@
   "right bumper": {
     "abbrs": {
       "R🄱": {
-        "priority": 11,
+        "priority": 9,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -3861,7 +3861,7 @@
   "right trigger": {
     "abbrs": {
       "R🅃": {
-        "priority": 9,
+        "priority": 11,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
