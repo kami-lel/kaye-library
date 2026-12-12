@@ -2850,7 +2850,7 @@
   },
   "left bumper": {
     "abbrs": {
-      "🄻B": {
+      "L🄱": {
         "priority": 12,
         "tags": [
           "amanuensis-config-keybinding-controller",
@@ -2886,7 +2886,7 @@
   },
   "left trigger": {
     "abbrs": {
-      "🄻T": {
+      "L🅃": {
         "priority": 10,
         "tags": [
           "amanuensis-config-keybinding-controller",
@@ -3824,7 +3824,7 @@
   },
   "right bumper": {
     "abbrs": {
-      "🅁B": {
+      "R🄱": {
         "priority": 11,
         "tags": [
           "amanuensis-config-keybinding-controller",
@@ -3860,7 +3860,7 @@
   },
   "right trigger": {
     "abbrs": {
-      "🅁T": {
+      "R🅃": {
         "priority": 9,
         "tags": [
           "amanuensis-config-keybinding-controller",
