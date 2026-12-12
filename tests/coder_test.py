@@ -341,3 +341,23 @@ class TestPlaySuiteDispatch:
 
     def test_next_line_drops_total(self):
         assert "🧭 🧩4\\7" not in self._content("claude-vsc")
+
+
+class TestGrokSurface:
+
+    @staticmethod
+    def _content(surface):
+        profile = render_profile_registry[surface].profile
+        return exportable_registry["coder"].content(profile=profile)
+
+    def test_asks_through_ask_user_question(_):
+        content = TestGrokSurface._content("grok")
+
+        assert "`ask_user_question` tool" in content
+        assert "AskUserQuestion" not in content
+
+    def test_reads_skill_md_instead_of_skill_tool(_):
+        content = TestGrokSurface._content("grok")
+
+        assert "`sync-unit-test` skill's `SKILL.md`" in content
+        assert "`Skill` tool" not in content
