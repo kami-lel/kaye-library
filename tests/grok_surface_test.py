@@ -35,10 +35,9 @@ _CLAUDE_TOOL_TEXT = (
     "write_file",
 )
 
-# exportables still carrying Claude tool text: each lifts at its Movement
-# - recap-today, recap-yesterday: secretary.md, Movement 🎸7
-# - ready-land-feature, submit-pr: a Claude skill line under a level-5
-#   heading (branch.md) that the engine does not filter on any surface
+# exportables still carrying Claude tool text: their Claude skill lines
+# are not filtered by the engine on any surface, so a Grok sibling there
+# would reach every other surface too: left for an engine fix
 _PENDING = frozenset(
     {
         "recap-today",
