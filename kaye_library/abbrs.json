@@ -513,21 +513,10 @@
       }
     }
   },
-  "left extra button 3": {
+  "left extra/back buttons": {
     "abbrs": {
-      "🄻3": {
+      "ᴸ3,ᴸ4,~": {
         "priority": 25,
-        "tags": [
-          "amanuensis-config-keybinding-controller"
-        ],
-        "wrap": "symbol"
-      }
-    }
-  },
-  "left extra button 4": {
-    "abbrs": {
-      "🄻4": {
-        "priority": 27,
         "tags": [
           "amanuensis-config-keybinding-controller"
         ],
@@ -537,7 +526,7 @@
   },
   "left fn button": {
     "abbrs": {
-      "🄻Fn": {
+      "ᴸFn": {
         "priority": 29,
         "tags": [
           "amanuensis-config-keybinding-controller"
@@ -779,21 +768,10 @@
       }
     }
   },
-  "right extra button 3": {
+  "right extra/back buttons": {
     "abbrs": {
-      "🅁3": {
+      "ᴿ3,ᴿ4,~": {
         "priority": 24,
-        "tags": [
-          "amanuensis-config-keybinding-controller"
-        ],
-        "wrap": "symbol"
-      }
-    }
-  },
-  "right extra button 4": {
-    "abbrs": {
-      "🅁4": {
-        "priority": 26,
         "tags": [
           "amanuensis-config-keybinding-controller"
         ],
@@ -803,7 +781,7 @@
   },
   "right fn button": {
     "abbrs": {
-      "🅁Fn": {
+      "ᴿFn": {
         "priority": 28,
         "tags": [
           "amanuensis-config-keybinding-controller"
@@ -2850,7 +2828,7 @@
   },
   "left bumper": {
     "abbrs": {
-      "L🄱": {
+      "ᴸ🄱": {
         "priority": 10,
         "tags": [
           "amanuensis-config-keybinding-controller",
@@ -2886,7 +2864,7 @@
   },
   "left trigger": {
     "abbrs": {
-      "L🅃": {
+      "ᴸ🅃": {
         "priority": 12,
         "tags": [
           "amanuensis-config-keybinding-controller",
@@ -3824,7 +3802,7 @@
   },
   "right bumper": {
     "abbrs": {
-      "R🄱": {
+      "ᴿ🄱": {
         "priority": 9,
         "tags": [
           "amanuensis-config-keybinding-controller",
@@ -3860,7 +3838,7 @@
   },
   "right trigger": {
     "abbrs": {
-      "R🅃": {
+      "ᴿ🅃": {
         "priority": 11,
         "tags": [
           "amanuensis-config-keybinding-controller",
