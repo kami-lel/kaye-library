@@ -513,6 +513,39 @@
       }
     }
   },
+  "left extra button 3": {
+    "abbrs": {
+      "🄻3": {
+        "priority": 18,
+        "tags": [
+          "amanuensis-config-keybinding-controller"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "left extra button 4": {
+    "abbrs": {
+      "🄻4": {
+        "priority": 19,
+        "tags": [
+          "amanuensis-config-keybinding-controller"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "left fn button": {
+    "abbrs": {
+      "🄻Fn": {
+        "priority": 22,
+        "tags": [
+          "amanuensis-config-keybinding-controller"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
   "Material": {
     "abbrs": {
       "Mat": {
@@ -741,6 +774,39 @@
         "tags": [
           "emoji",
           "secretary-email-category"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "right extra button 3": {
+    "abbrs": {
+      "🅁3": {
+        "priority": 20,
+        "tags": [
+          "amanuensis-config-keybinding-controller"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "right extra button 4": {
+    "abbrs": {
+      "🅁4": {
+        "priority": 21,
+        "tags": [
+          "amanuensis-config-keybinding-controller"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "right fn button": {
+    "abbrs": {
+      "🅁Fn": {
+        "priority": 23,
+        "tags": [
+          "amanuensis-config-keybinding-controller"
         ],
         "wrap": "symbol"
       }
