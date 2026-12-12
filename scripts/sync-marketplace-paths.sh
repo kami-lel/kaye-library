@@ -14,7 +14,7 @@ fi
 
 src=$1
 dest=$2
-owned_paths=(.claude-plugin .agents plugins)
+owned_paths=(.claude-plugin .agents .grok-plugin .cursor-plugin plugins)
 
 for path in "${owned_paths[@]}"; do
     if [ ! -e "$src/$path" ]; then
