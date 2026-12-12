@@ -513,12 +513,25 @@
       }
     }
   },
+  "left extra/back button; LB for DualSense": {
+    "abbrs": {
+      "ᴸ4": {
+        "priority": 26,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
   "left extra/back buttons": {
     "abbrs": {
-      "ᴸ3,ᴸ4,~": {
-        "priority": 25,
+      "ᴸ5,~": {
+        "priority": 27,
         "tags": [
-          "amanuensis-config-keybinding-controller"
+          "amanuensis-config-keybinding-controller",
+          "single_character"
         ],
         "wrap": "symbol"
       }
@@ -768,12 +781,25 @@
       }
     }
   },
-  "right extra/back buttons": {
+  "right extra/back button; RB for DualSense": {
     "abbrs": {
-      "ᴿ3,ᴿ4,~": {
+      "ᴿ4": {
         "priority": 24,
         "tags": [
-          "amanuensis-config-keybinding-controller"
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "right extra/back buttons": {
+    "abbrs": {
+      "ᴿ5,~": {
+        "priority": 25,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
         ],
         "wrap": "symbol"
       }

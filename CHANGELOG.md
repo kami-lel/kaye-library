@@ -22,7 +22,7 @@
 - `good-morning`, `good-week`: blockage content written in chat after the report file
 - `Date and Time` corpus root & `registrations/dt/` module
 - `dt-stamp-all`, `dt-stamp-dt9`, `dt-stamp-dtd`, `dt-stamp-dt4`: date time stamps (`dt-stamp-abbr` glossary), sharing the internal `dt-stamp-core` (Gregorian calendar, 24-hour clock, separator & compact variants), `dt-days-of-week` & `dt-stamp-timezone-abbr` (`dt-timezone-abbr` glossary: timezone codes & `~` range)
-- `amanuensis-config-keybinding-controller`: `△` `○` `✕` `□` face buttons, `🗤` create button, `▭` touchpad; Keybinding Writer: touchpad press & swipe modifiers; `ᴸ🄱` `ᴿ🄱` bumpers (`L1` `R1`), `ᴸ🅃` `ᴿ🅃` triggers (`L2` `R2`), `ᴸ3` `ᴸ4` `ᴿ3` `ᴿ4` extra/back buttons, `ᴸFn` `ᴿFn` Fn buttons; entries ordered by button frequency
+- `amanuensis-config-keybinding-controller`: `△` `○` `✕` `□` face buttons, `🗤` create button, `▭` touchpad; Keybinding Writer: touchpad press & swipe modifiers; `ᴸ🄱` `ᴿ🄱` bumpers (`L1` `R1`), `ᴸ🅃` `ᴿ🅃` triggers (`L2` `R2`), `ᴸ4` `ᴸ5` `ᴿ4` `ᴿ5` extra/back buttons, `ᴸFn` `ᴿFn` Fn buttons; entries ordered by button frequency
 
 ### Changed
 
