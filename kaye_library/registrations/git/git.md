@@ -42,6 +42,10 @@ Run only when the user names the exact action in the same turn:
 To commit, invoke the `commit-sense` skill via the `Skill` tool.
 Never devise your own commit message format, nor run `git commit` outside it.
 
+### {[Grok:skill] Usage}
+
+To commit, read the `SKILL.md` of the `commit-sense` skill with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 To commit, load the `commit-sense` skill with `skill_view`.
@@ -489,6 +493,10 @@ Triggers on a halted merge, rebase, cherry-pick, or pull; `<<<<<<<`/`=======`/`>
 ### {[Claude:TodoWrite] Usage}
 
 track resolution with the `TodoWrite` tool — one todo per unmerged path, marked complete only after its markers are gone and the file parses
+
+### {[Grok:todo_write] Usage}
+
+track resolution with the `todo_write` tool — one todo per unmerged path, marked complete only after its markers are gone and the file parses
 
 ### {[Hermes:todo_list] Usage}
 

@@ -211,6 +211,10 @@ Reach for this when wrapping up or merging a feature branch — "prep for merge,
 
 Invoke `sync-unit-test`, `maintain-changelog`, `maintain-repo-agents`, and `commit-sense` skills via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `sync-unit-test`, `maintain-changelog`, `maintain-repo-agents`, and `commit-sense` skills with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `sync-unit-test`, `maintain-changelog`, `maintain-repo-agents`, and `commit-sense` skills with `skill_view`.
@@ -283,6 +287,10 @@ Reach for this once a feature branch is merged into `dev`: "clean up after the m
 ### {[Claude:Skill] Usage}
 
 Invoke `uproot-linked-wt` skill via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `uproot-linked-wt` skill with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 
@@ -364,6 +372,10 @@ Reach for this when a finished feature branch should be merged: "land this featu
 ### {[Claude:Skill] Usage}
 
 Invoke `ready-land-feature`, `commit-sense-branch-merging`, `resolve-merge-conflict`, and `scrub-landed-feature` skills via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `ready-land-feature`, `commit-sense-branch-merging`, `resolve-merge-conflict`, and `scrub-landed-feature` skills with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 
@@ -451,6 +463,10 @@ Reach for this on release requests — "ship v1.2.3," "cut a release," "tag a ve
 
 Invoke `maintain-readme`, `maintain-credits`, `condense-changelog`, `condense-agents-and-context`, and `maintain-repo-docs` skills via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `maintain-readme`, `maintain-credits`, `condense-changelog`, `condense-agents-and-context`, and `maintain-repo-docs` skills with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `maintain-readme`, `maintain-credits`, `condense-changelog`, `condense-agents-and-context`, and `maintain-repo-docs` skills with `skill_view`.
@@ -458,6 +474,10 @@ Load `maintain-readme`, `maintain-credits`, `condense-changelog`, `condense-agen
 ### {[Claude:AskUserQuestion] Usage}
 
 - if version number or release date is **missing**, use `AskUserQuestion` to ask user before proceeding
+
+### {[Grok:ask_user_question] Usage}
+
+- if version number or release date is **missing**, use `ask_user_question` to ask user before proceeding
 
 ### {[Hermes:clarify] Usage}
 
@@ -536,6 +556,10 @@ Reach for this once a release is merged into `main` and tagged: "push the releas
 ### {[Claude:Skill] Usage}
 
 Invoke `prune-merged-branches` and `commit-sense` skills via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `prune-merged-branches` and `commit-sense` skills with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 
@@ -627,6 +651,10 @@ Reach for this when a release should go out: "release 1.2.0," "cut a release and
 ### {[Claude:Skill] Usage}
 
 Invoke `ready-release-version`, `commit-sense`, `commit-sense-branch-merging`, `resolve-merge-conflict`, and `scrub-released-version` skills via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `ready-release-version`, `commit-sense`, `commit-sense-branch-merging`, `resolve-merge-conflict`, and `scrub-released-version` skills with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 
