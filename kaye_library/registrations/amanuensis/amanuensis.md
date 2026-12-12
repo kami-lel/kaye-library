@@ -579,6 +579,9 @@ Stick Ⓛ Ⓡ + modifier: ⤓ press, ⇦ ⇧ ⇨ ⇩ push.
 Eg Ⓛ⤓ left stick press
 Stick either direction: ⇧Ⓛ⇩ vertical, ⇦Ⓛ⇨ horizontal
 
+Extra/back buttons: 🄻3, 🄻4, ~ left; 🅁3, 🅁4, ~ right
+Fn buttons: 🄻Fn left, 🅁Fn right
+
 Touchpad ▭ + modifier: ⤓ press, ⇦ ⇧ ⇨ ⇩ swipe.
 Eg ▭⇨ touchpad swipe right
 
