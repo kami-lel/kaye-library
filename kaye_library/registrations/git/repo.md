@@ -307,6 +307,10 @@ Use when creating, updating, or adding entries to a CHANGELOG, or recording chan
 
 Invoke `sync-unit-test` skill via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `sync-unit-test` skill with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `sync-unit-test` skill with `skill_view`.
@@ -801,6 +805,10 @@ Use when creating, updating, or reviewing a DEVLOG, dev diary, or weekly progres
 
 Invoke `proj-version-title` skill via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `proj-version-title` skill with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `proj-version-title` skill with `skill_view`.
@@ -955,6 +963,10 @@ Trigger on "open a PR", "create a pull request", "submit this feature", "land th
 ### {[Claude:Skill] Usage}
 
 Invoke `ready-land-feature` skill via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `ready-land-feature` skill with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 
