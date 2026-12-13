@@ -23,6 +23,11 @@
 - `Date and Time` corpus root & `registrations/dt/` module
 - `dt-stamp-all`, `dt-stamp-dt9`, `dt-stamp-dtd`, `dt-stamp-dt4`: date time stamps (`dt-stamp-abbr` glossary), sharing the internal `dt-stamp-core` (Gregorian calendar, 24-hour clock, separator & compact variants), `dt-days-of-week` & `dt-stamp-timezone-abbr` (`dt-timezone-abbr` glossary: timezone codes & `~` range)
 - `amanuensis-config-keybinding-controller`: `△` `○` `✕` `□` face buttons, `🗤` create button, `▭` touchpad; Keybinding Writer: touchpad press & swipe modifiers; `ᴸ🄱` `ᴿ🄱` bumpers (`L1` `R1`), `ᴸ🅃` `ᴿ🅃` triggers (`L2` `R2`), `ᴸ4` `ᴸ5` `ᴿ4` `ᴿ5` extra button/back paddle (DualSense `LB` `RB`), `ᴸFn` `ᴿFn` Fn buttons; entries ordered by button frequency
+- xAI Grok support: `kaye-library grok`, alias `k`; Grok tool names in skill & prompt text; [usage doc](docs/grok-usage-doc.md)
+- releases: Grok installers, prompt files & marketplace folders `.grok-plugin/`, `.cursor-plugin/`
+
+> [!WARNING]
+> Grok support is not yet thoroughly tested in the real Grok clients: some steps may not work as described
 
 ### Changed
 
@@ -48,6 +53,7 @@
 ### Fixed
 
 - `secretary` reports: 1 info field per line
+- `recap-today`, `recap-yesterday`, `ready-land-feature`, `submit-pr`: stray tool sections of other clients no longer printed
 
 ### Security
 

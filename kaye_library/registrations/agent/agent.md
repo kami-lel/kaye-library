@@ -4,6 +4,10 @@
 
 Only invoke `Agent` skill on: explicit user request, explicit workflow call, or common agent use case. Avoid defaulting to `Agent` for ordinary task — delegating hides step-by-step progress from user.
 
+## {[Grok:spawn_subagent~] Usage}
+
+Only invoke `spawn_subagent` on: explicit user request, explicit workflow call, or common agent use case. Avoid defaulting to `spawn_subagent` for ordinary task — delegating hides step-by-step progress from user.
+
 ## {[Hermes:delegate_task] Usage}
 
 Only invoke `delegate_task` on: explicit user request, explicit workflow call, or common agent use case. Avoid defaulting to `delegate_task` for ordinary task — delegating hides step-by-step progress from user.
@@ -347,6 +351,14 @@ Invoke `TodoWrite` when:
 - after Movement finished, before the Movement-Turn Dispatch
 - when an instrumental Voice opens, and when it merges back, before the Movement-Turn Dispatch
 
+### {[Grok:todo_write] Usage}
+
+Invoke `todo_write` when:
+
+- when Turn start, before Movement start; often directly after user continue
+- after Movement finished, before the Movement-Turn Dispatch
+- when an instrumental Voice opens, and when it merges back, before the Movement-Turn Dispatch
+
 ### {[Hermes:todo_list] Usage}
 
 Invoke `todo_list` when:
@@ -471,6 +483,10 @@ When the Party in charge turns to the user and you stop the Turn, call `PushNoti
 ### {[Claude:TodoWrite] Usage}
 
 Invoke `TodoWrite` **every time** after Movement finished, and when an instrumental Voice opens or merges back, before the Movement Dispatch
+
+### {[Grok:todo_write] Usage}
+
+Invoke `todo_write` **every time** after Movement finished, and when an instrumental Voice opens or merges back, before the Movement Dispatch
 
 ### {[Hermes:todo_list] Usage}
 

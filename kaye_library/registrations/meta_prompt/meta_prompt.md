@@ -39,6 +39,14 @@ Then finish with line:
 [Prompt File](file:///path/to/draft-prompt-file.md)
 ```
 
+## {[Grok:search_replace/write~] Usage}
+
+The prompt always stays in its `.md` file; your turn's response is conversational only, ie status, questions, judgment calls, never the draft's content itself.
+
+If no prompt file is found or known, create it with `search_replace`, an empty `old_string` creating the file; otherwise edit it with `search_replace`.
+
+When round ends, always name the prompt file's path to the user.
+
 ## {[Hermes:write_file] Usage}
 
 The prompt always stays in its `.md` file; your turn's response is conversational only, ie status, questions, judgment calls, never the draft's content itself.

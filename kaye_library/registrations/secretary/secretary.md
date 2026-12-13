@@ -1481,6 +1481,10 @@ Per stock, fill `{symbol}` (lowercase) and `{SYMBOL}` (uppercase) in each URL be
 
 
 
+#### {[Grok:web~] Usage}
+
+Call `web_search` per stock for its recent news, and open each source URL with `web_fetch`.
+
 #### {[Claude:WebSearch] Usage}
 
 Call `WebSearch` per stock for its recent news, and open each source URL with `WebFetch`.
@@ -1849,6 +1853,10 @@ Invoke `sweep-email-inbox`, `recap-yesterday`, `scan-event-radar-daily`, then `h
 
 
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `sweep-email-inbox`, `recap-yesterday`, `scan-event-radar-daily`, then `hunt-job-opportunity`, with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `sweep-email-inbox`, `recap-yesterday`, `scan-event-radar-daily`, then `hunt-job-opportunity`, with `skill_view`.
@@ -2025,6 +2033,10 @@ Invoke `scan-event-radar-weekly`, then `hunt-job-opportunity`, via `Skill` tool.
 
 
 
+
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `scan-event-radar-weekly`, then `hunt-job-opportunity`, with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 

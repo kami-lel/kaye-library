@@ -19,7 +19,7 @@ Every time you explain your commit style, your Markdown taste, or how a README s
 - 🎯 **Triggers on Its Own**: say "commit this" or "write a README" and the right skill steps in
 - 🧩 **Built to Extend**: layer your own package on top, override any skill, keep the rest, as the [Consumer documentation](https://github.com/kami-lel/kaye-engine/blob/dev/docs/consumer-doc.md) shows
 - 🔒 **Private by Default**: every prompt ships free of **personal data**, and a privacy test scans every shipped file on each change
-- 📦 **Ships Everywhere**: Claude Code, Claude Desktop, and Codex plugins, a plugin marketplace, plain Agent Skills folders, an upload-ready `.zip`, even Continue rules, Hermes, and Open WebUI
+- 📦 **Ships Everywhere**: Claude Code, Claude Desktop, Codex, and Grok plugins, a plugin marketplace, plain Agent Skills folders, an upload-ready `.zip`, even Continue rules, Hermes, and Open WebUI
 
 ## 🗂️ What's Inside
 
@@ -78,6 +78,13 @@ Using Claude Desktop or the VS Code extension? [See the step-by-step guide](docs
 ### Use with OpenAI Codex
 
 Using Codex? [See how to install kaye-library for it](docs/codex-usage-doc.md).
+
+### Use with xAI Grok
+
+> [!WARNING]
+> Grok support is not yet thoroughly tested in the real Grok clients: some steps may not work as described.
+
+Using Grok? [See how to install kaye-library for the terminal or the Agents Window](docs/grok-usage-doc.md).
 
 ### 📦 Install with pip
 

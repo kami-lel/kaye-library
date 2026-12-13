@@ -19,7 +19,7 @@
 - 🎯 **自动触发**：说一句“提交一下”或“写个 README”，对应的技能就会自己上场
 - 🧩 **方便扩展**：在它之上叠加你自己的包，想覆盖哪个技能就覆盖哪个，其余照常可用，详见 [Consumer 文档](https://github.com/kami-lel/kaye-engine/blob/dev/docs/consumer-doc.md)
 - 🔒 **隐私优先**：所有提示词都不含**个人数据**，每次改动都会跑隐私测试，扫描全部发布文件
-- 📦 **多端通用**：Claude Code、Claude Desktop、Codex 插件，插件市场，Agent Skills 文件夹，可直接上传的 `.zip`，连 Continue 规则、Hermes 和 Open WebUI 也支持
+- 📦 **多端通用**：Claude Code、Claude Desktop、Codex、Grok 插件，插件市场，Agent Skills 文件夹，可直接上传的 `.zip`，连 Continue 规则、Hermes 和 Open WebUI 也支持
 
 ## 🗂️ 包含内容
 
@@ -78,6 +78,13 @@
 ### 在 OpenAI Codex 中使用
 
 在用 Codex？[看看怎么安装 kaye-library](docs/codex-usage-doc.zh-CN.md)。
+
+### 在 xAI Grok 中使用
+
+> [!WARNING]
+> Grok 支持尚未在真实的 Grok 客户端里经过充分测试，部分步骤可能和实际情况对不上。
+
+在用 Grok？[看看怎么在终端或 Agents Window 里安装 kaye-library](docs/grok-usage-doc.zh-CN.md)。
 
 ### 📦 用 pip 安装
 

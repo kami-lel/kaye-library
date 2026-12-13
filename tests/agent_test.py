@@ -39,6 +39,7 @@ class TestStructure:
         names = {c.name for c in _agentic().children}
 
         assert "{[Claude:Agent~] Usage}" in names
+        assert "{[Grok:spawn_subagent~] Usage}" in names
 
 
 class TestTurnProgressDispatch:
@@ -136,3 +137,33 @@ class TestHaltAndCascadeVoices:
 
         assert "whatever halt mode its own session loads" in text
         assert "sent from its session" in text
+
+
+def _all_names(node):
+    names = set()
+    for child in node.children:
+        names.add(child.name)
+        names |= _all_names(child)
+    return names
+
+
+def _all_text(node):
+    lines = list(node.content_lines())
+    for child in node.children:
+        lines.append(_all_text(child))
+    return "\n".join(lines)
+
+
+class TestGrokTodoWrite:
+
+    def test_grok_sidecar_beside_each_claude_todo_sidecar(_):
+        names = _all_names(_agentic())
+
+        assert "{[Claude:TodoWrite] Usage}" in names
+        assert "{[Grok:todo_write] Usage}" in names
+
+    def test_grok_examples_name_merge_and_statuses(_):
+        text = _all_text(_agentic())
+
+        assert '"merge": false' in text
+        assert "`cancelled`" in text

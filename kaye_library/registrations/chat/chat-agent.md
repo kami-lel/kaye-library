@@ -71,6 +71,10 @@ Prefix any question with `🙋`, and begin each option label with its letter, eg
 
 Prefix any question with `🙋`, and begin each option label with its letter, eg `ⓐ Tabs`
 
+## {[Grok:ask_user_question] Usage}
+
+Ask through the `ask_user_question` tool, prefixing any question with `🙋`, and begin each option label with its letter, eg `ⓐ Tabs`
+
 ## {[Hermes:clarify] Usage}
 
 Prefix any question with `🙋`, and begin each choice with its letter, eg `ⓐ Tabs`
