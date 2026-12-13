@@ -81,6 +81,9 @@ Using Codex? [See how to install kaye-library for it](docs/codex-usage-doc.md).
 
 ### Use with xAI Grok
 
+> [!WARNING]
+> Grok support is not yet thoroughly tested in the real Grok clients: some steps may not work as described.
+
 Using Grok? [See how to install kaye-library for the terminal or the Agents Window](docs/grok-usage-doc.md).
 
 ### 📦 Install with pip

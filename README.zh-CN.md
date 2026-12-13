@@ -81,6 +81,9 @@
 
 ### 在 xAI Grok 中使用
 
+> [!WARNING]
+> Grok 支持尚未在真实的 Grok 客户端里经过充分测试，部分步骤可能和实际情况对不上。
+
 在用 Grok？[看看怎么在终端或 Agents Window 里安装 kaye-library](docs/grok-usage-doc.zh-CN.md)。
 
 ### 📦 用 pip 安装

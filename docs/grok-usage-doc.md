@@ -5,7 +5,7 @@ English | [简体中文](grok-usage-doc.zh-CN.md)
 Install `kaye-library` in the Grok terminal (`grok`) or the Grok Agents Window, from the marketplace or the installer.
 
 > [!WARNING]
-> Grok support is not yet tested in the real Grok clients: some steps may not work as described.
+> Grok support is not yet thoroughly tested in the real Grok clients: some steps may not work as described.
 
 > [!WARNING]
 > Grok loads `~/.claude/CLAUDE.md` by default. If that file exists, see [Stop the Claude Clash](#stop-the-claude-clash).

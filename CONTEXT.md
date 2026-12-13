@@ -125,4 +125,5 @@ Glossaries register in `registrations/<group>/<group>_glossary.py` through `regi
 
 - **consumer placeholders in Secretary skills**: the standalone setup registers a default `secretary-email-authuser`; a composing host registers its own, and a placeholder no one registers renders literally; the one exception is `secretary-stock-source`, the public stock app URLs, which the library registers in every setup from `secretary/stock-sources.md`
 - **`{[X] Usage}` sections render side by side**: the library registers no affordance groups or surface profiles, so each conditional `{[Claude:...] Usage}` and `{[Hermes:...] Usage}` sidecar renders as an ordinary section under the standalone command, every surface's variant in sequence; this is the design, and a host that registers surface profiles gets the conditional behavior
+- **Grok support is not thoroughly tested**: built from xAI's source and docs, with only a partial trial in the real clients
 - **`ASCII only` is linked from commit sense**: `git-sense-core` selects it; moving it breaks the link

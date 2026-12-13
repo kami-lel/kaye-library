@@ -5,7 +5,7 @@
 在 Grok 终端（`grok`）或 Grok Agents Window 里，通过插件市场或安装程序安装 `kaye-library`。
 
 > [!WARNING]
-> Grok 支持尚未在真实的 Grok 客户端里测试，部分步骤可能和实际情况对不上。
+> Grok 支持尚未在真实的 Grok 客户端里经过充分测试，部分步骤可能和实际情况对不上。
 
 > [!WARNING]
 > Grok 默认也会读取 `~/.claude/CLAUDE.md`。如果该文件存在，请见下文「阻止 Claude 冲突」一节。
