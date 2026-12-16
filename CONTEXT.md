@@ -72,7 +72,7 @@ Fourteen authored root nodes plus two dynamic placements; every root has exactly
 | Coder | the coding rules, Brace Style, Comment Banner, Command Usage Message, Plan for Suite (its shared Execution rules, the internal `plan-for-suite-execution`; Play Suite, Rework, and Solo Voice, each an exportable skill), Sync Unit Test, Gap Review; one child per language file |
 | Unity Engine | the Unity 6 C# rules (naming, class-role suffixes, inspector fields, units, input, owner-driven activation, game tuning, logging), Assets Management, MonoBehaviour, Scriptable Object; each section also exports as its own standalone `u3d-*` skill; builds on Coder C Sharp |
 | Amanuensis | Chicago Citation (Note, Bibliography), Bibliographer, assemble bibliography, Redactor, Dispositor with Scholiast, Config Writer (Keybinding Writer under it), Minutes Clerk |
-| Secretary | Common Report Format and its info fields, email management (draft, sweep), scan event radar, calendar and GTD management, daily recap, hunt job opportunity, appraise stock, Good Morning, Good Week |
+| Secretary | Common Report Format and its info fields, email management (draft, sweep), scan event radar, calendar and GTD management, daily recap, hunt job opportunity, appraise stock, tally spending and earning, Good Morning, Good Week |
 | Meta Prompt | Write Large Language Model Prompt and the skill-metadata writers (Write Skill Description, When to Use, both) |
 | `(today)`, `(dt-days-of-week)` | dynamic placements carrying authored preface text |
 
@@ -100,7 +100,7 @@ Glossaries register in `registrations/<group>/<group>_glossary.py` through `regi
 ## Content Boundary
 
 - ships: reusable craft and conventions, written persona-free; a personal taste expressed as a rule ships as a default any consumer can override; one public persona, Kaye, under the `Personality` root, its display name behind its `{for Kaye}` sidecar
-- stays out: the user's identity, contact data, accounts, schedules, finance, media libraries, a host's own personas and their routers, and any corpus no library blueprint selects
+- stays out: the user's identity, contact data, accounts, schedules, personal finance data, media libraries, a host's own personas and their routers, and any corpus no library blueprint selects
 - `tests/privacy_test.py` enforces the boundary over every shipped file; without the gitignored `tests/privacy-forbidden.local.txt` only its generic check runs
 - `commit-sense` and `commit-sense-branch-merging` render the `for Kaye` sidecar of their `Co-author Trailer` and of their own node (the examples), so they sign as Kaye; the merge skill always appends the trailer; a host's personas add their own `{for <persona>}` trailers under that heading
 - the `Coder` root carries no conversation rules: the `coder` skill adds them through `chat-basic` and `persona-coder`, while every language profile invokes `coder` and stays persona-free

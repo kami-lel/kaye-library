@@ -50,12 +50,16 @@ _CHAT_META = {
 
 def register_standalone_dynamic_substitutions():
     """
-    register the default ``secretary-email-authuser`` (account ``0``), the
-    first signed-in Gmail account, so a standalone export leaves no
-    placeholder behind
+    register the defaults that keep a standalone export free of
+    placeholders: ``secretary-email-authuser`` (account ``0``, the first
+    signed-in Gmail account) and ``secretary-tally-account``
     """
     register_dynamic_substitution(
         "secretary-email-authuser", StringDynamicSubstitution("0")
+    )
+    register_dynamic_substitution(
+        "secretary-tally-account",
+        StringDynamicSubstitution("Name each account as the input shows it."),
     )
 
 

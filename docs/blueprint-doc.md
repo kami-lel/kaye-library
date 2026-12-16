@@ -220,6 +220,8 @@ flowchart LR
     appraise_stock --> field_date_time
     appraise_stock --> field_link
     appraise_stock --> field_source
+    tally["tally-spending-and-earning"] --> dt_stamp_dtd["dt-stamp-dtd"]
+    tally --> agent_task_blockage_workaround
     recap_yesterday["recap-yesterday"] --> dt_watch_day
     recap_today["recap-today"] --> dt_watch_day
     recap_yesterday --> style_briefness_style
