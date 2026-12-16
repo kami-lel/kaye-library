@@ -79,7 +79,7 @@ Ask through the `ask_user_question` tool, prefixing any question with `🙋`, an
 
 Prefix any question with `🙋`, and begin each choice with its letter, eg `ⓐ Tabs`
 
-## {[ask-user-question] Fallback}
+## {[ask-user-question] Lack}
 
 Prefix any question with `🙋`
 

@@ -508,7 +508,7 @@ track resolution with the `todo_list` tool — one todo per unmerged path, marke
 
 
 
-### {[task-tracking] Fallback}
+### {[task-tracking] Lack}
 
 track resolution with a markdown task list — one item per unmerged path, checked off only after its markers are gone and the file parses
 

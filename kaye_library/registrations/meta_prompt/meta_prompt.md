@@ -162,7 +162,7 @@ These six names belong to the Meta Prompt; never write them into the prompt itse
 
 
 
-### {[file-edit] Fallback}
+### {[file-edit] Lack}
 
 When no file-editing tool is in reach, present the prompt directly in response, split into two labeled blocks, eg:
 
