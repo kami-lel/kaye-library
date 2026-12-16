@@ -353,7 +353,7 @@ def register_secretary_blueprints():
     _register_node_blueprint(
         "tally-spending-and-earning",
         "Tally Spending and Earning",
-        "tally spending and earning",
+        "Tally Spending and Earning",
         recursively=True,
         dependencies=["dt-stamp-dtd", "agent-task-blockage-workaround"],
     )

@@ -23,7 +23,7 @@ FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
  'sweep-email-inbox': ['Report fields only, no paragraph.',
                       'priority order ranks the Categories'],
  'tally-spending-and-earning': ['1 row per transaction',
-                                'Name each account as the input',
+                                'a known account or common party',
                                 '- Z:Miscellaneous'],
  'good-morning': ['One report, in this order: yesterday\'s recap, job '
                   'opportunities, events, mail.'],

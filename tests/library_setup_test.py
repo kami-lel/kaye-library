@@ -132,7 +132,8 @@ class TestChatBase:
             profile=RenderProfile(variants=variants)
         )
 
-        assert "Name each account as the input shows it." in body
+        assert "col 8, Remarks" in body
+        assert "`A`" not in body
         assert ("GoogleSheets:append_values" in body) is has_sheets
         assert ("| Date | Currency |" in body) is has_sheets
         assert "(((" not in body
