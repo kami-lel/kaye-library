@@ -671,7 +671,7 @@ During Movement 3: call `todo_list` when:
 
 `todo_list` is a deferred tool: reach it through `tool_search`, `tool_describe`, `tool_call`.
 
-### {[task-tracking] Fallback}
+### {[task-tracking] Lack}
 
 During Movement 3: update the markdown task list when:
 

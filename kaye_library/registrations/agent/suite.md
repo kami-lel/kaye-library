@@ -104,7 +104,7 @@ Rules:
 
 `todo_list` is a deferred tool: reach it through `tool_search`, `tool_describe`, `tool_call`.
 
-### {[task-tracking] Fallback}
+### {[task-tracking] Lack}
 
 One markdown task-list item per Movement in the Suite, every Voice included — 1:1, never merged or split. List the Main Voice's items first, then each instrumental Voice's in instrument order, each Voice's in Movement order.
 
@@ -309,7 +309,7 @@ Open Movement 2 while the Violin Voice runs — resend whole list, 2 items' stat
 
 `todo_list` is a deferred tool: reach it through `tool_search`, `tool_describe`, `tool_call`.
 
-#### {[task-tracking] Fallback}
+#### {[task-tracking] Lack}
 
 Markdown task-list Examples, with prefix `🧩a SUMMARY` or `🎻a SUMMARY`
 
@@ -478,7 +478,7 @@ Open Movement 2 — resend whole list, 1 item's status changes (Movement 1 done,
 
 `todo_list` is a deferred tool: reach it through `tool_search`, `tool_describe`, `tool_call`.
 
-#### {[task-tracking] Fallback}
+#### {[task-tracking] Lack}
 
 Markdown task-list Examples, with prefix `a\b🧩c SUMMARY`
 

@@ -34,6 +34,10 @@
 - keybinding glossaries: left keys listed before right
 - `style-letter-case-kebab-case`, `style-letter-case-pascal-case`: rules for spaces, numbers & other symbols (`_`)
 - date and time skills & glossaries split from `Elements`, renamed `element-dt-year-month-day-format`, `element-dt-month-day-format`, `element-dt-time-format` → `dt-stamp-dt9`, `dt-stamp-dtd`, `dt-stamp-dt4`, other `element-dt-*` → `dt-*`, `glossary-element-dt-days-of-week` → `glossary-dt-days-of-week`
+- affordance sidecars meaning "no tool" renamed `Fallback` → `Lack`, following `kaye-engine`
+
+> [!WARNING]
+> Requires a `kaye-engine` with affordance `Lack`: on `v13.0.3` or older these nodes never render
 
 ### Deprecated
 

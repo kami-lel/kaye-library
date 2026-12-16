@@ -490,7 +490,7 @@ Start a subagent-mode Voice with 1 `spawn_subagent` call: `prompt` names the Pla
 
 Start a subagent-mode Voice with 1 `delegate_task` call: `goal` names the Voice, `context` names the Plan file, and nothing else goes in. A child shares your working directory, so the Voice enters its own linked worktree by absolute path.
 
-#### {[agent] Fallback}
+#### {[agent] Lack}
 
 With no subagent tool, run every instrumental Voice in session mode.
 

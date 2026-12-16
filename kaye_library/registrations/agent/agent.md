@@ -369,7 +369,7 @@ Invoke `todo_list` when:
 
 `todo_list` is a deferred tool: reach it through `tool_search`, `tool_describe`, `tool_call`.
 
-### {[task-tracking] Fallback}
+### {[task-tracking] Lack}
 
 Update the markdown task list when:
 
@@ -494,6 +494,6 @@ Invoke `todo_list` **every time** after Movement finished, and when an instrumen
 
 `todo_list` is a deferred tool: reach it through `tool_search`, `tool_describe`, `tool_call`.
 
-### {[task-tracking] Fallback}
+### {[task-tracking] Lack}
 
 Update the markdown task list **every time** after Movement finished, and when an instrumental Voice opens or merges back, before the Movement Dispatch
