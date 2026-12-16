@@ -4893,5 +4893,410 @@
         "wrap": "word"
       }
     }
+  },
+  "Salary": {
+    "abbrs": {
+      "A": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Balance": {
+    "abbrs": {
+      "B": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Account transfer": {
+    "abbrs": {
+      "BT": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Investment principal": {
+    "abbrs": {
+      "BI": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Currency exchange": {
+    "abbrs": {
+      "BC": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Yearly carryover": {
+    "abbrs": {
+      "BR": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Clothing": {
+    "abbrs": {
+      "C": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Dining": {
+    "abbrs": {
+      "D": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Coffee/bar": {
+    "abbrs": {
+      "DB": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Electronics/Device": {
+    "abbrs": {
+      "E": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Gift": {
+    "abbrs": {
+      "F": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Offering/church": {
+    "abbrs": {
+      "FO": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Grocery": {
+    "abbrs": {
+      "G": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Alcohol, coffee, beverages": {
+    "abbrs": {
+      "GB": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Housing": {
+    "abbrs": {
+      "H": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Investment/Finance": {
+    "abbrs": {
+      "I": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Profit": {
+    "abbrs": {
+      "IP": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Fee": {
+    "abbrs": {
+      "IF": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Medical/Insurance": {
+    "abbrs": {
+      "M": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Education/tuition": {
+    "abbrs": {
+      "N": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Online": {
+    "abbrs": {
+      "O": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Online Game": {
+    "abbrs": {
+      "OG": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Personal": {
+    "abbrs": {
+      "P": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Recreation": {
+    "abbrs": {
+      "R": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Event": {
+    "abbrs": {
+      "RE": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Supplies": {
+    "abbrs": {
+      "S": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Transportation": {
+    "abbrs": {
+      "T": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Utilities": {
+    "abbrs": {
+      "U": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Vacation": {
+    "abbrs": {
+      "V": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Tax": {
+    "abbrs": {
+      "X": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Payback from individuals": {
+    "abbrs": {
+      "Y": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Miscellaneous": {
+    "abbrs": {
+      "Z": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
   }
 }
