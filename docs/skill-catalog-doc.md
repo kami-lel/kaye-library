@@ -472,6 +472,8 @@ Calendar and tasks come in push and pull pairs:
 
 GTD stands for *Getting Things Done*, the task-management method.
 
+`/tally-spending-and-earning` turns a receipt or payment message into a spreadsheet row: Google Sheets when connected, else a table.
+
 
 
 

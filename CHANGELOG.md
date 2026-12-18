@@ -16,6 +16,7 @@
 
 ### Added
 
+- `tally-spending-and-earning`: transaction text or images to spreadsheet rows, into Google Sheets or a Markdown table (`tally-category-abbr` glossary; a consumer lists known parties under it)
 - chat commands `a` (all), `y` (yes), `n` (no) beside `c` & `v`
 - `element-alphabetical-sequence-numbering`: encircled letter as numbering or command
 - `secretary` report file: edited in place for a blockage & its resolution; blockage lines & dispatch stay in chat

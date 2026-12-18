@@ -48,6 +48,7 @@ _LIBRARY_GLOSSARIES = (
     "secretary-gtd-project",
     "style-md-heading-abbr",
     "table-cell-values-shorthand",
+    "tally-category-abbr",
     "units-of-measure",
 )
 
