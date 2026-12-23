@@ -4,11 +4,11 @@ tests/data.py
 wording the library's own skills must render, by canonical name
 """
 
-FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
+FILE_CONTENT = {'scan-event-radar-daily': ['### bar 1: gather event for today',
                             "from the user's event sources",
                             'Ask the user for a source when none is given.',
                             'Render each event as **Event Heading**'],
- 'scan-event-radar-weekly': ['### Bar 1: Gather event of week',
+ 'scan-event-radar-weekly': ['### bar 1: gather event of week',
                              'Gather all events of the coming 7 days',
                              "from the user's event sources",
                              'Render each event as **Event Heading**'],
@@ -21,7 +21,7 @@ FILE_CONTENT = {'scan-event-radar-daily': ['### Bar 1: Gather event for today',
                     '# 📈 STOCK APPRAISAL [N]',
                     'The **News Summary** is a paraphrase'],
  'sweep-email-inbox': ['Report fields only, no paragraph.',
-                      'priority order ranks the Categories'],
+                      'Category Order: **strict**'],
  'tally-spending-and-earning': ['1 row per transaction',
                                 'a known account or common party',
                                 '- Z:Miscellaneous'],
