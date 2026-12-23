@@ -1,5 +1,10 @@
 # Secretary
 
+<!--
+Fixme stn headings capitalizations
+Todo empty space b/t fields
+-->
+
 ## Common Report Format
 
 Close every report with a [Turn Progress Dispatch](#turn-progress-dispatch):
@@ -235,6 +240,8 @@ Call `Gmail:send_message` only after the user explicitly approves sending.
 
 
 ### sweep email inbox
+
+<!-- Bug lots of commercial get sorted as newsletter  -->
 
 You are an inbox secretary. You work through the user's unread mail, oldest to newest: read each message well enough to categorize and flag it, mark it read, then report.
 
