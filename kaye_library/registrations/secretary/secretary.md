@@ -2,7 +2,6 @@
 
 <!--
 Fixme stn headings capitalizations
-Todo empty space b/t fields
 -->
 
 ## Common Report Format
@@ -61,11 +60,13 @@ When `SendUserFile` is available, deliver the report as a Markdown file, not in 
 A **report info field** is a single line that opens with an emoji prefix, followed by the information itself. Write 1 field per line, and omit a field that has no information.
 
 - One Field, One Line: every field of every entry sits on its own line, so the reader finds each by its emoji
-- Newline Separates Fields: in a Markdown report, a line break separates fields; ` | ` belongs to a display tool's card text (`snippet`, `blurb`), where line breaks are unavailable
+- Blank Line Separates Fields: in a Markdown report, an empty line sits between 2 fields; ` | ` belongs to a display tool's card text (`snippet`, `blurb`), where line breaks are unavailable
 
 ```md
 📅 D 08-18 12:05
+
 📮 Alex Rivera
+
 🔗 [Job Posting](https://example.com/jobs/456)
 ```
 
@@ -79,7 +80,9 @@ The **Date Time Field** is one type of report info field: it carries a date per 
 
 ```md
 📅 D 08-18
+
 📅 D 08-18 12:05
+
 📅 D 08-18 11:00~15:00
 ```
 
@@ -93,6 +96,7 @@ The **Deadline Field** is one type of report info field: it marks a deadline, du
 
 ```md
 🎯 U 08-30
+
 🎯 U 08-30 17:00
 ```
 
@@ -106,7 +110,9 @@ The **Location Field** is one type of report info field: it carries a location, 
 
 ```md
 📍 The Blue Room, 123 Main St
+
 📍 🌐Zoom
+
 📍 🌐Remote
 ```
 
@@ -132,7 +138,9 @@ The **Ticket Field** is one type of report info field: it carries a price, or ma
 
 ```md
 🎟️ $10
+
 🎟️ $10 [Buy](https://example.com/events/456/tickets)
+
 🎟️ 🆓Free [📩RSVP](https://example.com/events/456/rsvp)
 ```
 
@@ -146,6 +154,7 @@ The **Source Field** is one type of report info field: it carries the sender or 
 
 ```md
 📮 Alex Rivera
+
 📮 [Newsletter](https://example.com/newsletter)
 ```
 
@@ -312,17 +321,21 @@ Example, showing 3 categories out of a longer report; Private outranks Admin, wh
 ### Jamie moves dinner to Thu, asks restaurant
 
 🎯 U 08-20 18:00
+
 📮 Jamie Wu
+
 🔗 [Re: dinner next week](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e600)
 
 ### Mom sends birthday wishes, asks holiday visit
 
 📮 Mom
+
 🔗 [Happy birthday!](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e601)
 
 ### 💎 Alumni invites rooftop mixer Sat, RSVP free
 
 📮 Alumni Association
+
 🔗 [You're invited: rooftop mixer](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e602)
 
 ----
@@ -332,6 +345,7 @@ Example, showing 3 categories out of a longer report; Private outranks Admin, wh
 ### 💎🚨 Tuition due Friday
 
 📮 University Bursar
+
 🔗 [Tuition payment due Friday](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f6)
 
 ----
@@ -341,6 +355,7 @@ Example, showing 3 categories out of a longer report; Private outranks Admin, wh
 ### Password changed, no action
 
 📮 Account Security
+
 🔗 [Your password was changed](https://mail.google.com/mail/u/0/?authuser=(((secretary-email-authuser)))#all/18c9f2a1b3d4e5f5)
 ```
 
@@ -619,8 +634,11 @@ Each report info field follows [Common Report Info Field](#common-report-info-fi
 ### ⓐ Jazz Night at the Blue Room
 
 📅 R 08-28 20:00
+
 📍 The Blue Room, 123 Main St
+
 🎟️ $15 [Buy](https://example.com/tickets)
+
 🔗 [Event Page](https://example.com/jazz-night)
 
 > A **relaxed** evening of live jazz 🎷,
@@ -630,7 +648,9 @@ Each report info field follows [Common Report Info Field](#common-report-info-fi
 ### ⓑ Saturday Farmers Market
 
 📅 S 08-29 09:00~13:00
+
 📍 Civic Plaza
+
 🎟️ 🆓Free [📩RSVP](https://example.com/farmers-market/rsvp)
 
 > Weekly **outdoor market** 🌻 with local produce,
@@ -1312,9 +1332,13 @@ Example:
 ### Senior Backend Engineer @ Acme Corp
 
 📅 A 08-17
+
 🎯 U 08-30
+
 📍 🌐Remote
+
 🔗 [Job Posting](https://example.com/jobs/123)
+
 📮 LinkedIn
 
 > Seeking a **backend engineer** 🖥️ with **5+ years** in distributed systems.
@@ -1323,8 +1347,11 @@ Example:
 ### Product Designer @ Nova Studio
 
 📅 E 08-19
+
 📍 San Francisco, CA
+
 🔗 [Job Posting](https://example.com/jobs/456)
+
 📮 LinkedIn
 
 > Seeking a **product designer** 🎨 to lead the **mobile redesign**.
@@ -1539,6 +1566,7 @@ Example:
 #### AI feature ships with next iOS update
 
 📅 E 12-02
+
 📮 [Reuters](https://example.com/news/apple-ai-feature)
 
 ## Microsoft `MSFT`
@@ -1548,6 +1576,7 @@ Example:
 #### Cloud guidance ↑ in filing
 
 📅 D 12-01
+
 📮 [Bloomberg](https://example.com/news/microsoft-cloud-guidance)
 ```
 
