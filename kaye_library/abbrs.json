@@ -3,7 +3,7 @@
     "abbrs": {
       "🏦": {
         "priority": 4,
-        "remark": "Administration: government correspondence, visa/immigration, tax filings, legal notices, and banking; medical and insurance matters; school enrollment and tuition; and company HR, payroll, and benefits",
+        "remark": "Administration: government correspondence, visa/immigration, tax filings, legal notices, and banking and finance: accounts, statements, transfers, cards, loans, and payment notices; medical and insurance matters; school enrollment and tuition; and company HR, payroll, and benefits",
         "tags": [
           "emoji",
           "secretary-email-category",
@@ -67,7 +67,7 @@
     "abbrs": {
       "💼": {
         "priority": 2,
-        "remark": "work matters at the user's own workplace: in-team information, vendor and client dealings, invoicing and billing, contracts and partnerships, and project and deal coordination",
+        "remark": "work matters at the user's own workplace: in-team information, vendor and client dealings and their invoices, contracts and partnerships, and project and deal coordination",
         "tags": [
           "emoji",
           "secretary-calendar-name",
@@ -624,7 +624,7 @@
         "wrap": "symbol"
       }
     },
-    "remark": "recurring informational digests the user subscribed to: mailing lists, blog and news updates, and event or entertainment listings; never sales, promotion, or product marketing, which is Commercial"
+    "remark": "recurring informational digests the user subscribed to: mailing lists, blog and news updates, and event or entertainment listings"
   },
   "no": {
     "abbrs": {
