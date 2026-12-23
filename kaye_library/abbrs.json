@@ -2,7 +2,7 @@
   "Admin": {
     "abbrs": {
       "🏦": {
-        "priority": 5,
+        "priority": 4,
         "remark": "Administration: government correspondence, visa/immigration, tax filings, legal notices, and banking; medical and insurance matters; school enrollment and tuition; and company HR, payroll, and benefits",
         "tags": [
           "emoji",
@@ -192,7 +192,7 @@
   "Career": {
     "abbrs": {
       "🪜": {
-        "priority": 4,
+        "priority": 5,
         "remark": "job search and professional advancement: applications, recruiter outreach, interviews, offers, and job market activity",
         "tags": [
           "emoji",
@@ -296,7 +296,7 @@
   "Entertainment": {
     "abbrs": {
       "🎬": {
-        "priority": 8,
+        "priority": 6,
         "remark": "leisure and recreation consumed or attended for enjoyment, not tied to a specific relationship; example: a concert, a movie screening, a board game night",
         "tags": [
           "emoji",
@@ -616,7 +616,7 @@
   "Newsletter": {
     "abbrs": {
       "📬": {
-        "priority": 6,
+        "priority": 7,
         "tags": [
           "emoji",
           "secretary-email-category"
@@ -771,7 +771,7 @@
   "Receipt": {
     "abbrs": {
       "🛍️": {
-        "priority": 7,
+        "priority": 8,
         "remark": "merchant correspondence about a specific purchase: store and online order receipts, invoices paid as a customer, purchase confirmations, and shipping and delivery updates",
         "tags": [
           "emoji",

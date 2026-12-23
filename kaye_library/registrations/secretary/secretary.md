@@ -277,7 +277,7 @@ Default categories, to adapt: replace or extend them with the user's own when gi
 
 (((secretary-email-category)))
 
-The numbering of the category list is its priority order.
+The numbering of the category list is its priority order, in whatever list is in force (default or the user's own). **A message fitting 2 categories takes the lower number; the report groups categories in that order.**
 
 ----
 
@@ -303,7 +303,7 @@ Importance & Urgency:
 Report fields only, no paragraph.
 
 - Title: `# 📬 EMAIL INBOX SWEPT [N]`, N the count of unread messages collected
-- Category Order: priority order ranks the Categories; group messages under an h2 per category in that order, omitting an empty category
+- Category Order: **strict**: h2 sections follow the category list's numbering, 1st to last, never by message count, urgency, or arrival; omit an empty category, keep the rest in order
 - Category Heading: category emoji and name, then `[a\N]`, a the count of messages in that category
 - Heading: each message's `###` heading is its [Message Summary](#message-summary), prefixed with `💎` if Important and `🚨` if Urgent
 - Field Format: each report info field follows [Common Report Info Field](#common-report-info-field)
@@ -381,7 +381,7 @@ The **Message Summary** is a paraphrase of an email's content in one line, per [
 
 #### {[Claude:link-preview-display] Usage}
 
-When Bar 6 reports in chat, alternate message text and tool calls, categories in priority order:
+When Bar 6 reports in chat, alternate message text and tool calls, categories in the category list's numbered order (never reordered by count or urgency):
 
 1. message text: the title line & the 1st category's heading
 2. `link_preview_display_v0`: that category's cards, 1 per message
