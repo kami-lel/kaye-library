@@ -208,7 +208,7 @@
     "abbrs": {
       "🛒": {
         "priority": 10,
-        "remark": "unsolicited sales and marketing from businesses: offers, ads, and cold outreach",
+        "remark": "anything a business sends to sell, promote, or market, even from a subscribed list or in newsletter form: sales, discounts, coupons, promotional campaigns, product launches and announcements, brand and store updates, ads, back-in-stock and abandoned-cart nudges, and cold outreach",
         "tags": [
           "emoji",
           "secretary-email-category"
@@ -624,7 +624,7 @@
         "wrap": "symbol"
       }
     },
-    "remark": "recurring subscriptions and digests: mailing lists, blog updates, product announcements, promotional campaigns, and event or entertainment listings"
+    "remark": "recurring informational digests the user subscribed to: mailing lists, blog and news updates, and event or entertainment listings; never sales, promotion, or product marketing, which is Commercial"
   },
   "no": {
     "abbrs": {
