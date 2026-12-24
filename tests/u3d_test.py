@@ -9,6 +9,9 @@ prefix, persona-free
 import pytest
 from kaye_engine.exportable import exportable_registry
 from kaye_engine.prompt import get_corpus_tree
+from kaye_engine.prompt.blueprint.render_profile_registry import (
+    render_profile_registry,
+)
 from kaye_engine.prompt.blueprint.registry import blueprint_registry
 
 _U3D_SKILLS = (
@@ -76,3 +79,17 @@ class TestRender:
         assert "\n# Unity Engine\n" in "\n" + (
             blueprint_registry["u3d"].content()
         )
+
+
+class TestGrokSurface:
+
+    @staticmethod
+    def _content(name):
+        profile = render_profile_registry["grok"].profile
+        return exportable_registry[name].content(profile=profile)
+
+    def test_u3d_reads_skill_md_instead_of_skill_tool(_):
+        content = TestGrokSurface._content("u3d")
+
+        assert "read the `SKILL.md` of" in content
+        assert "`Skill` tool" not in content

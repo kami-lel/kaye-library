@@ -6,6 +6,7 @@ standalone over the library's own corpus
 """
 
 import kaye_library
+import pytest
 from importlib.metadata import version
 
 from kaye_engine.consumer import (
@@ -54,6 +55,19 @@ class TestStructure:
 
     def test_abbrs_json_path_exists(_):
         assert kaye_library.get_kaye_library_abbrs_json_path().is_file()
+
+    def test_grok_names_chat_and_coder(_):
+        from kaye_engine.cli.grok.exportable_name import (
+            get_grok_chat_exportable,
+            get_grok_merged_coder_exportable,
+        )
+        from kaye_engine.exportable import exportable_registry
+
+        assert get_grok_chat_exportable() is exportable_registry["chat-kaye"]
+        assert (
+            get_grok_merged_coder_exportable()
+            is exportable_registry["coder"]
+        )
 
 
 class TestChatBase:
@@ -106,6 +120,33 @@ class TestChatBase:
 
         assert "chat-coder" not in exportable_registry
         assert exportable_registry["coder"].always_apply is True
+
+    @pytest.mark.parametrize(
+        "variants, has_sheets",
+        [(("Claude:GoogleSheets~",), True), ((), False)],
+    )
+    def test_tally_uses_sheets_only_with_its_variant(_, variants, has_sheets):
+        from kaye_engine.prompt.blueprint.render_profile import RenderProfile
+
+        body = blueprint_registry["tally-spending-and-earning"].content(
+            profile=RenderProfile(variants=variants)
+        )
+
+        assert "col 8, Remarks" in body
+        assert "`A`" not in body
+        assert ("GoogleSheets:append_values" in body) is has_sheets
+        assert ("| Date | Currency |" in body) is has_sheets
+        assert "(((" not in body
+
+    def test_tally_writes_excel_with_its_variants(_):
+        from kaye_engine.prompt.blueprint.render_profile import RenderProfile
+
+        body = blueprint_registry["tally-spending-and-earning"].content(
+            profile=RenderProfile(variants=("Claude:Bash", "Claude:Skill"))
+        )
+
+        for text in ("openpyxl", "anthropic-skills:xlsx"):
+            assert text in body
 
     def test_email_authuser_defaults_to_zero(_):
         from kaye_engine.prompt.blueprint.render_profile import RenderProfile

@@ -25,7 +25,7 @@ Requires Python 3.11+. Importing `kaye_library` loads nothing: call `setup_kaye_
 
 - `kaye_library/registrations/<group>/`: one folder per feature group, its corpus `.md` beside the `<group>_bp.py` and `<group>_glossary.py` that register it; `git/` holds four corpus files (`git.md`, `repo.md`, `workflow.md`, `branch.md`) under one `Git` root, each with its own `_bp.py`
 - corpus files are listed in `_CORPUS_SOURCES` (`kaye_library/__init__.py`) with the node each registers under; a source's top headings sit one level below that node
-- skill names carry no prefix; a workflow skill is `<verb>-<object>`, its verb unique among exportable names (`commit-sense`, `prune-merged-branches`); a reference skill keeps a noun lead (`style-`, `element-`, `coder-`, `glossary-`)
+- skill names carry no prefix; a workflow skill is `<verb>-<object>`, its verb unique among exportable names (`commit-sense`, `prune-merged-branches`); a reference skill keeps a noun lead (`style-`, `element-`, `dt-`, `coder-`, `glossary-`)
 - register a skill under its final name; keep no alias
 
 ## Code Style
@@ -65,7 +65,7 @@ Scope each run to the area touched; run everything only before a merge.
 - `tests/invocation_test.py` fails when library text tells the assistant to invoke a skill the library does not register: point it at a library skill, never at one a downstream package supplies
 - `tests/docs_test.py` checks every relative link and anchor in the root documents
 - never run `kaye-library claude code`, `vs-code-extension`, or `marketplace` without a folder argument while testing: they write into the real `~/.claude/`; `vs-code-extension` also edits its `settings.json`
-- `kaye-library build-github-release-assets OUTPUT` and `build-github-marketplace OUTPUT` each take one required folder; `scripts/sync-marketplace-paths.sh SRC DEST` replaces only `.claude-plugin/`, `.agents/`, `plugins/` in DEST, so rehearse a push against a scratch `git init` folder, never the real repo
+- `kaye-library build-github-release-assets OUTPUT` and `build-github-marketplace OUTPUT` each take one required folder; `scripts/sync-marketplace-paths.sh SRC DEST` replaces only `.claude-plugin/`, `.agents/`, `.grok-plugin/`, `.cursor-plugin/`, `plugins/` in DEST, so rehearse a push against a scratch `git init` folder, never the real repo
 
 ## PR & Commit Instructions
 
@@ -85,7 +85,7 @@ Scope each run to the area touched; run everything only before a merge.
 - [README.zh-CN.md](README.zh-CN.md): Simplified Chinese translation of `README.md`; update it in the same change, mirroring its sections, links, and commands
 - [CONTEXT.md](CONTEXT.md): architecture and the root node ownership; refresh its `Last updated` line
 - [docs/blueprint-doc.md](docs/blueprint-doc.md): the blueprint dependency and invocation graphs; update it when a blueprint's `dependencies=[...]` or an `Invoke ... skill` line changes
-- [docs/claude-usage-doc.md](docs/claude-usage-doc.md), [docs/codex-usage-doc.md](docs/codex-usage-doc.md): client install walkthroughs; update them when an install route, release asset, or marketplace step changes; mirror each in its `.zh-CN.md` sibling ([Claude](docs/claude-usage-doc.zh-CN.md), [Codex](docs/codex-usage-doc.zh-CN.md))
+- [docs/claude-usage-doc.md](docs/claude-usage-doc.md), [docs/codex-usage-doc.md](docs/codex-usage-doc.md), [docs/grok-usage-doc.md](docs/grok-usage-doc.md): client install walkthroughs; update them when an install route, release asset, or marketplace step changes; mirror each in its `.zh-CN.md` sibling ([Claude](docs/claude-usage-doc.zh-CN.md), [Codex](docs/codex-usage-doc.zh-CN.md), [Grok](docs/grok-usage-doc.zh-CN.md))
 - [docs/skill-catalog-doc.md](docs/skill-catalog-doc.md): the complete skill list by group, with starred picks, its groups in the order of the README group table; update it when a skill is added, renamed, or removed; mirror it in [docs/skill-catalog-doc.zh-CN.md](docs/skill-catalog-doc.zh-CN.md)
 - [docs/suite-git-usage-doc.md](docs/suite-git-usage-doc.md): the Suite and Git skills in depth, with the shorthand letters and a worked example; update it when a Suite or Git skill's behavior, name, or approval step changes; mirror it in [docs/suite-git-usage-doc.zh-CN.md](docs/suite-git-usage-doc.zh-CN.md)
 - [Consumer documentation](https://github.com/kami-lel/kaye-engine/blob/dev/docs/consumer-doc.md) in `kaye-engine`: how a consumer is created on the library; update it, `examples/minimal-consumer/` and `tests/example_consumer_test.py` together whenever the steps or the override rule change

@@ -11,6 +11,7 @@
 
 
 
+
 ## [Unreleased]
 
 ### Added
@@ -22,6 +23,68 @@
 ### Removed
 
 ### Fixed
+
+### Security
+
+
+
+
+
+
+
+
+
+
+
+
+
+## 2026-12-24: Major Release [2.0.0]
+
+### Added
+
+- `tally-spending-and-earning`: transaction text or images to spreadsheet rows, into Google Sheets, an Excel file, or a Markdown table (`tally-category-abbr` glossary; a consumer lists known parties under it)
+- chat commands `a` (all), `y` (yes), `n` (no) beside `c` & `v`
+- `element-alphabetical-sequence-numbering`: encircled letter as numbering or command
+- `secretary` report file: edited in place for a blockage & its resolution; blockage lines & dispatch stay in chat
+- `good-morning`, `good-week`: blockage content written in chat after the report file
+- `Date and Time` corpus root & `registrations/dt/` module
+- `dt-stamp-all`, `dt-stamp-dt9`, `dt-stamp-dtd`, `dt-stamp-dt4`: date time stamps (`dt-stamp-abbr` glossary), sharing the internal `dt-stamp-core` (Gregorian calendar, 24-hour clock, separator & compact variants), `dt-days-of-week` & `dt-stamp-timezone-abbr` (`dt-timezone-abbr` glossary: timezone codes & `~` range)
+- keybinding writers: controller face, create, touchpad, bumper, trigger, paddle & Fn button symbols; touchpad press & swipe modifiers
+- xAI Grok support: `kaye-library grok`, alias `k`; Grok tool names in skill & prompt text; [usage doc](docs/grok-usage-doc.md)
+- releases: Grok installers, prompt files & marketplace folders `.grok-plugin/`, `.cursor-plugin/`
+
+> [!WARNING]
+> Grok support is not yet thoroughly tested in the real Grok clients: some steps may not work as described
+
+### Changed
+
+- keybinding glossaries: left keys listed before right
+- `style-letter-case-kebab-case`, `style-letter-case-pascal-case`: rules for spaces, numbers & other symbols (`_`)
+- date and time skills & glossaries split from `Elements`, renamed `element-dt-year-month-day-format`, `element-dt-month-day-format`, `element-dt-time-format` → `dt-stamp-dt9`, `dt-stamp-dtd`, `dt-stamp-dt4`, other `element-dt-*` → `dt-*`, `glossary-element-dt-days-of-week` → `glossary-dt-days-of-week`
+- `kaye-engine` pin → `v14.0.0`; affordance sidecars meaning "no tool" renamed `Fallback` → `Lack`
+- `sweep-email-inbox` categories: strict priority order (Admin 4, Career 5, Entertainment 6, Newsletter 7, Receipt 8); marketing mail goes to Commercial, banking to Admin, Newsletter limited to informational digests
+- `secretary` node headings: Title Case for skills, lowercase for the rest
+
+> [!WARNING]
+> Requires `kaye-engine` `v14.0.0`: upgrade it together with this release
+
+### Removed
+
+- chat directive `n` (next) & `Directive` section
+- `agent-chat-directive-abbr` glossary, replaced by `agent-chat-encircled-letter-command-abbr`
+
+> [!WARNING]
+> Breaking: switch references to the new glossary name; node `Directive` gone, list now under `Alphabetical Sequence Numbering in Chat`
+
+- node `Date and Time Format` under `Elements`
+
+> [!WARNING]
+> Breaking: switch `element-dt-*` references to `dt-*` (the 3 date & time formats to `dt-stamp-dt9`, `dt-stamp-dtd`, `dt-stamp-dt4`), and `#date-and-time-format` links to `#date-and-time`; no aliases
+
+### Fixed
+
+- `secretary` reports: 1 info field per line
+- `recap-today`, `recap-yesterday`, `ready-land-feature`, `submit-pr`: stray tool sections of other clients no longer printed
 
 ### Security
 
@@ -587,7 +650,8 @@
 - tests: skill export as folders & zips, standalone setup, third-consumer registration, privacy scan, skill invocations resolve, doc links resolve
 - docs: README, AGENTS, CONTEXT, blueprint, glossary, corpus registration & boundary documents
 
-[unreleased]: https://github.com/kami-lel/kaye-library/compare/v1.6.4...dev
+[unreleased]: https://github.com/kami-lel/kaye-library/compare/v2.0.0...dev
+[2.0.0]: https://github.com/kami-lel/kaye-library/compare/v1.6.4...v2.0.0
 [1.6.4]: https://github.com/kami-lel/kaye-library/compare/v1.6.3...v1.6.4
 [1.6.3]: https://github.com/kami-lel/kaye-library/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/kami-lel/kaye-library/compare/v1.6.1...v1.6.2

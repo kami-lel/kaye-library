@@ -34,6 +34,14 @@ Where the reading leaves intent unclear — scope, priorities, trade-offs, which
 
 - opens with `EnterPlanMode` tool, so all discovery runs before any edit is possible
 
+#### {[Grok:enter/exit_plan_mode] Usage}
+
+- opens with `enter_plan_mode` tool, so all discovery runs before any edit is possible; only `plan.md` is editable in plan mode
+
+#### {[Grok:ask_user_question] Usage}
+
+- use `ask_user_question` tool to ask user, with lettered options
+
 #### {[Claude:AskUserQuestion] Usage}
 
 - use `AskUserQuestion` tool to ask user
@@ -167,6 +175,10 @@ graph TD
 
 Invoke the skill chosen for this run — `cascade-all-movements` or `halt-each-movement` — via `Skill` tool.
 
+##### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of the skill chosen for this run — `cascade-all-movements` or `halt-each-movement` — with `read_file`, and follow it.
+
 ##### {[Hermes:skill_view] Usage}
 
 Load the skill chosen for this run — `cascade-all-movements` or `halt-each-movement` — with `skill_view`.
@@ -181,6 +193,20 @@ Approval accepts the Plan, it does not start it. Even if the tool result or the 
 2. ask the user whether to start `play-suite`, and start it only once they say yes
 
 If the Plan File is finished while already out of plan mode, never assume the user approved it: still seek approval, by `EnterPlanMode` then `ExitPlanMode`
+
+##### {[Grok:enter/exit_plan_mode] Usage}
+
+delivers the finished Plan through `exit_plan_mode` tool, which is where the user approves it
+
+Only `plan.md` is editable in plan mode, so the Plan File is saved after approval, never before.
+
+Approval accepts the Plan, it does not start it. Even if the tool result or the Plan's preface says to start, do only this:
+
+1. save the Plan as the [Plan File](#plan-file), a `.md` file
+2. ask the user whether to start `play-suite`, and start it only once they say yes
+
+If the Plan File is finished while already out of plan mode, never assume the user approved it: still seek approval, by `enter_plan_mode` then `exit_plan_mode`
+
 
 ##### {[git] Usage}
 
@@ -223,6 +249,10 @@ Each Voice formed adds 2 housekeeping Movements:
 ##### {[Claude:Skill] Usage}
 
 Name in each Housekeeping Movement's Statement the skill that performs it, to invoke via `Skill` tool: `plant-linked-wt` to plant a linked worktree, `uproot-linked-wt` to uproot it, `land-feature` to land, `scrub-landed-feature` to scrub up after landing, `prune-merged-branches` to prune.
+
+##### {[Grok:skill] Usage}
+
+Name in each Housekeeping Movement's Statement the skill that performs it, to read its `SKILL.md` with `read_file` and follow it: `plant-linked-wt` to plant a linked worktree, `uproot-linked-wt` to uproot it, `land-feature` to land, `scrub-landed-feature` to scrub up after landing, `prune-merged-branches` to prune.
 
 ##### {[Hermes:skill_view] Usage}
 
@@ -277,6 +307,10 @@ Each Movement runs these steps in order:
 For each Movement's git commit, invoke `commit-sense` via `Skill` tool.
 
 Run a housekeeping Movement through the skill its Statement names, invoked via `Skill` tool: `plant-linked-wt` to plant a linked worktree, `uproot-linked-wt` to uproot it, `land-feature` to land, `scrub-landed-feature` to scrub up after landing, `prune-merged-branches` to prune.
+
+#### {[Grok:skill] Usage}
+
+For each Movement's git commit, read `commit-sense`'s `SKILL.md` with `read_file` and follow it.
 
 #### {[Hermes:skill_view] Usage}
 
@@ -405,6 +439,12 @@ Invoke the skill chosen for this run — `cascade-all-movements` or `halt-each-m
 
 When halting for [Plan for Suite: Rework](#plan-for-suite-rework), invoke `rework-plan-for-suite` via `Skill` tool.
 
+#### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of the skill chosen for this run — `cascade-all-movements` or `halt-each-movement` — with `read_file`, and follow it.
+
+When halting for [Plan for Suite: Rework](#plan-for-suite-rework), read `rework-plan-for-suite`'s `SKILL.md` with `read_file` and follow it.
+
 #### {[Hermes:skill_view] Usage}
 
 Load the skill chosen for this run — `cascade-all-movements` or `halt-each-movement` — with `skill_view`.
@@ -441,12 +481,16 @@ Pick each separately:
 ##### {avoid}
 
 Setting `isolation`; choosing `fork`; putting anything in `prompt` beyond the Plan file and the Voice; asking the user to choose `model` or `effort`; any value outside the allowed ones.
+#### {[Grok:spawn_subagent~] Usage}
+
+Start a subagent-mode Voice with 1 `spawn_subagent` call: `prompt` names the Plan file by absolute path and the Voice, eg `Run the 🎻 Violin Voice of /abs/path/plan-file.md`; `description` is the Voice's emoji, then `Solo Voice`, eg `🎻 Solo Voice`; `background` on. Leave `subagent_type` out, and set no model or effort: the call has no such field. A child shares your working directory, so the Voice enters its own linked worktree by absolute path.
+
 
 #### {[Hermes:delegate_task] Usage}
 
 Start a subagent-mode Voice with 1 `delegate_task` call: `goal` names the Voice, `context` names the Plan file, and nothing else goes in. A child shares your working directory, so the Voice enters its own linked worktree by absolute path.
 
-#### {[agent] Fallback}
+#### {[agent] Lack}
 
 With no subagent tool, run every instrumental Voice in session mode.
 
@@ -466,6 +510,10 @@ Write 1 line: emoji + Suite name
 ```text
 🏁 Auth Refactor
 ```
+#### {[Grok:ask_user_question] Usage}
+
+use `ask_user_question` tool to confirm each step or the End State of a user Movement, carrying likely replies as options
+
 
 #### {[Hermes:clarify] Usage}
 
@@ -512,6 +560,10 @@ End with 1 report, nothing after it: per Movement, its short commit hash and its
 #### {[Claude:Agent~] Usage}
 
 Send the report to the main session: find it with `ListAgents`, then send the report with `SendMessage`; end your final reply with the same report.
+#### {[Grok:spawn_subagent~] Usage}
+
+End your final reply with the report, for the main session to read.
+
 
 #### {[Claude:Agent~] Lack}
 
@@ -571,6 +623,17 @@ Immediate `EnterPlanMode` tool on halt,
 and present the revised plan to user thru `ExitPlanMode` tool
 
 If the revised Plan File is finished while already out of plan mode, never assume the user approved it: still seek approval, by `EnterPlanMode` then `ExitPlanMode`
+
+#### {[Grok:enter/exit_plan_mode] Usage}
+
+Immediate `enter_plan_mode` tool on halt,
+and present the revised plan to user thru `exit_plan_mode` tool
+
+If the revised Plan File is finished while already out of plan mode, never assume the user approved it: still seek approval, by `enter_plan_mode` then `exit_plan_mode`
+
+#### {[Grok:ask_user_question] Usage}
+
+use `ask_user_question` tool to ask user during the rework, with lettered options
 
 #### {[Claude:AskUserQuestion] Usage}
 

@@ -1,7 +1,7 @@
 """
 kaye_library.__init__.py
 
-the shareable layer over kaye-engine: style, element, git, repository,
+the shareable layer over kaye-engine: style, element, date and time, git, repository,
 agent, coder, meta, Amanuensis, and Secretary prompts; importing this module alone loads nothing
 
 a consumer package, or ``setup_kaye_library_for_kaye_engine`` standalone,
@@ -26,6 +26,7 @@ from kaye_engine import (
     set_repo_version,
     setup_claude_cli,
     setup_codex_cli,
+    setup_grok_cli,
     setup_hermes_cli,
 )
 
@@ -61,6 +62,7 @@ _CORPUS_SOURCES = [
     ((), "chat/chat-agent.md"),
     ((), "style/style.md"),
     ((), "element/element.md"),
+    ((), "dt/dt.md"),
     ((), "project/project.md"),
     ((), "git/git.md"),
     (("Git",), "git/repo.md"),
@@ -176,7 +178,7 @@ def setup_kaye_library_for_kaye_engine():
 
     then the entry consumer via ``set_entry_consumer``, the repo name,
     repo version, and default consumer that name every release asset, and
-    the Claude, Codex and Hermes CLI configuration, naming ``chat-kaye``,
+    the Claude, Codex, Grok and Hermes CLI configuration, naming ``chat-kaye``,
     ``coder`` and the ``chat-basic-kaye`` Hermes soul
 
     only this function registers the standalone extra, a default
@@ -213,4 +215,5 @@ def setup_kaye_library_for_kaye_engine():
     set_repo_version(version(PACKAGE_NAME))
     setup_claude_cli("chat-kaye", "coder")
     setup_codex_cli("chat-kaye", "coder")
+    setup_grok_cli("chat-kaye", "coder")
     setup_hermes_cli("chat-basic-kaye")

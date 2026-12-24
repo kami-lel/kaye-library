@@ -58,3 +58,6 @@ def register_secretary_abbr_glossaries():
         is_sorted=True,
         is_dyn_substitution=True,
     )
+    register_abbr_glossary(
+        "tally-category-abbr", False, is_dyn_substitution=True
+    )

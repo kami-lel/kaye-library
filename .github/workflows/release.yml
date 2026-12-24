@@ -63,7 +63,7 @@ jobs:
           cd marketplace-repo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A .claude-plugin .agents plugins
+          git add -A .claude-plugin .agents .grok-plugin .cursor-plugin plugins
           if git diff --cached --quiet; then
             echo "marketplace unchanged"
             exit 0

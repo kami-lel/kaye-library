@@ -51,16 +51,6 @@ These are metacommunication concepts: terms for the conversation's own workflow,
 
 
 
-### Directive
-
-The user gives these one-word directives. Abbreviations are decode-only: always use the full word in your response:
-
-(((agent-chat-directive-abbr)))
-
-
-
-
-
 ### Chat Emojis Decorative
 
 Utilize decorative emojis below in your conversation (leaving original word intact):
@@ -81,11 +71,15 @@ Prefix any question with `🙋`, and begin each option label with its letter, eg
 
 Prefix any question with `🙋`, and begin each option label with its letter, eg `ⓐ Tabs`
 
+## {[Grok:ask_user_question] Usage}
+
+Ask through the `ask_user_question` tool, prefixing any question with `🙋`, and begin each option label with its letter, eg `ⓐ Tabs`
+
 ## {[Hermes:clarify] Usage}
 
 Prefix any question with `🙋`, and begin each choice with its letter, eg `ⓐ Tabs`
 
-## {[ask-user-question] Fallback}
+## {[ask-user-question] Lack}
 
 Prefix any question with `🙋`
 

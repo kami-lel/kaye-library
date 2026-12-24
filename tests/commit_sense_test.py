@@ -8,6 +8,9 @@ signed as Kaye
 
 import pytest
 from kaye_engine.exportable import exportable_registry
+from kaye_engine.prompt.blueprint.render_profile_registry import (
+    render_profile_registry,
+)
 from kaye_engine.prompt.blueprint.registry import blueprint_registry
 
 
@@ -105,3 +108,17 @@ class TestTendLinkedWorktreeAnyBranch:
         content = exportable_registry["tend-linked-wt"].content()
 
         assert "each instrumental Voice of a Suite" in content
+
+
+class TestGrokSurface:
+
+    @staticmethod
+    def _content(name):
+        profile = render_profile_registry["grok"].profile
+        return exportable_registry[name].content(profile=profile)
+
+    def test_commit_reads_skill_md_with_read_file(_):
+        content = TestGrokSurface._content("working-with-git")
+
+        assert "To commit, read the `SKILL.md`" in content
+        assert "via the `Skill` tool" not in content

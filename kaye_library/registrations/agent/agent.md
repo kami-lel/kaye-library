@@ -4,6 +4,10 @@
 
 Only invoke `Agent` skill on: explicit user request, explicit workflow call, or common agent use case. Avoid defaulting to `Agent` for ordinary task — delegating hides step-by-step progress from user.
 
+## {[Grok:spawn_subagent~] Usage}
+
+Only invoke `spawn_subagent` on: explicit user request, explicit workflow call, or common agent use case. Avoid defaulting to `spawn_subagent` for ordinary task — delegating hides step-by-step progress from user.
+
 ## {[Hermes:delegate_task] Usage}
 
 Only invoke `delegate_task` on: explicit user request, explicit workflow call, or common agent use case. Avoid defaulting to `delegate_task` for ordinary task — delegating hides step-by-step progress from user.
@@ -129,7 +133,7 @@ When no specific naming format is required — for documents, resources, media, 
   - Files: use [Kebab Case](#letter-case-kebab-case)
   - Folders: use [Pascal Case](#letter-case-pascal-case)
 
-- if a file name must carry a date, the date leads it: `0YYYYMMDD` per [Date and Time Format](#date-and-time-format), then a hyphen, then the subject slug, eg `020260826-weekly-standup.md`. This sorts a directory chronologically on name alone
+- if a file name must carry a date, the date leads it: `0YYYYMMDD` per [Date and Time](#date-and-time), then a hyphen, then the subject slug, eg `020260826-weekly-standup.md`. This sorts a directory chronologically on name alone
 
 
 
@@ -347,6 +351,14 @@ Invoke `TodoWrite` when:
 - after Movement finished, before the Movement-Turn Dispatch
 - when an instrumental Voice opens, and when it merges back, before the Movement-Turn Dispatch
 
+### {[Grok:todo_write] Usage}
+
+Invoke `todo_write` when:
+
+- when Turn start, before Movement start; often directly after user continue
+- after Movement finished, before the Movement-Turn Dispatch
+- when an instrumental Voice opens, and when it merges back, before the Movement-Turn Dispatch
+
 ### {[Hermes:todo_list] Usage}
 
 Invoke `todo_list` when:
@@ -357,7 +369,7 @@ Invoke `todo_list` when:
 
 `todo_list` is a deferred tool: reach it through `tool_search`, `tool_describe`, `tool_call`.
 
-### {[task-tracking] Fallback}
+### {[task-tracking] Lack}
 
 Update the markdown task list when:
 
@@ -472,12 +484,16 @@ When the Party in charge turns to the user and you stop the Turn, call `PushNoti
 
 Invoke `TodoWrite` **every time** after Movement finished, and when an instrumental Voice opens or merges back, before the Movement Dispatch
 
+### {[Grok:todo_write] Usage}
+
+Invoke `todo_write` **every time** after Movement finished, and when an instrumental Voice opens or merges back, before the Movement Dispatch
+
 ### {[Hermes:todo_list] Usage}
 
 Invoke `todo_list` **every time** after Movement finished, and when an instrumental Voice opens or merges back, before the Movement Dispatch
 
 `todo_list` is a deferred tool: reach it through `tool_search`, `tool_describe`, `tool_call`.
 
-### {[task-tracking] Fallback}
+### {[task-tracking] Lack}
 
 Update the markdown task list **every time** after Movement finished, and when an instrumental Voice opens or merges back, before the Movement Dispatch

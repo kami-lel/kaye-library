@@ -40,7 +40,9 @@ Single letters you can type in chat instead of whole sentences:
 | Type | Means | Does |
 |---|---|---|
 | `c` | continue | resume the run; under halt, opens the next Movement |
-| `n` | next | move on to the next one: the next Movement or the next item |
+| `a` | all | take every choice listed |
+| `y` | yes | approve or confirm |
+| `n` | no | decline |
 | `g` | git commit | commit **only the changes made in this conversation**, through `/commit-sense`; changes Kaye did not make are left alone, and it asks when unsure |
 | `gi` | git commit indexed | commit **only what is already indexed**, changes Kaye does not know about included; the workspace is untouched |
 | `ig` | index all, commit | index **every** workspace change, unknown ones included, then commit |
@@ -342,7 +344,7 @@ Partway through Movement 3, reality stops matching the plan. Kaye halts instead 
 
 #### Merge a Voice Back
 
-The Violin Voice reports done. Kaye merges its branch back, removes its worktree, and marks it 🎌. Merging a Voice back halts like any Movement's close; `n` goes on to the next one.
+The Violin Voice reports done. Kaye merges its branch back, removes its worktree, and marks it 🎌. Merging a Voice back halts like any Movement's close; `c` goes on to the next one.
 
 > Kaye: 🎌 Violin Filter Tests Merged Back\
 > 🧭 🧩3.1 Add the Suggestions Endpoint

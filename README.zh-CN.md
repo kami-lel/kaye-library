@@ -19,11 +19,11 @@
 - 🎯 **自动触发**：说一句“提交一下”或“写个 README”，对应的技能就会自己上场
 - 🧩 **方便扩展**：在它之上叠加你自己的包，想覆盖哪个技能就覆盖哪个，其余照常可用，详见 [Consumer 文档](https://github.com/kami-lel/kaye-engine/blob/dev/docs/consumer-doc.md)
 - 🔒 **隐私优先**：所有提示词都不含**个人数据**，每次改动都会跑隐私测试，扫描全部发布文件
-- 📦 **多端通用**：Claude Code、Claude Desktop、Codex 插件，插件市场，Agent Skills 文件夹，可直接上传的 `.zip`，连 Continue 规则、Hermes 和 Open WebUI 也支持
+- 📦 **多端通用**：Claude Code、Claude Desktop、Codex、Grok 插件，插件市场，Agent Skills 文件夹，可直接上传的 `.zip`，连 Continue 规则、Hermes 和 Open WebUI 也支持
 
 ## 🗂️ 包含内容
 
-140+ 个技能，共 11 组：
+140+ 个技能，共 12 组：
 
 | | 分组 | Kaye 能学到什么 |
 |---|---|---|
@@ -36,7 +36,8 @@
 | 🎮 | Unity 引擎 | Unity 6 C# 命名、Inspector 字段、输入、对象激活、数值调优、资源摆放 |
 | 🪄 | 元提示词 | 写 LLM 系统提示词和技能描述 |
 | 🎨 | 风格 | Markdown、标题间距、各类大小写命名、精简文风、文字润色 |
-| 🧱 | 基础元素 | 日期时间格式、计量单位、TODO 类标签、国际音标 |
+| 🧱 | 基础元素 | 计量单位、TODO 类标签、国际音标 |
+| 📅 | 日期与时间 | 日期时间格式、Watch Day、Watch Week |
 | 📖 | 术语表 | 计量单位、星期、语言代码、编程缩写 |
 
 #### 🌟 先从这些首选开始
@@ -60,7 +61,7 @@
 - `/draft-email`：🗓️ 邮件只写你交代的内容，绝不自作主张，想改几遍改几遍
 - `/u3d-naming`：🎮 终结 `Hero_final2` 式的命名混乱：Unity 里的类、资源、文件夹和 GameObject 全按同一套规则命名
 - `/minutes-clerk`：🖋️ 会议纪要记下每项决议和待办，一路跟进到落实为止
-- `/element-dt-watch-day`：🧱 按 30 小时制计算的“一天”：过了午夜还算今天，夜猫子专用
+- `/dt-watch-day`：📅 按 30 小时制计算的“一天”：过了午夜还算今天，夜猫子专用
 - `/resolve-merge-conflict`：🐙 合并卡住了？帮你理清冲突：每个冲突块都兼顾双方的改动，并把冲突标记清理干净
 - `/write-llm-prompt`：🪄 把含糊的系统提示词改成真正好用的版本：起草、打分、打磨一条龙
 
@@ -77,6 +78,13 @@
 ### 在 OpenAI Codex 中使用
 
 在用 Codex？[看看怎么安装 kaye-library](docs/codex-usage-doc.zh-CN.md)。
+
+### 在 xAI Grok 中使用
+
+> [!WARNING]
+> Grok 支持尚未在真实的 Grok 客户端里经过充分测试，部分步骤可能和实际情况对不上。
+
+在用 Grok？[看看怎么在终端或 Agents Window 里安装 kaye-library](docs/grok-usage-doc.zh-CN.md)。
 
 ### 📦 用 pip 安装
 

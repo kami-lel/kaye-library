@@ -2,12 +2,24 @@
   "Admin": {
     "abbrs": {
       "🏦": {
-        "priority": 5,
-        "remark": "Administration: government correspondence, visa/immigration, tax filings, legal notices, and banking; medical and insurance matters; school enrollment and tuition; and company HR, payroll, and benefits",
+        "priority": 4,
+        "remark": "Administration: government correspondence, visa/immigration, tax filings, legal notices, and banking and finance: accounts, statements, transfers, cards, loans, and payment notices; medical and insurance matters; school enrollment and tuition; and company HR, payroll, and benefits",
         "tags": [
           "emoji",
           "secretary-email-category",
           "secretary-gtd-project"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "all": {
+    "abbrs": {
+      "ⓐ": {
+        "priority": 6,
+        "tags": [
+          "agent-chat-encircled-letter-command-abbr",
+          "single_character"
         ],
         "wrap": "symbol"
       }
@@ -55,7 +67,7 @@
     "abbrs": {
       "💼": {
         "priority": 2,
-        "remark": "work matters at the user's own workplace: in-team information, vendor and client dealings, invoicing and billing, contracts and partnerships, and project and deal coordination",
+        "remark": "work matters at the user's own workplace: in-team information, vendor and client dealings and their invoices, contracts and partnerships, and project and deal coordination",
         "tags": [
           "emoji",
           "secretary-calendar-name",
@@ -103,6 +115,68 @@
       }
     }
   },
+  "Central European Summer Time": {
+    "abbrs": {
+      "CEST": {
+        "priority": 1,
+        "remark": "UTC+2, Rome",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Central European Time": {
+    "abbrs": {
+      "CET": {
+        "priority": 1,
+        "remark": "UTC+1, Rome",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "circle button": {
+    "abbrs": {
+      "○": {
+        "priority": 6,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "create button": {
+    "abbrs": {
+      "🗤": {
+        "priority": 22,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "cross button": {
+    "abbrs": {
+      "✕": {
+        "priority": 5,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
   "CSS": {
     "abbrs": {
       "css": {
@@ -118,7 +192,7 @@
   "Career": {
     "abbrs": {
       "🪜": {
-        "priority": 4,
+        "priority": 5,
         "remark": "job search and professional advancement: applications, recruiter outreach, interviews, offers, and job market activity",
         "tags": [
           "emoji",
@@ -134,7 +208,7 @@
     "abbrs": {
       "🛒": {
         "priority": 10,
-        "remark": "unsolicited sales and marketing from businesses: offers, ads, and cold outreach",
+        "remark": "anything a business sends to sell, promote, or market, even from a subscribed list or in newsletter form: sales, discounts, coupons, promotional campaigns, product launches and announcements, brand and store updates, ads, back-in-stock and abandoned-cart nudges, and cold outreach",
         "tags": [
           "emoji",
           "secretary-email-category"
@@ -149,6 +223,32 @@
         "priority": 5,
         "tags": [
           "natural-language-codes"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Eastern Daylight Time": {
+    "abbrs": {
+      "EDT": {
+        "priority": 1,
+        "remark": "UTC-4, Boston",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Eastern Standard Time": {
+    "abbrs": {
+      "EST": {
+        "priority": 1,
+        "remark": "UTC-5, Boston",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
         ],
         "wrap": "word"
       }
@@ -196,7 +296,7 @@
   "Entertainment": {
     "abbrs": {
       "🎬": {
-        "priority": 8,
+        "priority": 6,
         "remark": "leisure and recreation consumed or attended for enjoyment, not tied to a specific relationship; example: a concert, a movie screening, a board game night",
         "tags": [
           "emoji",
@@ -225,7 +325,7 @@
       "R": {
         "priority": 5,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -252,6 +352,33 @@
         "tags": [
           "letters_only",
           "u3d-identifier"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Hong Kong Time": {
+    "abbrs": {
+      "HKT": {
+        "priority": 1,
+        "remark": "UTC+8, Hong Kong",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "hour to minute `hh:mm`, the hour padded to two digits": {
+    "abbrs": {
+      "DT4": {
+        "priority": 6,
+        "remark": "`04:06`; compact: `0406`; range: `04:06~45`, `04:06~09:30`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr",
+          "dt-stamp-dt4-abbr"
         ],
         "wrap": "word"
       }
@@ -337,6 +464,19 @@
       }
     }
   },
+  "Japan Standard Time": {
+    "abbrs": {
+      "JST": {
+        "priority": 1,
+        "remark": "UTC+9, Tokyo",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
   "JavaScript": {
     "abbrs": {
       "js": {
@@ -373,6 +513,41 @@
       }
     }
   },
+  "left extra button/back paddle; LB for DualSense": {
+    "abbrs": {
+      "ᴸ4": {
+        "priority": 24,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "left extra buttons/back paddles": {
+    "abbrs": {
+      "ᴸ5,~": {
+        "priority": 25,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "left fn button": {
+    "abbrs": {
+      "ᴸFn": {
+        "priority": 28,
+        "tags": [
+          "amanuensis-config-keybinding-controller"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
   "Material": {
     "abbrs": {
       "Mat": {
@@ -391,7 +566,7 @@
         "priority": 1,
         "remark": "1st letter, 1st workday",
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -406,6 +581,20 @@
         "tags": [
           "letters_only",
           "u3d-identifier"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "month to day `MM-dd` when the date carries no year, no compact variant": {
+    "abbrs": {
+      "DTD": {
+        "priority": 7,
+        "remark": "`01-16`; day of week: `H 01-16`, `H 12-31`; range: `01-16~20`, `01-16~02-03`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr",
+          "dt-stamp-dtd-abbr"
         ],
         "wrap": "word"
       }
@@ -427,7 +616,7 @@
   "Newsletter": {
     "abbrs": {
       "📬": {
-        "priority": 6,
+        "priority": 7,
         "tags": [
           "emoji",
           "secretary-email-category"
@@ -435,7 +624,19 @@
         "wrap": "symbol"
       }
     },
-    "remark": "recurring subscriptions and digests: mailing lists, blog updates, product announcements, promotional campaigns, and event or entertainment listings"
+    "remark": "recurring informational digests the user subscribed to: mailing lists, blog and news updates, and event or entertainment listings"
+  },
+  "no": {
+    "abbrs": {
+      "ⓝ": {
+        "priority": 6,
+        "tags": [
+          "agent-chat-encircled-letter-command-abbr",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
   },
   "Optional": {
     "abbrs": {
@@ -447,6 +648,32 @@
           "secretary-calendar-name"
         ],
         "wrap": "symbol"
+      }
+    }
+  },
+  "Pacific Daylight Time": {
+    "abbrs": {
+      "PDT": {
+        "priority": 1,
+        "remark": "UTC-7, Santa Cruz",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Pacific Standard Time": {
+    "abbrs": {
+      "PST": {
+        "priority": 1,
+        "remark": "UTC-8, Santa Cruz",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
       }
     }
   },
@@ -544,11 +771,46 @@
   "Receipt": {
     "abbrs": {
       "🛍️": {
-        "priority": 7,
+        "priority": 8,
         "remark": "merchant correspondence about a specific purchase: store and online order receipts, invoices paid as a customer, purchase confirmations, and shipping and delivery updates",
         "tags": [
           "emoji",
           "secretary-email-category"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "right extra button/back paddle; RB for DualSense": {
+    "abbrs": {
+      "ᴿ4": {
+        "priority": 26,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "right extra buttons/back paddles": {
+    "abbrs": {
+      "ᴿ5,~": {
+        "priority": 27,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "right fn button": {
+    "abbrs": {
+      "ᴿFn": {
+        "priority": 29,
+        "tags": [
+          "amanuensis-config-keybinding-controller"
         ],
         "wrap": "symbol"
       }
@@ -583,7 +845,7 @@
       "S": {
         "priority": 5,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -603,12 +865,24 @@
       }
     }
   },
+  "square button": {
+    "abbrs": {
+      "□": {
+        "priority": 7,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
   "Sunday": {
     "abbrs": {
       "U": {
         "priority": 7,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -621,11 +895,35 @@
       "H": {
         "priority": 4,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
         "wrap": "word"
+      }
+    }
+  },
+  "touchpad": {
+    "abbrs": {
+      "▭": {
+        "priority": 23,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
+  "triangle button": {
+    "abbrs": {
+      "△": {
+        "priority": 8,
+        "tags": [
+          "amanuensis-config-keybinding-controller",
+          "single_character"
+        ],
+        "wrap": "symbol"
       }
     }
   },
@@ -635,7 +933,7 @@
         "priority": 2,
         "remark": "in Dienstag",
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -755,7 +1053,7 @@
       "E": {
         "priority": 3,
         "tags": [
-          "element-dt-days-of-week",
+          "dt-days-of-week",
           "letters_only",
           "single_character"
         ],
@@ -1392,14 +1690,13 @@
   },
   "continue": {
     "abbrs": {
-      "c": {
+      "ⓒ": {
         "priority": 6,
         "tags": [
-          "letters_only",
-          "agent-chat-directive-abbr",
+          "agent-chat-encircled-letter-command-abbr",
           "single_character"
         ],
-        "wrap": "word"
+        "wrap": "symbol"
       },
       "🥁": {
         "priority": 1,
@@ -1464,7 +1761,7 @@
   "d-pad": {
     "abbrs": {
       "✚": {
-        "priority": 11,
+        "priority": 19,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -1476,7 +1773,7 @@
   "d-pad down": {
     "abbrs": {
       "▼": {
-        "priority": 15,
+        "priority": 16,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -1488,7 +1785,7 @@
   "d-pad left": {
     "abbrs": {
       "◀": {
-        "priority": 14,
+        "priority": 17,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -1500,7 +1797,7 @@
   "d-pad right": {
     "abbrs": {
       "▶": {
-        "priority": 13,
+        "priority": 18,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -1512,7 +1809,7 @@
   "d-pad up": {
     "abbrs": {
       "▲": {
-        "priority": 12,
+        "priority": 15,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -2189,6 +2486,19 @@
       }
     }
   },
+  "Greenwich Mean Time": {
+    "abbrs": {
+      "GMT": {
+        "priority": 1,
+        "remark": "UTC+0, London",
+        "tags": [
+          "dt-timezone-abbr",
+          "letters_only"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
   "guitar": {
     "abbrs": {
       "🎸": {
@@ -2533,7 +2843,7 @@
   "left arrow": {
     "abbrs": {
       "⮜": {
-        "priority": 18,
+        "priority": 17,
         "tags": [
           "amanuensis-config-keybinding-keyboards",
           "single_character"
@@ -2542,10 +2852,10 @@
       }
     }
   },
-  "left bumper": {
+  "left bumper; L1": {
     "abbrs": {
-      "🄻": {
-        "priority": 5,
+      "ᴸ🄱": {
+        "priority": 9,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -2569,7 +2879,7 @@
   "left stick": {
     "abbrs": {
       "Ⓛ": {
-        "priority": 9,
+        "priority": 13,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -2578,10 +2888,10 @@
       }
     }
   },
-  "left trigger": {
+  "left trigger; L2": {
     "abbrs": {
-      "🅻": {
-        "priority": 7,
+      "ᴸ🅃": {
+        "priority": 11,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -2727,7 +3037,7 @@
   "menu button": {
     "abbrs": {
       "☰": {
-        "priority": 17,
+        "priority": 20,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -2933,15 +3243,6 @@
   },
   "next": {
     "abbrs": {
-      "n": {
-        "priority": 6,
-        "tags": [
-          "letters_only",
-          "agent-chat-directive-abbr",
-          "single_character"
-        ],
-        "wrap": "word"
-      },
       "🧭": {
         "priority": 21,
         "remark": "what is planned, or likely, for the next Round",
@@ -3516,7 +3817,7 @@
   "right arrow": {
     "abbrs": {
       "⮞": {
-        "priority": 17,
+        "priority": 18,
         "tags": [
           "amanuensis-config-keybinding-keyboards",
           "single_character"
@@ -3525,10 +3826,10 @@
       }
     }
   },
-  "right bumper": {
+  "right bumper; R1": {
     "abbrs": {
-      "🅁": {
-        "priority": 6,
+      "ᴿ🄱": {
+        "priority": 10,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -3552,7 +3853,7 @@
   "right stick": {
     "abbrs": {
       "Ⓡ": {
-        "priority": 10,
+        "priority": 14,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -3561,10 +3862,10 @@
       }
     }
   },
-  "right trigger": {
+  "right trigger; R2": {
     "abbrs": {
-      "🆁": {
-        "priority": 8,
+      "ᴿ🅃": {
+        "priority": 12,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -3804,7 +4105,7 @@
         "remark": "a 24-hour span, running 06:00 to 06:00 the next natural day; consecutive strict Watch Days tile without gap or overlap, so every instant belongs to exactly one",
         "tags": [
           "letters_only",
-          "element-dt-watch-day-abbr"
+          "dt-watch-day-abbr"
         ],
         "wrap": "word"
       }
@@ -4178,21 +4479,20 @@
   },
   "verify (user's work)": {
     "abbrs": {
-      "v": {
+      "ⓥ": {
         "priority": 6,
         "tags": [
-          "letters_only",
-          "agent-chat-directive-abbr",
+          "agent-chat-encircled-letter-command-abbr",
           "single_character"
         ],
-        "wrap": "word"
+        "wrap": "symbol"
       }
     }
   },
   "view button": {
     "abbrs": {
       "⧉": {
-        "priority": 16,
+        "priority": 21,
         "tags": [
           "amanuensis-config-keybinding-controller",
           "single_character"
@@ -4270,7 +4570,7 @@
         "remark": "a 30-hour span, running 00:00 to 06:00 the next natural day; consecutive Watch Days overlap across 00:00~06:00, so a task logged at 03:00 belongs to both this Watch Day and the one before it",
         "tags": [
           "letters_only",
-          "element-dt-watch-day-abbr"
+          "dt-watch-day-abbr"
         ],
         "wrap": "word"
       }
@@ -4283,7 +4583,7 @@
         "remark": "forward range from today through the close of a terminal Sunday",
         "tags": [
           "letters_only",
-          "element-dt-watch-week-abbr"
+          "dt-watch-week-abbr"
         ],
         "wrap": "word"
       }
@@ -4450,6 +4750,84 @@
       }
     }
   },
+  "year to day `yyyyy-MM-dd`, the year padded to five digits": {
+    "abbrs": {
+      "DT9": {
+        "priority": 4,
+        "remark": "`02020-04-24`; compact: `020200424`; day of week: `R 02020-04-24`; range: `02020-04-24~25`, `02020-04-24~05-02`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr",
+          "dt-stamp-dt9-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "year to millisecond": {
+    "abbrs": {
+      "DT18": {
+        "priority": 1,
+        "remark": "`02020-04-24 04:06:09.030`; compact: `020200424040609030`; day of week: `R 02020-04-24 04:06:09.030`; range: `02020-04-24 04:06:09.030~11.500`, `02020-04-24 04:06:09.030~07:11.500`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "year to minute": {
+    "abbrs": {
+      "DT13": {
+        "priority": 3,
+        "remark": "`02020-04-24 04:06`; compact: `0202004240406`; day of week: `R 02020-04-24 04:06`; range: `02020-04-24 04:06~09`, `02020-04-24 04:06~09:30`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "year to month": {
+    "abbrs": {
+      "DT7": {
+        "priority": 5,
+        "remark": "`02020-04`; compact: `0202004`; range: `02020-04~06`, `02020-04~02021-01`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "year to second": {
+    "abbrs": {
+      "DT15": {
+        "priority": 2,
+        "remark": "`02020-04-24 04:06:09`; compact: `020200424040609`; day of week: `R 02020-04-24 04:06:09`; range: `02020-04-24 04:06:09~35`, `02020-04-24 04:06:09~07:35`",
+        "tags": [
+          "ascii_only",
+          "dt-stamp-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "yes": {
+    "abbrs": {
+      "ⓨ": {
+        "priority": 6,
+        "tags": [
+          "agent-chat-encircled-letter-command-abbr",
+          "single_character"
+        ],
+        "wrap": "symbol"
+      }
+    }
+  },
   "yes;true": {
     "abbrs": {
       "T": {
@@ -4511,6 +4889,411 @@
         "priority": 5,
         "tags": [
           "natural-language-codes"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Salary": {
+    "abbrs": {
+      "A": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Balance": {
+    "abbrs": {
+      "B": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Account transfer": {
+    "abbrs": {
+      "BT": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Investment principal": {
+    "abbrs": {
+      "BI": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Currency exchange": {
+    "abbrs": {
+      "BC": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Yearly carryover": {
+    "abbrs": {
+      "BR": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Clothing": {
+    "abbrs": {
+      "C": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Dining": {
+    "abbrs": {
+      "D": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Coffee/bar": {
+    "abbrs": {
+      "DB": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Electronics/Device": {
+    "abbrs": {
+      "E": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Gift": {
+    "abbrs": {
+      "F": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Offering/church": {
+    "abbrs": {
+      "FO": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Grocery": {
+    "abbrs": {
+      "G": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Alcohol, coffee, beverages": {
+    "abbrs": {
+      "GB": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Housing": {
+    "abbrs": {
+      "H": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Investment/Finance": {
+    "abbrs": {
+      "I": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Profit": {
+    "abbrs": {
+      "IP": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Fee": {
+    "abbrs": {
+      "IF": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Medical/Insurance": {
+    "abbrs": {
+      "M": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Education/tuition": {
+    "abbrs": {
+      "N": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Online": {
+    "abbrs": {
+      "O": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Online Game": {
+    "abbrs": {
+      "OG": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Personal": {
+    "abbrs": {
+      "P": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Recreation": {
+    "abbrs": {
+      "R": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Event": {
+    "abbrs": {
+      "RE": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Supplies": {
+    "abbrs": {
+      "S": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Transportation": {
+    "abbrs": {
+      "T": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Utilities": {
+    "abbrs": {
+      "U": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Vacation": {
+    "abbrs": {
+      "V": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Tax": {
+    "abbrs": {
+      "X": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Payback from individuals": {
+    "abbrs": {
+      "Y": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
+        ],
+        "wrap": "word"
+      }
+    }
+  },
+  "Miscellaneous": {
+    "abbrs": {
+      "Z": {
+        "priority": 5,
+        "tags": [
+          "letters_only",
+          "single_character",
+          "tally-category-abbr"
         ],
         "wrap": "word"
       }

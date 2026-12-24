@@ -102,7 +102,7 @@ def register_agent_files_and_folders_blueprint():
 
     :raises ValueError: ``style-letter-case-kebab-case``,
             ``style-letter-case-pascal-case`` or
-            ``element-dt-year-month-day-format`` is not yet registered
+            ``dt-stamp-dt9`` is not yet registered
     """
     register_node(
         register_exportable,
@@ -113,6 +113,6 @@ def register_agent_files_and_folders_blueprint():
         dependencies=[
             "style-letter-case-kebab-case",
             "style-letter-case-pascal-case",
-            "element-dt-year-month-day-format",
+            "dt-stamp-dt9",
         ],
     )

@@ -50,8 +50,8 @@ def _register_node_blueprint(
 
 
 # the two Scan Event Radar variants differ in this node alone
-_GATHER_OF_DAY = "Bar 1: Gather event for today"
-_GATHER_OF_WEEK = "Bar 1: Gather event of week"
+_GATHER_OF_DAY = "bar 1: gather event for today"
+_GATHER_OF_WEEK = "bar 1: gather event of week"
 
 
 def _register_scan_event_radar(slug, name, description, dropped_gather_node):
@@ -59,7 +59,7 @@ def _register_scan_event_radar(slug, name, description, dropped_gather_node):
     register one Scan Event Radar variant
     """
     bp = create_blueprint_from_node(
-        "scan event radar",
+        "Scan Event Radar",
         is_recursive=True,
         dependencies=[
             "secretary-event-brief-format",
@@ -120,7 +120,7 @@ def _register_common_report_format():
     register the internal Common Report Format node
     """
     bp, _ = walk_and_checkmark(
-        create_blueprint(), ["Secretary", "Common Report Format"]
+        create_blueprint(), ["Secretary", "common report format"]
     )
 
     register_internal(
@@ -130,8 +130,8 @@ def _register_common_report_format():
 
 
 _DATE_TIME_DEPENDENCIES = (
-    "element-dt-month-day-format",
-    "element-dt-time-format",
+    "dt-stamp-dtd",
+    "dt-stamp-dt4",
 )
 
 _REPORT_INFO_FIELD_NAMES = (
@@ -167,14 +167,14 @@ def _register_report_info_field_leaf(slug, leaf_name, dependencies=()):
     """
     bp = create_blueprint(dependencies=list(dependencies))
     bp, common_field_path = walk_and_checkmark(
-        bp, ["Secretary", "Common Report Format", "Common Report Info Field"]
+        bp, ["Secretary", "common report format", "common report info field"]
     )
-    bp = mark_as_leaf(bp, (*common_field_path, leaf_name))
+    bp = mark_as_leaf(bp, (*common_field_path, leaf_name.lower()))
 
     register_internal(slug, replace_meta(bp, display_name=leaf_name))
 
 
-_DAILY_RECAP_LEAF_NAMES = ("recap yesterday", "recap today")
+_DAILY_RECAP_LEAF_NAMES = ("Recap Yesterday", "Recap Today")
 
 
 def _register_daily_recap_leaf(slug, name, leaf_name):
@@ -184,18 +184,18 @@ def _register_daily_recap_leaf(slug, name, leaf_name):
     bp = create_blueprint(
         dependencies=[
             "style-briefness-style",
-            "element-dt-watch-day",
+            "dt-watch-day",
             _COMMON_REPORT_FORMAT,
         ],
     )
     bp, daily_recap_path = walk_and_checkmark(bp, ["Secretary", "daily recap"])
     daily_recap = get_corpus_node(*daily_recap_path)
     for child in daily_recap.children:
-        if child.name not in _DAILY_RECAP_LEAF_NAMES:
-            # a sidecar is only ever selected by name, never via a subtree
-            bp = checkmark_nodes(
-                bp, child, is_recursive=get_sidecar_name(child) is None
-            )
+        # sidecars stay out: the variant splice selects them per surface
+        if child.name in _DAILY_RECAP_LEAF_NAMES:
+            continue
+        if get_sidecar_name(child) is None:
+            bp = checkmark_nodes(bp, child, is_recursive=True)
 
     bp = mark_as_leaf(bp, (*daily_recap_path, leaf_name))
 
@@ -243,7 +243,7 @@ def register_secretary_blueprints():
     _register_stock_source_substitution()
     _register_common_report_format()
 
-    _register_node_blueprint("draft-email", "Draft Email", "draft email")
+    _register_node_blueprint("draft-email", "Draft Email", "Draft Email")
 
     for slug, leaf_name, dependencies in _REPORT_INFO_FIELD_NAMES:
         _register_report_info_field_leaf(slug, leaf_name, dependencies)
@@ -251,7 +251,7 @@ def register_secretary_blueprints():
     _register_node_blueprint(
         "secretary-event-brief-format",
         "Event Brief Format",
-        "event brief format",
+        "Event Brief Format",
         recursively=True,
         dependencies=["style-briefness-style", *_EVENT_BRIEF_FIELD_SLUGS],
     )
@@ -259,7 +259,7 @@ def register_secretary_blueprints():
     _register_node_blueprint(
         "sweep-email-inbox",
         "Sweep Email Inbox",
-        "sweep email inbox",
+        "Sweep Email Inbox",
         dependencies=[
             "secretary-report-info-field-deadline",
             "secretary-report-info-field-link",
@@ -311,19 +311,19 @@ def register_secretary_blueprints():
     _register_daily_recap_leaf(
         "recap-yesterday",
         "Recap Yesterday",
-        "recap yesterday",
+        "Recap Yesterday",
     )
 
     _register_daily_recap_leaf(
         "recap-today",
         "Recap Today",
-        "recap today",
+        "Recap Today",
     )
 
     _register_node_blueprint(
         "hunt-job-opportunity",
         "Hunt Job Opportunity",
-        "hunt job opportunity",
+        "Hunt Job Opportunity",
         recursively=True,
         dependencies=[
             "agent-task-blockage-workaround",
@@ -348,6 +348,14 @@ def register_secretary_blueprints():
             "secretary-report-info-field-link",
             "secretary-report-info-field-source",
         ],
+    )
+
+    _register_node_blueprint(
+        "tally-spending-and-earning",
+        "Tally Spending and Earning",
+        "Tally Spending and Earning",
+        recursively=True,
+        dependencies=["dt-stamp-dtd", "agent-task-blockage-workaround"],
     )
 
     _register_node_blueprint(

@@ -9,7 +9,7 @@ from kaye_engine.abbr_collection import abbr_glossary_registry
 
 _LIBRARY_GLOSSARIES = (
     "agent-chat-decorative",
-    "agent-chat-directive-abbr",
+    "agent-chat-encircled-letter-command-abbr",
     "agent-chat-discourse-unit",
     "agent-chat-turn-progress-dispatch-decorative",
     "agent-movement-and-suite-decorative",
@@ -28,9 +28,14 @@ _LIBRARY_GLOSSARIES = (
     "u3d-units",
     "commit-sense-shorthand",
     "commit-sense-sigil",
-    "element-dt-days-of-week",
-    "element-dt-watch-day-abbr",
-    "element-dt-watch-week-abbr",
+    "dt-days-of-week",
+    "dt-stamp-abbr",
+    "dt-stamp-dt4-abbr",
+    "dt-stamp-dt9-abbr",
+    "dt-stamp-dtd-abbr",
+    "dt-timezone-abbr",
+    "dt-watch-day-abbr",
+    "dt-watch-week-abbr",
     "git-abbr",
     "natural-language-codes",
     "person-signifier",
@@ -43,6 +48,7 @@ _LIBRARY_GLOSSARIES = (
     "secretary-gtd-project",
     "style-md-heading-abbr",
     "table-cell-values-shorthand",
+    "tally-category-abbr",
     "units-of-measure",
 )
 

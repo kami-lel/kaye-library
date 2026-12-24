@@ -181,6 +181,10 @@ Trigger when sources are being mentioned across a conversation and need tracking
 
 Invoke `amanuensis-chicago-note` skill via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `amanuensis-chicago-note` skill with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `amanuensis-chicago-note` skill with `skill_view`.
@@ -578,6 +582,11 @@ Controller buttons:
 Stick Ⓛ Ⓡ + modifier: ⤓ press, ⇦ ⇧ ⇨ ⇩ push.
 Eg Ⓛ⤓ left stick press
 Stick either direction: ⇧Ⓛ⇩ vertical, ⇦Ⓛ⇨ horizontal
+
+Fn buttons: ᴸFn left, ᴿFn right
+
+Touchpad ▭ + modifier: ⤓ press, ⇦ ⇧ ⇨ ⇩ swipe.
+Eg ▭⇨ touchpad swipe right
 
 ##### {description}
 

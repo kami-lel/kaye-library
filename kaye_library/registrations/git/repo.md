@@ -307,6 +307,10 @@ Use when creating, updating, or adding entries to a CHANGELOG, or recording chan
 
 Invoke `sync-unit-test` skill via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `sync-unit-test` skill with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `sync-unit-test` skill with `skill_view`.
@@ -656,7 +660,7 @@ Replace `Example Repository` with the real repository name.
 
 - Order: newest first; a new entry goes directly under the title
 - Period: one `##` entry per period, at the cadence the team reports in, ie a week, a sprint, a milestone
-- Heading: date per [Year Month Day Format](#year-month-day-format), optional week count, and, when a version shipped, its exact [Semantic Version Title](#semantic-version-title), word for word
+- Heading: date per [Year Month Day Stamp DT9](#year-month-day-stamp-dt9), optional week count, and, when a version shipped, its exact [Semantic Version Title](#semantic-version-title), word for word
 - Contributors: when several people log the same period, each gets a `###` subsection headed with their name or role
 
 <devlog-heading-example>
@@ -800,6 +804,10 @@ Use when creating, updating, or reviewing a DEVLOG, dev diary, or weekly progres
 ### {[Claude:Skill] Usage}
 
 Invoke `proj-version-title` skill via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `proj-version-title` skill with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 
@@ -955,6 +963,10 @@ Trigger on "open a PR", "create a pull request", "submit this feature", "land th
 ### {[Claude:Skill] Usage}
 
 Invoke `ready-land-feature` skill via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `ready-land-feature` skill with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 

@@ -34,6 +34,10 @@ Any Unreal Engine C++ work: `UCLASS`, `UPROPERTY`, `UFUNCTION`, `AActor`, Unreal
 
 Invoke `coder` and `coder-c` skills via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `coder` and `coder-c` skills with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 Load `coder` and `coder-c` skills with `skill_view`.

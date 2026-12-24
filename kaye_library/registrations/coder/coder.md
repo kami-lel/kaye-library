@@ -172,6 +172,10 @@ Trigger on any task in a codebase: writing, editing, debugging, testing, or revi
 
 When tests fail after an intended behavior change, invoke `sync-unit-test` skill via `Skill` tool.
 
+## {[Grok:skill] Usage}
+
+When tests fail after an intended behavior change, read the `sync-unit-test` skill's `SKILL.md` with `read_file` and follow it.
+
 ## {[Hermes:skill_view] Usage}
 
 When tests fail after an intended behavior change, load `sync-unit-test` skill with `skill_view`.
@@ -625,6 +629,10 @@ Trigger when tests fail after a refactor, API change, or redesign — "tests bro
 
 Run Movement 2 through the `AskUserQuestion` tool, carrying plausible resolutions as options.
 
+### {[Grok:ask_user_question] Usage}
+
+Run Movement 2 through the `ask_user_question` tool, carrying plausible resolutions as lettered options.
+
 ### {[Hermes:clarify] Usage}
 
 Run Movement 2 through the `clarify` tool, carrying plausible resolutions as options.
@@ -647,6 +655,13 @@ During Movement 3: call `TodoWrite` when:
 - Seed: before Movement 1 opens, show all repairing Movements
 - after finish any Movement: present user the current status
 
+### {[Grok:todo_write] Usage}
+
+During Movement 3: call `todo_write` when:
+
+- Seed: before Movement 1 opens, show all repairing Movements
+- after finish any Movement: present user the current status
+
 ### {[Hermes:todo_list] Usage}
 
 During Movement 3: call `todo_list` when:
@@ -656,7 +671,7 @@ During Movement 3: call `todo_list` when:
 
 `todo_list` is a deferred tool: reach it through `tool_search`, `tool_describe`, `tool_call`.
 
-### {[task-tracking] Fallback}
+### {[task-tracking] Lack}
 
 During Movement 3: update the markdown task list when:
 

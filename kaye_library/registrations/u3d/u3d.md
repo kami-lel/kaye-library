@@ -49,6 +49,10 @@ Any C# in a Unity project, even when user never says "Unity": gameplay, managers
 
 If needed, invoke `coder-c-sharp`, `coder`, `u3d-naming`, `u3d-common-type-and-suffix`, `u3d-coding`, `u3d-if`, `u3d-mb`, `u3d-so`, `u3d-assets-management`, `u3d-pfb`, `u3d-owner-driven-activation`, or `u3d-game-tuning` skills via `Skill` tool.
 
+## {[Grok:skill] Usage}
+
+If needed, read the `SKILL.md` of `coder-c-sharp`, `coder`, `u3d-naming`, `u3d-common-type-and-suffix`, `u3d-coding`, `u3d-if`, `u3d-mb`, `u3d-so`, `u3d-assets-management`, `u3d-pfb`, `u3d-owner-driven-activation`, or `u3d-game-tuning` skills with `read_file`, and follow it.
+
 ## {[Hermes:skill_view] Usage}
 
 If needed, load `coder-c-sharp`, `coder`, `u3d-naming`, `u3d-common-type-and-suffix`, `u3d-coding`, `u3d-if`, `u3d-mb`, `u3d-so`, `u3d-assets-management`, `u3d-pfb`, `u3d-owner-driven-activation`, or `u3d-game-tuning` skills with `skill_view` tool.
@@ -152,6 +156,10 @@ Naming or renaming anything in a Unity project, even unasked: new class, field, 
 ### {[Claude:Skill] Usage}
 
 If needed, invoke `coder`, `style-letter-case-pascal-case`, `u3d-assets-management`, `u3d-common-type-and-suffix`, `u3d-if`, or `u3d-pfb` skills via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+If needed, read the `SKILL.md` of `coder`, `style-letter-case-pascal-case`, `u3d-assets-management`, `u3d-common-type-and-suffix`, `u3d-if`, or `u3d-pfb` skills with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 
@@ -277,6 +285,10 @@ Designing a Unity system or deciding what a new class should own, even when user
 
 If needed, invoke `u3d-naming`, `u3d-owner-driven-activation`, `u3d-game-tuning`, or `u3d-so` skills via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+If needed, read the `SKILL.md` of `u3d-naming`, `u3d-owner-driven-activation`, `u3d-game-tuning`, or `u3d-so` skills with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 If needed, load `u3d-naming`, `u3d-owner-driven-activation`, `u3d-game-tuning`, or `u3d-so` skills with `skill_view` tool.
@@ -372,6 +384,10 @@ Writing or reviewing any Unity C# behaviour, even when user only asks for a feat
 
 If needed, invoke `u3d-mb`, `u3d-so`, `u3d-if`, `u3d-game-tuning`, `coder-comment-banner-in-code-comment`, `u3d-naming`, `u3d-common-type-and-suffix`, or `u3d-assets-management` skills via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+If needed, read the `SKILL.md` of `u3d-mb`, `u3d-so`, `u3d-if`, `u3d-game-tuning`, `coder-comment-banner-in-code-comment`, `u3d-naming`, `u3d-common-type-and-suffix`, or `u3d-assets-management` skills with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 If needed, load `u3d-mb`, `u3d-so`, `u3d-if`, `u3d-game-tuning`, `coder-comment-banner-in-code-comment`, `u3d-naming`, `u3d-common-type-and-suffix`, or `u3d-assets-management` skills with `skill_view` tool.
@@ -428,6 +444,10 @@ Adding, renaming, or reviewing any value exposed in the Inspector, even when use
 #### {[Claude:Skill] Usage}
 
 If needed, invoke `u3d-mb`, `u3d-so`, or `u3d-naming` skills via `Skill` tool.
+
+#### {[Grok:skill] Usage}
+
+If needed, read the `SKILL.md` of `u3d-mb`, `u3d-so`, or `u3d-naming` skills with `read_file`, and follow it.
 
 #### {[Hermes:skill_view] Usage}
 
@@ -511,6 +531,10 @@ Any Unity script attached to a GameObject, the default shape of most gameplay co
 
 If needed, invoke `u3d-naming`, `u3d-common-type-and-suffix`, `u3d-if`, `u3d-owner-driven-activation`, or `u3d-coding` skills via `Skill` tool.
 
+#### {[Grok:skill] Usage}
+
+If needed, read the `SKILL.md` of `u3d-naming`, `u3d-common-type-and-suffix`, `u3d-if`, `u3d-owner-driven-activation`, or `u3d-coding` skills with `read_file`, and follow it.
+
 #### {[Hermes:skill_view] Usage}
 
 If needed, load `u3d-naming`, `u3d-common-type-and-suffix`, `u3d-if`, `u3d-owner-driven-activation`, or `u3d-coding` skills with `skill_view` tool.
@@ -579,6 +603,10 @@ Any designer-editable data living outside a scene, even when user only says "con
 #### {[Claude:Skill] Usage}
 
 If needed, invoke `u3d-naming`, `u3d-common-type-and-suffix`, `u3d-if`, or `u3d-game-tuning` skills via `Skill` tool.
+
+#### {[Grok:skill] Usage}
+
+If needed, read the `SKILL.md` of `u3d-naming`, `u3d-common-type-and-suffix`, `u3d-if`, or `u3d-game-tuning` skills with `read_file`, and follow it.
 
 #### {[Hermes:skill_view] Usage}
 
@@ -717,6 +745,10 @@ Creating, moving, importing any Unity asset, even when user never mentions folde
 
 If needed, invoke `u3d-naming`, `u3d-pfb`, or `style-letter-case-pascal-case` skills via `Skill` tool.
 
+### {[Grok:skill] Usage}
+
+If needed, read the `SKILL.md` of `u3d-naming`, `u3d-pfb`, or `style-letter-case-pascal-case` skills with `read_file`, and follow it.
+
 ### {[Hermes:skill_view] Usage}
 
 If needed, load `u3d-naming`, `u3d-pfb`, or `style-letter-case-pascal-case` skills with `skill_view` tool.
@@ -786,6 +818,10 @@ Building, duplicating, or reviewing scene objects, even when user never says "pr
 ### {[Claude:Skill] Usage}
 
 If needed, invoke `u3d-assets-management` or `u3d-naming` skills via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+If needed, read the `SKILL.md` of `u3d-assets-management` or `u3d-naming` skills with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 
@@ -867,6 +903,10 @@ Showing, hiding, spawning, or enabling objects mid-run, even when user only says
 ### {[Claude:Skill] Usage}
 
 If needed, invoke `u3d-common-type-and-suffix` or `u3d-if` skills via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+If needed, read the `SKILL.md` of `u3d-common-type-and-suffix` or `u3d-if` skills with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 
@@ -969,6 +1009,10 @@ Any tunable gameplay value, even unasked: speed, damage, cooldown, spawn rate, d
 ### {[Claude:Skill] Usage}
 
 If needed, invoke `u3d-common-type-and-suffix`, `u3d-so`, or `u3d-naming` skills via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+If needed, read the `SKILL.md` of `u3d-common-type-and-suffix`, `u3d-so`, or `u3d-naming` skills with `read_file`, and follow it.
 
 ### {[Hermes:skill_view] Usage}
 
