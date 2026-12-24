@@ -1,6 +1,6 @@
 # kaye-library CONTEXT
 
-**Last updated:** 2026-12-09, v1.6.4. History lives in [CHANGELOG.md](CHANGELOG.md) and `git log`, not here.
+**Last updated:** 2026-12-24, v2.0.0. History lives in [CHANGELOG.md](CHANGELOG.md) and `git log`, not here.
 
 System knowledge for the **kaye-library** repository: architecture, boundaries, known gaps. Read alongside [AGENTS.md](AGENTS.md); [README.md](README.md) is the landing page, with a Simplified Chinese translation in [README.zh-CN.md](README.zh-CN.md).
 
@@ -95,7 +95,7 @@ Fourteen authored root nodes plus two dynamic placements; every root has exactly
 | `register_leaf` | one leaf with its ancestor headings, descriptors included |
 | `register_internal` | an internal building block, never exported |
 
-Glossaries register in `registrations/<group>/<group>_glossary.py` through `register_abbr_glossary`, named `-abbr` (decode-only), `-shorthand` (the assistant may replace words) or `-decorative` (the assistant accompanies text). List skills with `kaye-library x ls`, glossaries with `kaye-library g ls`, a blueprint's wiring with `kaye-library bp show`; the full graph is in the [blueprint documentation](docs/blueprint-doc.md).
+Glossaries register in `registrations/<group>/<group>_glossary.py` through `register_abbr_glossary`, named `-abbr` (decode-only), `-shorthand` (the assistant may replace words) or `-decorative` (the assistant accompanies text). The full wiring graph is in the [blueprint documentation](docs/blueprint-doc.md).
 
 ## Content Boundary
 
@@ -116,10 +116,6 @@ Glossaries register in `registrations/<group>/<group>_glossary.py` through `regi
 - renaming a skill breaks every outside reference and keeps no alias: record it in `CHANGELOG.md` under Changed
 - a node path is part of the contract, since a consumer's blueprint selects library nodes by path: moving a section is a breaking change
 - building a consumer or taking a skill over is documented in the engine's [Consumer documentation](https://github.com/kami-lel/kaye-engine/blob/dev/docs/consumer-doc.md); [examples/minimal-consumer](examples/minimal-consumer/example_consumer/__init__.py) is the working version
-
-## Testing Strategy
-
-`pytest`, serial. `tests/conftest.py` loads the library once per session and exports every skill as folders and as `.zip` packages in-process. `skill_export_test.py` checks structure, frontmatter, and wording from `data.py` for both forms; `console_test.py` and `third_consumer_test.py` run subprocesses; `privacy_test.py` scans every shipped file. Run commands live in [AGENTS.md](AGENTS.md).
 
 ## Known Gaps & Constraints
 
