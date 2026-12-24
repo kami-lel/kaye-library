@@ -138,6 +138,16 @@ class TestChatBase:
         assert ("| Date | Currency |" in body) is has_sheets
         assert "(((" not in body
 
+    def test_tally_writes_excel_with_its_variants(_):
+        from kaye_engine.prompt.blueprint.render_profile import RenderProfile
+
+        body = blueprint_registry["tally-spending-and-earning"].content(
+            profile=RenderProfile(variants=("Claude:Bash", "Claude:Skill"))
+        )
+
+        for text in ("openpyxl", "anthropic-skills:xlsx"):
+            assert text in body
+
     def test_email_authuser_defaults_to_zero(_):
         from kaye_engine.prompt.blueprint.render_profile import RenderProfile
 

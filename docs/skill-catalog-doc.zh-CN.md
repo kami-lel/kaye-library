@@ -472,7 +472,7 @@ kaye-library 的全部技能都在这里 📚，分组与 [README](../README.zh-
 
 GTD 是 *Getting Things Done*（中译《搞定》）的缩写，一套经典的任务管理方法。
 
-`/tally-spending-and-earning` 把收据或付款消息记成表格行：连上 Google Sheets 就写进去，否则给一张表格。
+`/tally-spending-and-earning` 把收据或付款消息记成表格行：连上 Google Sheets 就写进去，指定了 Excel 文件就写进文件，否则给一张表格。
 
 
 
