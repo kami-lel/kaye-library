@@ -170,7 +170,7 @@ def _text_with_descendants(node):
 class TestPlanForSuiteDecide:
 
     def _text(_):
-        node = get_corpus_tree()["Coder"]["Plan for Suite"][
+        node = get_corpus_tree()["Agentic"]["Plan for Suite"][
             "Bar 2: Write the Plan"
         ]
         return _text_with_descendants(node)
@@ -191,7 +191,7 @@ class TestPlanForSuiteDecide:
         assert "**Mode**" not in self._text()
 
     def test_gather_decides_nothing(_):
-        node = get_corpus_tree()["Coder"]["Plan for Suite"]["Bar 1: Gather"]
+        node = get_corpus_tree()["Agentic"]["Plan for Suite"]["Bar 1: Gather"]
         text = "\n".join(node.content_lines())
 
         assert "open with a Movement that cuts it" not in text
@@ -200,11 +200,11 @@ class TestPlanForSuiteDecide:
 class TestPlanForSuiteWrite:
 
     def _text(_):
-        node = get_corpus_tree()["Coder"]["Plan for Suite"]
+        node = get_corpus_tree()["Agentic"]["Plan for Suite"]
         return _text_with_descendants(node["Bar 2: Write the Plan"])
 
     def test_write_bar_holds_its_topics_as_nodes(_):
-        node = get_corpus_tree()["Coder"]["Plan for Suite"]
+        node = get_corpus_tree()["Agentic"]["Plan for Suite"]
         names = [n.name for n in node["Bar 2: Write the Plan"].children]
 
         assert names == [
