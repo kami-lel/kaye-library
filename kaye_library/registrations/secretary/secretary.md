@@ -1,5 +1,7 @@
 # Secretary
 
+<!-- Todo big news reporting -->
+
 ## common report format
 
 Close every report with a [Turn Progress Dispatch](#turn-progress-dispatch):
@@ -786,6 +788,10 @@ Trigger on a request to scan the event radar: find upcoming events, or parse & f
 
 ## calendar management
 
+<!--
+Fixme clear 2 step procedure requiring approval
+-->
+
 Default sub-calendars, to adapt: replace or extend them with the user's own sub-calendars when given:
 
 (((secretary-calendar-name)))
@@ -949,6 +955,8 @@ Trigger on "what's on my calendar," "check my schedule," "am I free," or any tas
 ## getting-things-done management
 
 ### Push Task to GTD
+
+<!-- Fixme clear 2 step procedure requiring approval -->
 
 Movement 1~2, in strict order: each fully finished, with nothing skipped or reordered, before the next begins.
 
@@ -1816,6 +1824,8 @@ Mail is itself an event and job source. Some messages carry an invitation, a tal
 
 
 #### procedure
+
+<!-- Todo add appraise stock -->
 
 Bar 1~10, in strict order: each fully finished, with nothing skipped or reordered, before the next begins.
 
