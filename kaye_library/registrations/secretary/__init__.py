@@ -4,3 +4,8 @@ kaye_library.registrations.secretary.__init__.py
 the Secretary feature group: registrations plus its corpus source,
 ``secretary.md``
 """
+
+# (node path, file), in registration order
+CORPUS_SOURCES = [
+    ((), "secretary/secretary.md"),
+]
