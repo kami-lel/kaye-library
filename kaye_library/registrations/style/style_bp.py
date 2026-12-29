@@ -5,6 +5,8 @@ register Style related blueprints
 """
 
 from kaye_engine.prompt.blueprint import (
+    checkmark_nodes,
+    create_blueprint,
     create_blueprint_from_node,
     get_corpus_node,
     replace_meta,
@@ -42,16 +44,27 @@ def _register_heading_separation_leaf(slug, leaf_name):
     )
 
 
+def _register_letter_case_leaf(slug, leaf_name):
+    """
+    register a Letter Case sub-case with its ancestor nodes
+    """
+    register_leaf(
+        register_exportable,
+        slug,
+        ["Style Guide", "Letter Case"],
+        leaf_name,
+    )
+
+
 def register_style_blueprints():
     """
     register Style Guide and its sub-styles: Briefness Style, Good
     Writing, Markdown Format, its Heading, List, Math, Diagrams and
     Reference Link rules, Markdown Footnotes,
     Markdown Endnotes, Markdown File Assets, Header Separation (plus its
-    Long File and Medium File leaves)
-
-    (Title Case and Commentary Case moved to the Letter Case blueprint,
-    see ``register_letter_case_blueprints``)
+    Long File and Medium File leaves); Letter Case's sub-cases: Snake
+    Case, Kebab Case, Pascal Case, Camel Case, All Caps, Title Case,
+    Commentary Case; and Rapid
     """
     style_node = get_corpus_node("Style Guide")
 
@@ -132,4 +145,50 @@ def register_style_blueprints():
 
     _register_heading_separation_leaf(
         "style-heading-separation-medium", "Medium File"
+    )
+
+    # Letter Case  -----------------------------------------------------------
+    _register_letter_case_leaf(
+        "style-letter-case-snake-case", "Letter Case Snake Case"
+    )
+
+    _register_letter_case_leaf(
+        "style-letter-case-kebab-case", "Letter Case Kebab Case"
+    )
+
+    _register_letter_case_leaf(
+        "style-letter-case-pascal-case", "Letter Case Pascal Case"
+    )
+
+    _register_letter_case_leaf(
+        "style-letter-case-camel-case", "Letter Case Camel Case"
+    )
+
+    _register_letter_case_leaf(
+        "style-letter-case-all-caps", "Letter Case All Caps"
+    )
+
+    _register_letter_case_leaf(
+        "style-letter-case-title-case", "Letter Case Title Case"
+    )
+
+    _register_letter_case_leaf(
+        "style-letter-case-commentary-case", "Letter Case Commentary Case"
+    )
+
+    # Rapid
+    # depends on Style Guide Markdown Format, reusing its own
+    # standalone registered blueprint instead of re-inlining it
+    register_internal(
+        "rapid",
+        replace_meta(
+            checkmark_nodes(
+                create_blueprint(dependencies=["style-markdown"]),
+                ("Style Guide",),
+            ),
+            display_name="Rapid",
+            description=(
+                "quick, mechanical text or data tasks with no persona or role"
+            ),
+        ),
     )
