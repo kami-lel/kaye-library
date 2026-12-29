@@ -60,6 +60,9 @@ def register_kaye_library_blueprints():
     from .project.project_bp import (  # pylint: disable=C0415
         register_project_blueprints,
     )
+    from .documentation.documentation_bp import (  # pylint: disable=C0415
+        register_documentation_blueprints,
+    )
     from .git.branch_bp import (  # pylint: disable=C0415
         register_branch_blueprints,
     )
@@ -94,6 +97,7 @@ def register_kaye_library_blueprints():
     register_dt_blueprints()
     register_agent_files_and_folders_blueprint()
     register_project_blueprints()
+    register_documentation_blueprints()
     register_branch_blueprints()
     register_repo_blueprints()
     register_repo_workflow_blueprints()

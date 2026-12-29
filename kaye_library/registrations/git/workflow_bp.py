@@ -20,7 +20,7 @@ def register_repo_workflow_blueprints():
             is not yet registered
     """
     repo_node = get_corpus_node("Git")
-    proj_node = get_corpus_node("Projects")
+    doc_node = get_corpus_node("Documentation")
 
     # Create README
     register_node(
@@ -95,7 +95,7 @@ def register_repo_workflow_blueprints():
         register_node(
             register_prompt,
             "{}-repo-agents".format(verb.lower()),
-            proj_node["agents writer"],
+            doc_node["agents writer"],
             "{} Repository AGENTS".format(verb),
             dependencies=["repo-agents-writer"],
             llm_invokable=True,
@@ -116,7 +116,7 @@ def register_repo_workflow_blueprints():
         register_node(
             register_prompt,
             "{}-repo-docs".format(verb.lower()),
-            proj_node["doc writer"],
+            doc_node["doc writer"],
             "{} Repository Docs".format(verb),
             dependencies=["repo-doc-writer"],
             llm_invokable=True,
