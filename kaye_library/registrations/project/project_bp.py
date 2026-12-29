@@ -89,3 +89,10 @@ def register_project_blueprints():
         "Initialize Repository",
         dependencies=["style-good-writing"],
     )
+
+    register_node(
+        register_exportable,
+        "repo-structure",
+        proj_node,
+        "Repository Structure",
+    )

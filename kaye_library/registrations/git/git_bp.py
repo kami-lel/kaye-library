@@ -60,6 +60,26 @@ def register_git_blueprints():
         recursively=True,
     )
 
+    # Prune Merged Branches
+    register_node(
+        register_prompt,
+        "prune-merged-branches",
+        git_node,
+        "Prune Merged Branches",
+        recursively=True,
+    )
+
+    # Submit Pull Request: readies the branch, then words the pull request
+    # from the feature branch summary
+    register_node(
+        register_prompt,
+        "submit-pr",
+        git_node,
+        "Submit Pull Request",
+        recursively=True,
+        dependencies=["ready-land-feature", "git-feature-summary"],
+    )
+
     register_tend_linked_wt_blueprints(git_node)
 
     register_git_commit_sense_blueprints()
