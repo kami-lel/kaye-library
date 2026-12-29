@@ -1,6 +1,5 @@
 # kaye-library CHANGELOG
 
-<!-- Hack split & reorganize .md -->
 
 
 
@@ -18,7 +17,17 @@
 
 ### Added
 
+- `Documentation` root node: every document writer and its workflows
+
 ### Changed
+
+- **Breaking:** node paths moved, so a consumer selecting one by path must repoint it; skill names unchanged
+    - `Projects` → `Documentation`: `agents writer`, `doc writer`
+    - `Git` → `Documentation`: the README, CHANGELOG, CONTEXT, CREDITS, and DEVLOG writers, every Create, Maintain, and Condense workflow, Maintenance Before Compact
+    - `Git` → `Projects`: Repository Structure, Initialize Repository
+    - `Coder` → `Agentic`: Plan for Suite, with its Execution, Play Suite, Solo Voice, and Rework sections
+- corpus files over 600 lines split by functional group; each group package lists its own in `CORPUS_SOURCES`
+- `general` and `letter_case` registration packages folded into `style`
 
 ### Deprecated
 

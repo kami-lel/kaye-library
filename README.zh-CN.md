@@ -23,14 +23,15 @@
 
 ## 🗂️ 包含内容
 
-140+ 个技能，共 12 组：
+140+ 个技能，共 13 组：
 
 | | 分组 | Kaye 能学到什么 |
 |---|---|---|
 | 🤖 | 智能体 | 对话规则，Movement、Voice 与 Suite 规划：把大任务拆成一步步可审阅的小块，只由 Kaye 执行的 Voice 并行推进 |
-| 📝 | 仓库与项目 | README、CHANGELOG、AGENTS、CONTEXT 和 docs 的撰写；功能合入与版本发布流程 |
-| 🐙 | Git | 带逐文件清单的提交信息、合并冲突处理、清理分支、给并行任务用的关联工作树、PR、Git 与 Perforce 术语对照 |
-| 💻 | 编程 | 通用编码规范、规划与代码审查流程、测试同步，外加 Bash、C、C++、C#、GDScript、HTML、JS/TS、PowerShell、Python、Unreal Engine 的语言规范 |
+| 📝 | 文档 | README、CHANGELOG、AGENTS、CONTEXT、CREDITS、DEVLOG 和 docs 的撰写、维护与精简 |
+| 📁 | 项目 | 仓库结构与初始化、版本号规则、为智能体配置项目 |
+| 🐙 | Git | 带逐文件清单的提交信息、合并冲突处理、清理分支、给并行任务用的关联工作树、PR、功能合入与版本发布、Git 与 Perforce 术语对照 |
+| 💻 | 编程 | 通用编码规范、代码审查流程、测试同步，外加 Bash、C、C++、C#、GDScript、HTML、JS/TS、PowerShell、Python、Unreal Engine 的语言规范 |
 | 🗓️ | 秘书 | 写邮件、清理收件箱、同步日历和待办、活动雷达、每日回顾、早报和周报、找工作 |
 | 🖋️ | 文书 | 芝加哥格式脚注和参考文献、文字修订、笔记、配置记录、快捷键记录、会议纪要 |
 | 🎮 | Unity 引擎 | Unity 6 C# 命名、Inspector 字段、输入、对象激活、数值调优、资源摆放 |
@@ -45,7 +46,7 @@
 - `/commit-sense`：🐙 跟“fix stuff”式提交说再见：说一句“提交一下”，就能得到一行精准的**摘要**，外加逐文件的**改动清单**，写清改了什么、为什么改
 - `/plan-for-suite`：🤖 别再让 Kaye 一口气改 30 个文件：大活拆成编号的**小步骤**，每一步都等你点头再动手
 - `/tend-linked-wt`：🐙 三个功能同时开发也互不干扰：每个任务一个独立的**关联工作树**，合入后随即清理
-- `/initialize-repo`：📝 新建仓库时，一次配齐整套**起步文档**：README、CHANGELOG、AGENTS、CONTEXT 和 docs，不重不漏
+- `/initialize-repo`：📁 新建仓库时，一次配齐整套**起步文档**：README、CHANGELOG、AGENTS、CONTEXT 和 docs，不重不漏
 - `/sync-unit-test`：💻 一重构，测试就全挂？自动修正**过时的断言**和 fixture，真正该改代码的地方也会替你标出来
 - `/good-morning`：🗓️ 早上不用在一堆标签页之间来回切：**一份报告**搞定收件箱、回顾昨天，再把近期活动和招聘机会一并列出
 - `/amanuensis-chicago-note`：🖋️ 引注再也不用手动排版：按芝加哥格式自动生成**原生 Markdown 脚注**
@@ -54,7 +55,7 @@
 
 - `/coder-python`：💻 不用再手动收拾 Kaye 写的代码：符合 PEP 8，命名统一，附 Sphinx 风格的 docstring，注释讲清意图
 - `/review-gaps`：💻 发布前把整个仓库过一遍，赶在用户之前揪出没收尾的地方
-- `/release-version`：📝 发版不用再对着清单提心吊胆：文档和变更日志更新到位、版本号升好、合并到 `main` 并打上标签
+- `/release-version`：🐙 发版不用再对着清单提心吊胆：文档和变更日志更新到位、版本号升好、合并到 `main` 并打上标签
 - `/repo-readme-writer`：📝 把空荡荡的仓库变成让人愿意读下去的首页，用途、安装、用法一应俱全，本页就是这么写出来的
 - `/maintenance-before-compact`：📝 会话太长，上下文快要压缩了？先把所有长期有效的改动记进 CHANGELOG、AGENTS 和 CONTEXT，积累的信息一点不丢
 - `/style-briefness-style`：🎨 把啰嗦的草稿压缩成新闻标题式的精简笔记

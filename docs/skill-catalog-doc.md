@@ -121,7 +121,7 @@ Supporting skills behind the vocabulary:
 
 
 
-## 📝 Repository & Project
+## 📝 Documentation
 
 Every project file, written right and kept current.
 
@@ -163,14 +163,12 @@ A few **highlights**:
 
 
 
-### Setting Up and Keeping Tidy
+### Keeping Tidy
 
-Start a repository right, keep its files lean, and never lose what a long session learned. The two setup skills follow `/repo-structure`, one **standard layout** for every folder and top-level file.
+Keep files lean, and never lose what a long session learned.
 
 | Skill | What You Get |
 |---|---|
-| `/initialize-repo` 🌟 | the whole **starter set** in one pass: README, CHANGELOG, AGENTS, CONTEXT, and `docs/`, no overlap, no gaps |
-| `/equip-proj-for-agent` | just the **agent rules**: writes and keeps up `AGENTS.md` |
 | `/condense-agents-and-context` | trims bloated files: cuts finished plans and stale detail from `AGENTS.md` and `CONTEXT.md`, adds nothing |
 | `/condense-changelog` | tightens `[Unreleased]` for release and flags breaking changes |
 | `/maintenance-before-compact` ⭐ | saves every lasting change to CHANGELOG, AGENTS, and CONTEXT **before the context window compacts**, so nothing learned is lost |
@@ -187,16 +185,51 @@ Start a repository right, keep its files lean, and never lose what a long sessio
 
 
 
-### Landing Features and Shipping Releases
 
-Two workflows, each with a ready half before the merge and a scrub half after it, and every push or deletion waits for your approval:
 
-| Prepare, Merge, and Clean Up | Prepare | Clean Up | What Merging Adds |
-|---|---|---|---|
-| `/land-feature` | `/ready-land-feature` | `/scrub-landed-feature` | merge into `dev` with a clear message |
-| `/release-version` ⭐ | `/ready-release-version` | `/scrub-released-version` | merge to `main` and tag the release |
 
-📖 Step by step: **[Landing a Feature](suite-git-usage-doc.md#git-landing-a-feature)** and **[Releasing a Version](suite-git-usage-doc.md#git-releasing-a-version)**. Want a pull request instead? See `/submit-pr` under [Git](#-git).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## 📁 Projects
+
+How a project starts and how it numbers its versions.
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Setting Up
+
+Start a repository right. Both setup skills follow `/repo-structure`, one **standard layout** for every folder and top-level file.
+
+| Skill | What You Get |
+|---|---|
+| `/initialize-repo` 🌟 | the whole **starter set** in one pass: README, CHANGELOG, AGENTS, CONTEXT, and `docs/`, no overlap, no gaps |
+| `/equip-proj-for-agent` | just the **agent rules**: writes and keeps up `AGENTS.md` |
 
 
 
@@ -280,6 +313,29 @@ Type `g` to commit this chat's changes, `gi` to commit what's indexed, `ig` to i
 | `/uproot-linked-wt` | removes it once the work is merged |
 | `/working-with-git` | applies on its own: Kaye **never pushes or rewrites history** without your say-so |
 | `/working-with-p4v` | on Perforce? every term paired with its Git equivalent |
+
+
+
+
+
+
+
+
+
+
+
+
+
+### Landing Features and Shipping Releases
+
+Two workflows, each with a ready half before the merge and a scrub half after it, and every push or deletion waits for your approval:
+
+| Prepare, Merge, and Clean Up | Prepare | Clean Up | What Merging Adds |
+|---|---|---|---|
+| `/land-feature` | `/ready-land-feature` | `/scrub-landed-feature` | merge into `dev` with a clear message |
+| `/release-version` ⭐ | `/ready-release-version` | `/scrub-released-version` | merge to `main` and tag the release |
+
+📖 Step by step: **[Landing a Feature](suite-git-usage-doc.md#git-landing-a-feature)** and **[Releasing a Version](suite-git-usage-doc.md#git-releasing-a-version)**. Want a pull request instead? See `/submit-pr` above.
 
 
 
