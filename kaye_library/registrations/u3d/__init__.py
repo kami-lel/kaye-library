@@ -8,4 +8,6 @@ the Unity Engine feature group: registrations plus its corpus source,
 # (node path, file), in registration order
 CORPUS_SOURCES = [
     ((), "u3d/u3d.md"),
+    (("Unity Engine",), "u3d/u3d-coding.md"),
+    (("Unity Engine",), "u3d/u3d-systems.md"),
 ]
