@@ -8,4 +8,5 @@ the Amanuensis feature group: registrations plus its corpus source,
 # (node path, file), in registration order
 CORPUS_SOURCES = [
     ((), "amanuensis/amanuensis.md"),
+    (("Amanuensis",), "amanuensis/dispositor.md"),
 ]
