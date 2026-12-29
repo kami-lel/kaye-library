@@ -36,6 +36,9 @@ def register_kaye_library_blueprints():
         register_agent_blueprints,
         register_agent_files_and_folders_blueprint,
     )
+    from .agent.plan_for_suite_bp import (  # pylint: disable=C0415
+        register_plan_for_suite_blueprints,
+    )
     from .amanuensis.amanuensis_bp import (  # pylint: disable=C0415
         register_amanuensis_blueprints,
     )
@@ -57,23 +60,14 @@ def register_kaye_library_blueprints():
     from .project.project_bp import (  # pylint: disable=C0415
         register_project_blueprints,
     )
+    from .documentation.documentation_bp import (  # pylint: disable=C0415
+        register_documentation_blueprints,
+    )
     from .git.branch_bp import (  # pylint: disable=C0415
         register_branch_blueprints,
     )
-    from .git.repo_bp import (  # pylint: disable=C0415
-        register_repo_blueprints,
-    )
-    from .git.workflow_bp import (  # pylint: disable=C0415
-        register_repo_workflow_blueprints,
-    )
-    from .general.general_bp import (  # pylint: disable=C0415
-        register_general_blueprints,
-    )
     from .git.git_bp import (  # pylint: disable=C0415
         register_git_blueprints,
-    )
-    from .letter_case.letter_case_bp import (  # pylint: disable=C0415
-        register_letter_case_blueprints,
     )
     from .meta_prompt.meta_prompt_bp import (  # pylint: disable=C0415
         register_meta_prompt_blueprints,
@@ -93,20 +87,18 @@ def register_kaye_library_blueprints():
 
     register_agent_blueprints()
     register_style_blueprints()
-    register_letter_case_blueprints()
     register_element_blueprints()
     register_dt_blueprints()
     register_agent_files_and_folders_blueprint()
     register_project_blueprints()
+    register_documentation_blueprints()
     register_branch_blueprints()
-    register_repo_blueprints()
-    register_repo_workflow_blueprints()
-    register_general_blueprints()
     register_git_blueprints()
     register_p4v_blueprints()
     register_personality_blueprints()
     register_chat_blueprints()
     register_coder_blueprints()
+    register_plan_for_suite_blueprints()
     register_u3d_blueprints()
     register_meta_prompt_blueprints()
     register_amanuensis_blueprints()

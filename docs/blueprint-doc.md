@@ -251,7 +251,7 @@ flowchart LR
 
 ## Registration
 
-Every blueprint registers in `kaye_library/registrations/<group>/<group>_bp.py` through the helpers of `registrations/_common.py`: `register_exportable`, `register_prompt`, `register_internal` and `register_abbr_glossary`, bound to the `kaye-library` consumer by the engine's `bind_registrars`, plus the engine's `register_node`, `register_leaf` and `glossary_blueprint`, which `_common.py` re-exports. They are `kaye-engine` public API, so a third consumer builds its own the same way; see the engine's [Registration Helpers](https://github.com/kami-lel/kaye-engine/blob/dev/docs/prompt-doc.md#registration-helpers). A blueprint is built whole before it registers, never edited afterwards.
+Every blueprint registers in `kaye_library/registrations/<group>/<group>_bp.py` (Plan for Suite in `agent/plan_for_suite_bp.py`) through the helpers of `registrations/_common.py`: `register_exportable`, `register_prompt`, `register_internal` and `register_abbr_glossary`, bound to the `kaye-library` consumer by the engine's `bind_registrars`, plus the engine's `register_node`, `register_leaf` and `glossary_blueprint`, which `_common.py` re-exports. They are `kaye-engine` public API, so a third consumer builds its own the same way; see the engine's [Registration Helpers](https://github.com/kami-lel/kaye-engine/blob/dev/docs/prompt-doc.md#registration-helpers). A blueprint is built whole before it registers, never edited afterwards.
 
 `chat`, `persona` and `persona-coder` are internal and persona-free. `chat-kaye` and `chat-basic-kaye` turn `for Kaye` and `in chat` on, `coder` only `for Kaye`, so the entry's render profile picks the persona and the chat format. A consumer replaces `chat`, `persona` or `persona-coder` in place with `override_blueprint`, so every entry picks up its version by name, and re-homes `chat-kaye` into its plugin with `override_exportable`; `coder` stands on `chat-basic` and `persona-coder`, so what a consumer adds to `chat`, `persona` or `chat-kaye` stays out of `coder`.
 
@@ -336,7 +336,7 @@ flowchart LR
 
 #### Unity
 
-Each Unity skill may invoke its siblings "if needed"; the entry points are shown, the sibling web is in `u3d.md`.
+Each Unity skill may invoke its siblings "if needed"; the entry points are shown, the sibling web is in the `u3d/` corpus.
 
 ```mermaid
 flowchart LR

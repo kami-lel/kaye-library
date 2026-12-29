@@ -78,7 +78,10 @@
     // the comment leader for the file's extension (eg `//`, `#`, `<!--`)
     "disable_tt_detect_by_type": false,
     // glob patterns excluded from TT scanning
-    "ignored_path_globs": ["kaye_library/registrations/git/repo.md"]
+    "ignored_path_globs": [
+      "kaye_library/registrations/documentation/repo-writers.md",
+      "kaye_library/registrations/documentation/history-writers.md"
+    ]
   },
   "pt": { // Paper Trail #######################################################
     // assert files matching a glob were changed in this commit;

@@ -23,14 +23,15 @@ Every time you explain your commit style, your Markdown taste, or how a README s
 
 ## 🗂️ What's Inside
 
-140+ skills across 12 groups:
+140+ skills across 13 groups:
 
 | | Group | What Kaye Learns |
 |---|---|---|
 | 🤖 | Agentic | chat rules, Movement, Voice, and Suite planning: big tasks split into reviewable steps, Kaye-only Voices run in parallel |
-| 📝 | Repository & Project | README, CHANGELOG, AGENTS, CONTEXT, and docs writers; feature landing and version release workflows |
-| 🐙 | Git | commit messages with a per-file ledger, merge conflict resolution, branch pruning, linked worktrees for parallel tasks, PRs, Git and Perforce terms |
-| 💻 | Coder | shared coding rules, plan and review workflows, test syncing, profiles for Bash, C, C++, C#, GDScript, HTML, JS/TS, PowerShell, Python, Unreal Engine |
+| 📝 | Documentation | README, CHANGELOG, AGENTS, CONTEXT, CREDITS, DEVLOG, and docs writers, with create, maintain, and condense workflows |
+| 📁 | Projects | repository layout and setup, version numbering, equipping a project for agents |
+| 🐙 | Git | commit messages with a per-file ledger, merge conflict resolution, branch pruning, linked worktrees for parallel tasks, PRs, feature landing, version releases, Git and Perforce terms |
+| 💻 | Coder | shared coding rules, review workflows, test syncing, profiles for Bash, C, C++, C#, GDScript, HTML, JS/TS, PowerShell, Python, Unreal Engine |
 | 🗓️ | Secretary | email drafting and sweeping, calendar and task sync, event radar, daily recaps, morning and weekly check-ins, job hunt |
 | 🖋️ | Amanuensis | Chicago citations and bibliographies, redaction, notes, configs, keybindings, meeting minutes |
 | 🎮 | Unity Engine | Unity 6 C# naming, inspector fields, input, activation, game tuning, asset placement |
@@ -45,7 +46,7 @@ Every time you explain your commit style, your Markdown taste, or how a README s
 - `/commit-sense`: 🐙 no more "fix stuff" commits: say "commit this" and get a sharp **summary line** plus a **per-file ledger** of what changed and why
 - `/plan-for-suite`: 🤖 stops Kaye from rewriting 30 files in one go: sprawling work becomes numbered, **reviewable steps**, each waiting for your approval
 - `/tend-linked-wt`: 🐙 three features at once without stepping on each other: each task gets its own **linked worktree**, removed once its work lands
-- `/initialize-repo`: 📝 a new repository gets its whole **starter set** in one pass: README, CHANGELOG, AGENTS, CONTEXT, and docs, no overlap, no gaps
+- `/initialize-repo`: 📁 a new repository gets its whole **starter set** in one pass: README, CHANGELOG, AGENTS, CONTEXT, and docs, no overlap, no gaps
 - `/sync-unit-test`: 💻 tests red after a refactor? **stale assertions** and fixtures realigned, and a **flag** wherever the code, not the test, went wrong
 - `/good-morning`: 🗓️ skip the morning tab-hopping: **one report** sweeps your inbox, recaps yesterday, and surfaces upcoming events and job openings
 - `/amanuensis-chicago-note`: 🖋️ never hand-format a citation again: *Chicago Manual of Style* notes as **native Markdown footnotes**
@@ -54,7 +55,7 @@ Every time you explain your commit style, your Markdown taste, or how a README s
 
 - `/coder-python`: 💻 no more cleaning up Kaye's code by hand: PEP 8 Python, consistent names, Sphinx docstrings, and comments that explain intent
 - `/review-gaps`: 💻 catch the half-finished seams before your users do, with a whole-repository audit before release
-- `/release-version`: 📝 releases without the checklist dread: docs and changelog brought current, version bumped, merged to `main`, and tagged
+- `/release-version`: 🐙 releases without the checklist dread: docs and changelog brought current, version bumped, merged to `main`, and tagged
 - `/repo-readme-writer`: 📝 a bare repository becomes a landing page people actually read, covering purpose, setup, and usage, like this one
 - `/maintenance-before-compact`: 📝 a long session about to compact? every lasting change saved to CHANGELOG, AGENTS, and CONTEXT first, nothing learned lost
 - `/style-briefness-style`: 🎨 wordy drafts cut down to tight, headline-style notes

@@ -53,39 +53,6 @@ KAYE_LIBRARY_DISPLAY_NAME = "Kaye Library"
 _CORPUS_DIR = Path(__file__).resolve().parent / "registrations"
 _ABBRS_JSON_FILE_PATH = Path(__file__).resolve().parent / "abbrs.json"
 
-# corpus files, in registration order: (node path, file), a file's top
-# headings sitting one level below its node
-_CORPUS_SOURCES = [
-    ((), "dynamic_nodes/dynamic_nodes.md"),
-    ((), "agent/agent.md"),
-    (("Agentic",), "agent/suite.md"),
-    ((), "chat/chat-agent.md"),
-    ((), "style/style.md"),
-    ((), "element/element.md"),
-    ((), "dt/dt.md"),
-    ((), "project/project.md"),
-    ((), "git/git.md"),
-    (("Git",), "git/repo.md"),
-    (("Git",), "git/workflow.md"),
-    (("Git",), "git/branch.md"),
-    ((), "p4v/p4v.md"),
-    ((), "personality/personality.md"),
-    ((), "meta_prompt/meta_prompt.md"),
-    ((), "amanuensis/amanuensis.md"),
-    ((), "secretary/secretary.md"),
-    ((), "coder/coder.md"),
-    (("Coder",), "coder/plan-for-suite.md"),
-    (("Coder",), "coder/coder-bash.md"),
-    (("Coder",), "coder/coder-powershell.md"),
-    (("Coder",), "coder/coder-c-and-cpp.md"),
-    (("Coder",), "coder/coder-unreal-engine.md"),
-    (("Coder",), "coder/coder-c-sharp.md"),
-    (("Coder",), "coder/coder-gdscript.md"),
-    (("Coder",), "coder/coder-html.md"),
-    (("Coder",), "coder/coder-javascript-and-typescript.md"),
-    (("Coder",), "coder/coder-python.md"),
-    ((), "u3d/u3d.md"),
-]
 
 
 # Public API  ##################################################################
@@ -125,19 +92,55 @@ def get_kaye_library_abbrs_json_path():
 
 def register_kaye_library_corpus():
     """
-    record every kaye-library corpus file under its node of the tree, the
-    root or the Coder node; the caller loads the tree once every
+    record every kaye-library corpus file under its node of the tree, as
+    listed in each group's ``CORPUS_SOURCES``; a file's top headings sit
+    one level below its node; the caller loads the tree once every
     consumer has registered
 
 
     :raises ValueError: the corpus tree is already loaded
     """
-    from kaye_engine import (  # pylint: disable=C0415
-        register_corpus_under_node,
+    from kaye_library.registrations import (  # pylint: disable=C0415
+        dynamic_nodes,
+        agent,
+        chat,
+        style,
+        element,
+        dt,
+        project,
+        documentation,
+        git,
+        p4v,
+        personality,
+        meta_prompt,
+        amanuensis,
+        secretary,
+        coder,
+        u3d,
     )
 
-    for node_path, source in _CORPUS_SOURCES:
-        register_corpus_under_node(node_path, _CORPUS_DIR / source)
+    # group order is registration order
+    groups = (
+        dynamic_nodes,
+        agent,
+        chat,
+        style,
+        element,
+        dt,
+        project,
+        documentation,
+        git,
+        p4v,
+        personality,
+        meta_prompt,
+        amanuensis,
+        secretary,
+        coder,
+        u3d,
+    )
+    for group in groups:
+        for node_path, source in group.CORPUS_SOURCES:
+            register_corpus_under_node(node_path, _CORPUS_DIR / source)
 
 
 def register_kaye_library_blueprints():

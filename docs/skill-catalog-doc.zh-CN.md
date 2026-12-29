@@ -121,7 +121,7 @@ kaye-library 的全部技能都在这里 📚，分组与 [README](../README.zh-
 
 
 
-## 📝 仓库与项目
+## 📝 文档
 
 项目里的每份文档都写得准确，并且始终跟得上代码。
 
@@ -163,14 +163,12 @@ kaye-library 的全部技能都在这里 📚，分组与 [README](../README.zh-
 
 
 
-### 起步与整理
+### 保持精简
 
-帮新仓库开好头，让文档保持精简，长会话里积累的信息也不会丢。前两个起步技能都遵循 `/repo-structure`：所有目录和顶层文件都按同一套**标准布局**摆放。
+让文档保持精简，长会话里积累的信息也不会丢。
 
 | 技能 | 能带来什么 |
 |---|---|
-| `/initialize-repo` 🌟 | 一次写齐全套**起步文档**：README、CHANGELOG、AGENTS、CONTEXT 和 `docs/`，不重复，不遗漏 |
-| `/equip-proj-for-agent` | 只想给智能体立规矩：写好并维护 `AGENTS.md` |
 | `/condense-agents-and-context` | 给臃肿的文件瘦身：删掉 `AGENTS.md` 和 `CONTEXT.md` 里已完成的计划和过时内容，只减不增 |
 | `/condense-changelog` | 发版前精简 `[Unreleased]`，顺便标出破坏性变更 |
 | `/maintenance-before-compact` ⭐ | 在**上下文压缩之前**，把所有长期有效的改动记进 CHANGELOG、AGENTS 和 CONTEXT，积累的信息一点不丢 |
@@ -187,16 +185,51 @@ kaye-library 的全部技能都在这里 📚，分组与 [README](../README.zh-
 
 
 
-### 合入功能，发布版本
 
-两个工作流，都是合并前做准备、合并后做清理，每次推送或删除都要等你批准：
 
-| 准备 + 合并 + 清理 | 只做准备 | 只做清理 | 合并这一步做什么 |
-|---|---|---|---|
-| `/land-feature` | `/ready-land-feature` | `/scrub-landed-feature` | 合并到 `dev`，附上清晰的合并信息 |
-| `/release-version` ⭐ | `/ready-release-version` | `/scrub-released-version` | 合并到 `main`，打上版本标签 |
 
-📖 逐步讲解：**[合并功能分支](suite-git-usage-doc.zh-CN.md#git-合并功能分支)** 和 **[发布版本](suite-git-usage-doc.zh-CN.md#git-发布版本)**。想走 **PR**？见 [Git](#-git) 分组里的 `/submit-pr`。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## 📁 项目
+
+项目本身的搭建与版本规则。
+
+
+
+
+
+
+
+
+
+
+
+
+
+### 起步
+
+帮新仓库开好头。两个起步技能都遵循 `/repo-structure`：所有目录和顶层文件都按同一套**标准布局**摆放。
+
+| 技能 | 能带来什么 |
+|---|---|
+| `/initialize-repo` 🌟 | 一次写齐全套**起步文档**：README、CHANGELOG、AGENTS、CONTEXT 和 `docs/`，不重复，不遗漏 |
+| `/equip-proj-for-agent` | 只想给智能体立规矩：写好并维护 `AGENTS.md` |
 
 
 
@@ -280,6 +313,29 @@ kaye-library 的全部技能都在这里 📚，分组与 [README](../README.zh-
 | `/uproot-linked-wt` | 工作合并后把它移除 |
 | `/working-with-git` | 自动生效：没有你点头，Kaye **绝不推送，也绝不改写历史** |
 | `/working-with-p4v` | 在用 Perforce？每个术语都标上对应的 Git 说法 |
+
+
+
+
+
+
+
+
+
+
+
+
+
+### 合入功能，发布版本
+
+两个工作流，都是合并前做准备、合并后做清理，每次推送或删除都要等你批准：
+
+| 准备 + 合并 + 清理 | 只做准备 | 只做清理 | 合并这一步做什么 |
+|---|---|---|---|
+| `/land-feature` | `/ready-land-feature` | `/scrub-landed-feature` | 合并到 `dev`，附上清晰的合并信息 |
+| `/release-version` ⭐ | `/ready-release-version` | `/scrub-released-version` | 合并到 `main`，打上版本标签 |
+
+📖 逐步讲解：**[合并功能分支](suite-git-usage-doc.zh-CN.md#git-合并功能分支)** 和 **[发布版本](suite-git-usage-doc.zh-CN.md#git-发布版本)**。想走 **PR**？见上表的 `/submit-pr`。
 
 
 

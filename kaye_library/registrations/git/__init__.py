@@ -2,5 +2,17 @@
 kaye_library.registrations.git.__init__.py
 
 the Git feature group: registrations plus its corpus sources, ``git.md``,
-``repo.md``, ``workflow.md``, and ``branch.md``, all under the ``Git`` root
+``commit-sense.md``, ``merge-and-worktree.md``, ``pull-request.md``,
+``branch.md``, ``landing.md``, and ``release.md``, all under the ``Git`` root
 """
+
+# (node path, file), in registration order
+CORPUS_SOURCES = [
+    ((), "git/git.md"),
+    (("Git",), "git/commit-sense.md"),
+    (("Git",), "git/merge-and-worktree.md"),
+    (("Git",), "git/pull-request.md"),
+    (("Git",), "git/branch.md"),
+    (("Git",), "git/landing.md"),
+    (("Git",), "git/release.md"),
+]
