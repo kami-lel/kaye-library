@@ -26,10 +26,10 @@ def register_plan_for_suite_blueprints():
 
     :raises KeyError: a depended-on blueprint is not yet registered
     """
-    coder_node = get_corpus_node("Coder")
+    agentic_node = get_corpus_node("Agentic")
 
     # Plan for Suite
-    plan_for_suite_node = coder_node["Plan for Suite"]
+    plan_for_suite_node = agentic_node["Plan for Suite"]
     plan_for_suite_execution_node = plan_for_suite_node[
         "Plan for Suite: Execution"
     ]

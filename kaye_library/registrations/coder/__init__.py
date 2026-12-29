@@ -2,13 +2,13 @@
 kaye_library.registrations.coder.__init__.py
 
 the Coder feature group: registrations plus its corpus sources, ``coder.md``,
-``plan-for-suite.md`` and the per-language files
+``coder-quality.md`` and the per-language files
 """
 
 # (node path, file), in registration order
 CORPUS_SOURCES = [
     ((), "coder/coder.md"),
-    (("Coder",), "coder/plan-for-suite.md"),
+    (("Coder",), "coder/coder-quality.md"),
     (("Coder",), "coder/coder-bash.md"),
     (("Coder",), "coder/coder-powershell.md"),
     (("Coder",), "coder/coder-c-and-cpp.md"),
