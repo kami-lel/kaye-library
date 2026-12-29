@@ -11,6 +11,7 @@ from .._common import (
     register_internal,
     register_leaf,
     register_node,
+    register_prompt,
 )
 
 __all__ = ("register_project_blueprints",)
@@ -79,4 +80,12 @@ def register_project_blueprints():
         proj_node,
         "Equip Project for Agent",
         dependencies=["proj-context-engineering"],
+    )
+
+    register_node(
+        register_prompt,
+        "initialize-repo",
+        proj_node,
+        "Initialize Repository",
+        dependencies=["style-good-writing"],
     )

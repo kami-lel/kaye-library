@@ -12,7 +12,12 @@ from kaye_engine.prompt.blueprint import (
     replace_meta,
 )
 
-from .._common import register_exportable, register_internal, register_node
+from .._common import (
+    register_exportable,
+    register_internal,
+    register_node,
+    register_prompt,
+)
 
 __all__ = ("register_documentation_blueprints",)
 
@@ -181,4 +186,121 @@ def register_documentation_blueprints():
             "element-triage-tags",
             "style-markdown-diagrams",
         ],
+    )
+
+    _register_repo_workflows(doc_node)
+
+
+def _register_repo_workflows(doc_node):
+    """
+    register the invokable Repository workflow prompts under the
+    Documentation root, each depending on its writer
+    """
+    # Create README
+    register_node(
+        register_prompt,
+        "create-readme",
+        doc_node,
+        "Create README",
+        recursively=True,
+        dependencies=["repo-readme-writer", "style-good-writing"],
+        llm_invokable=True,
+    )
+
+    # Maintain README
+    register_node(
+        register_prompt,
+        "maintain-readme",
+        doc_node,
+        "Maintain README",
+        dependencies=["repo-readme-writer", "style-good-writing"],
+        llm_invokable=True,
+    )
+
+    # Create CHANGELOG
+    register_node(
+        register_prompt,
+        "create-changelog",
+        doc_node,
+        "Create CHANGELOG",
+        dependencies=["repo-changelog-writer"],
+        llm_invokable=True,
+    )
+
+    # Maintain CHANGELOG
+    register_node(
+        register_prompt,
+        "maintain-changelog",
+        doc_node,
+        "Maintain CHANGELOG",
+        recursively=True,
+        dependencies=["repo-changelog-writer"],
+        llm_invokable=True,
+    )
+
+    # Create & Maintain CREDITS, Create & Maintain DEVLOG
+    for doc in ("CREDITS", "DEVLOG"):
+        for verb in ("Create", "Maintain"):
+            register_node(
+                register_prompt,
+                "{}-{}".format(verb.lower(), doc.lower()),
+                doc_node,
+                "{} {}".format(verb, doc),
+                dependencies=[
+                    "repo-{}-writer".format(doc.lower()),
+                    "style-good-writing",
+                ],
+                llm_invokable=True,
+            )
+
+    # Condense CHANGELOG
+    register_node(
+        register_prompt,
+        "condense-changelog",
+        doc_node,
+        "Condense CHANGELOG",
+        recursively=True,
+        dependencies=["repo-changelog-writer"],
+        llm_invokable=True,
+    )
+
+    # Create & Maintain Repository AGENTS
+    for verb in ("Create", "Maintain"):
+        register_node(
+            register_prompt,
+            "{}-repo-agents".format(verb.lower()),
+            doc_node["agents writer"],
+            "{} Repository AGENTS".format(verb),
+            dependencies=["repo-agents-writer"],
+            llm_invokable=True,
+        )
+
+    # Condense AGENTS and CONTEXT
+    register_node(
+        register_prompt,
+        "condense-agents-and-context",
+        doc_node,
+        "Condense AGENTS and CONTEXT",
+        dependencies=["repo-agents-writer", "repo-context-writer"],
+        llm_invokable=True,
+    )
+
+    # Create & Maintain Repository Docs
+    for verb in ("Create", "Maintain"):
+        register_node(
+            register_prompt,
+            "{}-repo-docs".format(verb.lower()),
+            doc_node["doc writer"],
+            "{} Repository Docs".format(verb),
+            dependencies=["repo-doc-writer"],
+            llm_invokable=True,
+        )
+
+    # Maintenance Before Compact
+    register_node(
+        register_prompt,
+        "maintenance-before-compact",
+        doc_node,
+        "Maintenance Before Compact",
+        dependencies=["style-good-writing"],
     )

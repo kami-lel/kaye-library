@@ -291,3 +291,69 @@ Read the `SKILL.md` of `proj-agents-writer` skill with `read_file`, and follow i
 ### {[Hermes:skill_view] Usage}
 
 Load `proj-agents-writer` skill with `skill_view`, to create or maintain the project's `AGENTS.md`.
+
+
+
+## Initialize Repository
+
+Bootstrap a repository's baseline documentation from nothing, in one pass. Write everything per [Style Guide Markdown Format](#style-guide-markdown-format) and [Style Guide Good Writing](#style-guide-good-writing).
+
+
+
+
+
+#### Instructions
+
+- inspect the repository once — layout, configs, manifests, scripts, tests — and take the rest from the conversation. Reuse those findings across every step below
+
+- run each create skill in order, skipping any whose target file already exists:
+
+  1. [Create README](#create-readme) → `README.md`, per [Repository README Writer](#repository-readme-writer)
+  2. [Create CHANGELOG](#create-changelog) → `CHANGELOG.md`, per [Repository CHANGELOG Writer](#repository-changelog-writer)
+  3. [Create Repository AGENTS](#create-repository-agents) → `AGENTS.md`, per [Repository AGENTS Writer](#repository-agents-writer)
+  4. write `CONTEXT.md` directly, per [Repository CONTEXT Writer](#repository-context-writer)
+  5. [Create Repository Docs](#create-repository-docs) → files under `docs/`
+
+- split by purpose and never duplicate: human onboarding → README, release history → CHANGELOG, agent behavior → AGENTS, system knowledge → CONTEXT, topic deep-dives → `docs/`
+- write a file or section only where project information supports it
+
+
+
+
+
+#### Output
+Create the documentation files at their standard locations.
+Return a brief summary listing every file created.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### {description}
+
+Bootstraps a repository's entire baseline documentation set in one pass — `README.md`, `CHANGELOG.md`, `AGENTS.md`, `CONTEXT.md`, and `docs/` — from a single repository inspection, splitting content by purpose with no duplication and skipping files that already exist.
+
+### {when_to_use}
+
+When a bare repo needs its documentation scaffolded all at once — "set up docs," "set up this project/repo," "document this project," "create the docs from scratch." Not for updating or fixing existing docs.
+
+### {[Claude:Skill] Usage}
+
+Invoke `create-readme`, `create-changelog`, `create-repo-agents`, and `create-repo-docs` skills via `Skill` tool.
+
+### {[Grok:skill] Usage}
+
+Read the `SKILL.md` of `create-readme`, `create-changelog`, `create-repo-agents`, and `create-repo-docs` skills with `read_file`, and follow it.
+
+### {[Hermes:skill_view] Usage}
+
+Load `create-readme`, `create-changelog`, `create-repo-agents`, and `create-repo-docs` skills with `skill_view`.
