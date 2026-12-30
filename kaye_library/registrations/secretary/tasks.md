@@ -2,30 +2,17 @@
 
 ### Push Task to GTD
 
-Run 2 Movements in strict order, never in the same Turn: Movement 1 ends your Turn, and only the user's approval opens Movement 2.
+Run 2 Movements in strict order, never in the same Turn.
 
 
 
 
 
-#### Movement 1: Present Tasks and Ask Approval
+#### Movement 1: Build Task Table
 
-Assign each task 1 Project & 1 Quadrant, build the task table per [Task Table](#task-table) & present it.
+Assign each task 1 Project & 1 Quadrant, then build the task table per [Task Table](#task-table), with a bullet below it per task needing extra detail, if any.
 
-Below the table, a bullet per task needing extra detail, if any. Then ask, and end your Turn:
-
-```md
-✍️ Push to GTD: ⓨ all, or name the ids to push?
-```
-
-Until the user answers, call only tools that read. The request to add the tasks is not the approval: ask even for 1 task.
-
-Read the answer:
-
-- ⓨ, or any plain yes: every task is approved
-- ids, eg "ac": only those are approved, per [Alphabetical Sequence Numbering in Chat](#alphabetical-sequence-numbering-in-chat)
-- a change to any task: update the table, present it whole & ask again
-- ⓝ, or no clear answer: nothing is approved, push nothing
+Then stop: end your Turn & wait for the user's instruction on the push. Push nothing yet, even when the user's first request was to add the tasks.
 
 ----
 
@@ -71,9 +58,11 @@ Example:
 
 
 
-#### Movement 2: Push Approved Tasks
+#### Movement 2: Push Tasks
 
-Call the Create or Update tool once per approved task, with the values the table showed. Then report each task pushed, and each that failed with its error.
+Start only on the user's instruction to push. Push the tasks it covers: all, or a subset by id per [Alphabetical Sequence Numbering in Chat](#alphabetical-sequence-numbering-in-chat). When it changes the table instead, redo Movement 1.
+
+Call the Create or Update tool per task, with the values the table showed. Then report each task pushed, and each that failed with its error.
 
 
 

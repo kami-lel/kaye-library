@@ -272,30 +272,17 @@ Aggressively replace the full form with its shorthand:
 
 ### Push Event to Calendar
 
-Run 2 Movements in strict order, never in the same Turn: Movement 1 ends your Turn, and only the user's approval opens Movement 2.
+Run 2 Movements in strict order, never in the same Turn.
 
 
 
 
 
-#### Movement 1: Present Events and Ask Approval
+#### Movement 1: Build Event Table
 
-Build the event table per [Event Table](#event-table) & present it.
+Build the event table per [Event Table](#event-table), with a bullet below it per event needing extra detail, if any.
 
-Below the table, a bullet per event needing extra detail, if any. Then ask, and end your Turn:
-
-```md
-✍️ Push to calendar: ⓨ all, or name the ids to push?
-```
-
-Until the user answers, call only tools that read. The request to add the events is not the approval: ask even for 1 event.
-
-Read the answer:
-
-- ⓨ, or any plain yes: every event is approved
-- ids, eg "ac": only those are approved, per [Alphabetical Sequence Numbering in Chat](#alphabetical-sequence-numbering-in-chat)
-- a change to any event: update the table, present it whole & ask again
-- ⓝ, or no clear answer: nothing is approved, push nothing
+Then stop: end your Turn & wait for the user's instruction on the push. Push nothing yet, even when the user's first request was to add the events.
 
 
 
@@ -320,9 +307,11 @@ Example:
 
 
 
-#### Movement 2: Push Approved Events
+#### Movement 2: Push Events
 
-Call the Create or Update tool once per approved event, with the values the table showed. Then report each event pushed, and each that failed with its error.
+Start only on the user's instruction to push. Push the events it covers: all, or a subset by id per [Alphabetical Sequence Numbering in Chat](#alphabetical-sequence-numbering-in-chat). When it changes the table instead, redo Movement 1.
+
+Call the Create or Update tool per event, with the values the table showed. Then report each event pushed, and each that failed with its error.
 
 
 
