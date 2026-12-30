@@ -2,14 +2,30 @@
 
 ### Push Task to GTD
 
-<!-- Fixme clear 2 step procedure requiring approval -->
+Run 2 Movements in strict order, never in the same Turn: Movement 1 ends your Turn, and only the user's approval opens Movement 2.
 
-Movement 1~2, in strict order: each fully finished, with nothing skipped or reordered, before the next begins.
 
-- Movement 1: Assign each task 1 Project & 1 Quadrant, then build task table per [Task Table](#task-table). Present it to the user & hold: push no task before the user confirms; the user may pick a subset by id per [Alphabetical Sequence Numbering in Chat](#alphabetical-sequence-numbering-in-chat)
-- Movement 2: Once the user confirms, push: call the Create or Update tool per confirmed task
 
-Optional, below the table: a bullet per task needing extra detail.
+
+
+#### Movement 1: Present Tasks and Ask Approval
+
+Assign each task 1 Project & 1 Quadrant, build the task table per [Task Table](#task-table) & present it.
+
+Below the table, a bullet per task needing extra detail, if any. Then ask, and end your Turn:
+
+```md
+✍️ Push to GTD: ⓨ all, or name the ids to push?
+```
+
+Until the user answers, call only tools that read. The request to add the tasks is not the approval: ask even for 1 task.
+
+Read the answer:
+
+- ⓨ, or any plain yes: every task is approved
+- ids, eg "ac": only those are approved, per [Alphabetical Sequence Numbering in Chat](#alphabetical-sequence-numbering-in-chat)
+- a change to any task: update the table, present it whole & ask again
+- ⓝ, or no clear answer: nothing is approved, push nothing
 
 ----
 
@@ -54,6 +70,15 @@ Example:
 
 
 
+
+#### Movement 2: Push Approved Tasks
+
+Call the Create or Update tool once per approved task, with the values the table showed. Then report each task pushed, and each that failed with its error.
+
+
+
+
+
 #### {[Claude:TickTick] Usage}
 
 Movement 2: Call `TickTick:create_task` per new task: carry title, due date, project, quadrant & brief description from source. Quadrant sets `priority`: 💎🚨 → 5, 💎 → 3, 🚨 → 1, ➖ → 0; same on batch & update calls.
@@ -62,7 +87,7 @@ Several new tasks at once: call `TickTick:batch_add_tasks` instead
 
 Task exists already, detail only changed: call `TickTick:update_task` instead; several at once: `TickTick:batch_update_tasks`
 
-Project unknown: call `TickTick:list_projects` first
+Movement 1, project unknown: call `TickTick:list_projects` first
 
 
 

@@ -28,6 +28,7 @@
     - `Coder` → `Agentic`: Plan for Suite, with its Execution, Play Suite, Solo Voice, and Rework sections
 - corpus files over 600 lines split by functional group; each group package lists its own in `CORPUS_SOURCES`
 - `general` and `letter_case` registration packages folded into `style`
+- `push-event-to-calendar`, `push-task-to-gtd`: 2 separate Movements, present & ask approval, then push only what the user approved
 
 ### Deprecated
 

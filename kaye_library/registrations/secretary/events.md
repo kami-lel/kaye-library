@@ -248,10 +248,6 @@ Trigger on a request to scan the event radar: find upcoming events, or parse & f
 
 ## calendar management
 
-<!--
-Fixme clear 2 step procedure requiring approval
--->
-
 Default sub-calendars, to adapt: replace or extend them with the user's own sub-calendars when given:
 
 (((secretary-calendar-name)))
@@ -276,12 +272,30 @@ Aggressively replace the full form with its shorthand:
 
 ### Push Event to Calendar
 
-Movement 1~2, in strict order: each fully finished, with nothing skipped or reordered, before the next begins.
+Run 2 Movements in strict order, never in the same Turn: Movement 1 ends your Turn, and only the user's approval opens Movement 2.
 
-- Movement 1: Build event table per [Event Table](#event-table). Present it to the user & hold: push no event before the user confirms; the user may pick a subset by id per [Alphabetical Sequence Numbering in Chat](#alphabetical-sequence-numbering-in-chat)
-- Movement 2: Once the user confirms, push: call the Create or Update tool per confirmed event
 
-Optional, below the table: a bullet per event needing extra detail.
+
+
+
+#### Movement 1: Present Events and Ask Approval
+
+Build the event table per [Event Table](#event-table) & present it.
+
+Below the table, a bullet per event needing extra detail, if any. Then ask, and end your Turn:
+
+```md
+✍️ Push to calendar: ⓨ all, or name the ids to push?
+```
+
+Until the user answers, call only tools that read. The request to add the events is not the approval: ask even for 1 event.
+
+Read the answer:
+
+- ⓨ, or any plain yes: every event is approved
+- ids, eg "ac": only those are approved, per [Alphabetical Sequence Numbering in Chat](#alphabetical-sequence-numbering-in-chat)
+- a change to any event: update the table, present it whole & ask again
+- ⓝ, or no clear answer: nothing is approved, push nothing
 
 
 
@@ -300,6 +314,15 @@ Example:
 - ⓐ Repeats weekly on Thu, starts 08-28, ends 10-30 · [Event Page](https://example.com/jazz-night)
 - ⓑ 🌐 [Zoom Meeting](https://zoom.us/j/1234567890)
 ```
+
+
+
+
+
+
+#### Movement 2: Push Approved Events
+
+Call the Create or Update tool once per approved event, with the values the table showed. Then report each event pushed, and each that failed with its error.
 
 
 
