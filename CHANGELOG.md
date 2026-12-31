@@ -29,6 +29,7 @@
 - corpus files over 600 lines split by functional group; each group package lists its own in `CORPUS_SOURCES`
 - `general` and `letter_case` registration packages folded into `style`
 - `push-event-to-calendar`, `push-task-to-gtd`: 2 separate Movements, build the table & stop, then push only on the user's instruction
+- `tally-spending-and-earning`: Date column takes the effective date first, eg the day of a flight, else the transaction date
 
 ### Deprecated
 
